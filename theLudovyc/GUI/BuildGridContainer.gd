@@ -1,5 +1,9 @@
 extends GridContainer
 
+# FIXME: unused
+# Can probably remove it
+# Or maybe use it for something else
+
 var event_bus: EventBus
 
 @onready var widget := %Widget

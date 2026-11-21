@@ -60,9 +60,12 @@ func pay_entities(
 		
 		# Info: we have to query the building
 		# because that's the entity that pays the workers
-		var r_works_at = entity.get_relationship(Rels.works_at)
+		var r_works_at = entity.get_relationship(
+			Rels.works_at
+		)
 		if !r_works_at:
-			printerr("works_at not found")
+			printerr("works_at not found (1)")
+			push_error("works_at not found (1)")
 			continue
 		
 		# FIXME: get_relationship is kinda slow compared to get_compoent
@@ -154,7 +157,7 @@ func process_entities_not_getting_paid(
 		
 		var r_works_at = entity.get_relationship(Rels.works_at)
 		if !r_works_at:
-			printerr("works_at not found")
+			printerr("works_at not found (2)")
 			continue
 			
 		var c_workers: C_Workers = r_works_at.target.get_component(

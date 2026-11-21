@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://deqjtyuc3765f"]
+
+[ext_resource type="Texture2D" uid="uid://5lrnuxq5tcgl" path="res://Art/Image/Buildings/Toomaker/Toolmaker_idle.png" id="1_eegmc"]
+
+[resource]
+atlas = ExtResource("1_eegmc")
+region = Rect2(0, 0, 128, 96)

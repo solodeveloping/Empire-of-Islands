@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cylatvaw4kh6y"]
+
+[ext_resource type="Texture2D" uid="uid://ci6107lpr21ye" path="res://Art/Image/Buildings/Alvearies/Alvearies_idle_45.png" id="1_82jfs"]
+
+[resource]
+atlas = ExtResource("1_82jfs")
+region = Rect2(0, 64, 192, 128)

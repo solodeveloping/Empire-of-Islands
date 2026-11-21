@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bwpr0eruhqlp4"]
+
+[ext_resource type="Texture2D" uid="uid://di6x0p8mv514q" path="res://Art/Image/Buildings/TobaccoField/TobaccoField_idle_full.png" id="1_q6qcq"]
+
+[resource]
+atlas = ExtResource("1_q6qcq")
+region = Rect2(0, 64, 192, 128)

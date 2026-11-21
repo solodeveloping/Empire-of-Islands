@@ -2,7 +2,7 @@ extends VBoxContainer
 
 @onready var name_label = $HBoxContainer/NameLabel
 
-@onready var building_info_container = $BuildingInfoContainer
+@onready var building_info_container: BuildingInfoContainer = $BuildingInfoContainer
 
 @onready var event_bus: EventBus
 
@@ -16,11 +16,21 @@ func _ready():
 
 
 func update_infos(building: Building2D):
-	var building_id = building.building_id
-
-	name_label.text = Buildings.get_building_name(building_id)
-
-	building_info_container.update_infos(building_id)
+	print("update_infos")
+	if Global.use_ecs:
+		var c_name: C_Name = building.get_entity_node().get_component(
+			C_Name
+		)
+		name_label.text = c_name.name_
+		building_info_container.update_infos_ecs(
+			building.building_id,
+			building.get_entity_node(),
+		)
+	else:
+		var building_id = building.building_id
+		name_label.text = Buildings.get_building_name(building_id)
+		
+		building_info_container.update_infos(building_id)
 
 
 func _on_DeleteButton_pressed():

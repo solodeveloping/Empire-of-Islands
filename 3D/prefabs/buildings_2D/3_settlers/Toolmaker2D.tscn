@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dq1kmt5ayogy"]
+
+[ext_resource type="Script" uid="uid://blpcx2y87sgqw" path="res://3D/prefabs/buildings_2D/3_settlers/toolmaker_2d.gd" id="1_2dlot"]
+
+[node name="Toolmaker2d" type="Node2D" unique_id=1629873056]
+script = ExtResource("1_2dlot")

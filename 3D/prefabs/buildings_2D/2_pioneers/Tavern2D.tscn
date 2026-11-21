@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnenj3t7xhjrc"]
+
+[ext_resource type="Script" uid="uid://dstfxw1a7i6xd" path="res://3D/prefabs/buildings_2D/2_pioneers/tavern_2d.gd" id="1_wrfd3"]
+
+[node name="Tavern2d" type="Node2D" unique_id=1999053479]
+script = ExtResource("1_wrfd3")

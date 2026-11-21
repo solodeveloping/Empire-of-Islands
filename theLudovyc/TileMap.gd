@@ -31,13 +31,20 @@ enum OverlayTileset {
 # FIXME : we can remove this if we repack the tiles
 const tile_overlay_pos = Vector2i(0, 1)
 
-func minimap_set_cell(x:int, y:int, type:MyMap.Minimap_Cell_Type):
+func minimap_set_cell(
+	x: int,
+	y: int,
+	type: MyMap.Minimap_Cell_Type
+):
 	minimap[y * map_size.x + x] = type
 
-func minimap_set_cell_vec(vec:Vector2i, type:MyMap.Minimap_Cell_Type):
+func minimap_set_cell_vec(
+	vec: Vector2i,
+	type: MyMap.Minimap_Cell_Type
+):
 	minimap_set_cell(vec.x, vec.y, type)
 
-func minimap_get_cell(vec:Vector2i) -> MyMap.Minimap_Cell_Type:
+func minimap_get_cell(vec: Vector2i) -> MyMap.Minimap_Cell_Type:
 	if vec.x < 0 or vec.y < 0 or vec.x >= map_size.x or vec.y >= map_size.y:
 		return MyMap.Minimap_Cell_Type.Deep
 	
@@ -58,7 +65,10 @@ func is_constructible(tile_pos:Vector2i) -> int:
 	return 0
 
 ## Visually left tile
-func entityStatic_get_top_left_tile(entity:EntityStatic, tile_center:Vector2i) -> Vector2i:
+func entityStatic_get_top_left_tile(
+	entity: EntityStatic,
+	tile_center: Vector2i
+) -> Vector2i:
 	return entity_get_top_left_tile(
 		tile_center,
 		entity.width,
@@ -76,7 +86,10 @@ func entity_get_top_left_tile(
 	width_offset: int = 0,
 ) -> Vector2i:
 	if height % 2 == 0:
-		return Vector2i(tile_center.x, tile_center.y - height / 2 + height_offset)
+		return Vector2i(
+			tile_center.x + width_offset,
+			tile_center.y - height / 2 + height_offset
+		)
 	else:
 		return Vector2i(
 			tile_center.x - ceil(width / 2) + width_offset,
@@ -86,11 +99,16 @@ func entity_get_top_left_tile(
 # 0 or >0 == OK
 # -1 == KO
 # >0 numbers of trees
-func is_entityStatic_constructible(entity:EntityStatic, tile_center:Vector2i) -> int:
+func is_entityStatic_constructible(
+	entity: EntityStatic,
+	tile_center: Vector2i
+) -> int:
+	#print("is_entityStatic_constructible")
 	var top_left_tile = entityStatic_get_top_left_tile(entity, tile_center)
 	
 	var require_cell_type = Buildings.get_require_map_cell_type(entity.building_id)
 	if require_cell_type != -1:
+		#print("require_cell_type != -1")
 		var trees_ = are_tiles_constructible_on_cell_type(
 			entity, top_left_tile, require_cell_type
 		)
@@ -223,11 +241,17 @@ func is_entity_constructible(
 	return trees
 
 func build_entityStatic(
-	entity:EntityStatic,
-	tile_center:Vector2i,
+	entity: EntityStatic,
+	tile_center: Vector2i,
 	cell_type: MyMap.Minimap_Cell_Type = MyMap.Minimap_Cell_Type.Building
 ):
-	var top_left_tile = entityStatic_get_top_left_tile(entity, tile_center)
+	assert(entity.width > 0)
+	assert(entity.height > 0)
+	
+	var top_left_tile = entityStatic_get_top_left_tile(
+		entity,
+		tile_center
+	)
 	
 	for x in entity.width:
 		for y in entity.height:

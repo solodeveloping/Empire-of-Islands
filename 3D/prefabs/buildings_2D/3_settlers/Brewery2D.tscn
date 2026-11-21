@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bgywikqpox28c"]
+
+[ext_resource type="Script" uid="uid://b6nno4adqkwwv" path="res://3D/prefabs/buildings_2D/3_settlers/brewery_2d.gd" id="1_0plsi"]
+
+[node name="Brewery2d" type="Node2D" unique_id=868049434]
+script = ExtResource("1_0plsi")

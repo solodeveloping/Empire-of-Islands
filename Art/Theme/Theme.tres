@@ -167,9 +167,10 @@ expand_margin_bottom = 2.0
 
 [resource]
 Button/colors/font_color = Color(0.258824, 0.188235, 0.0509804, 1)
+Button/colors/font_disabled_color = Color(0.5092856, 0.50928646, 0.50928575, 1)
 Button/colors/font_focus_color = Color(0.258824, 0.188235, 0.0509804, 1)
 Button/colors/font_hover_color = Color(0.45098, 0.337255, 0.117647, 1)
-Button/colors/font_pressed_color = Color(0.451901, 0.3383, 0.11794, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
 Button/styles/disabled = ExtResource("1_50iw5")
 Button/styles/focus = ExtResource("2_rihch")
 Button/styles/hover = SubResource("StyleBoxFlat_o8xq1")

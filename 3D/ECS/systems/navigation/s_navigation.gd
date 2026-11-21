@@ -3,6 +3,8 @@ class_name NavigationSystem
 
 signal ship_arrived_at_dock(ship: Entity, dock: Entity)
 
+var event_bus: EventBus
+
 func sub_systems():
 	return [
 		[
@@ -30,6 +32,11 @@ func sub_systems():
 			move_agents_2d
 		],
 	]
+
+func _ready() -> void:
+	var current_scene = get_tree().current_scene
+	if current_scene.has_node("EventBus"):
+		event_bus = current_scene.get_node("EventBus")
 
 func move_agents(
 	entities: Array[Entity],
@@ -82,6 +89,10 @@ func move_agents(
 					buoy.id,
 				)
 				cmd.add_component(entity, C_ShipWaitingAtDock.new(10.0))
+				cmd.remove_component(
+					entity,
+					C_ShipMovingToDock,
+				)
 
 				var r_dock: Relationship = buoy.get_relationship(
 					Relationship.new(
@@ -115,6 +126,10 @@ func move_agents(
 				)
 
 				ship_arrived_at_dock.emit(
+					entity,
+					dock,
+				)
+				event_bus.send_ship_arrived_at_dock.emit(
 					entity,
 					dock,
 				)
@@ -320,7 +335,14 @@ func move_agents_2d(
 					#c_dock_buoy.id
 					buoy.id,
 				)
-				cmd.add_component(entity, C_ShipWaitingAtDock.new(10.0))
+				cmd.add_component(
+					entity,
+					C_ShipWaitingAtDock.new(10.0)
+				)
+				cmd.remove_component(
+					entity,
+					C_ShipMovingToDock,
+				)
 
 				var r_dock: Relationship = buoy.get_relationship(
 					Relationship.new(
@@ -352,8 +374,19 @@ func move_agents_2d(
 						"island": island,
 					}
 				)
+				
+				cmd.add_relationship(
+					entity,
+					Rels.create_waiting_at_dock(
+						dock
+					)
+				)
 
 				ship_arrived_at_dock.emit(
+					entity,
+					dock,
+				)
+				event_bus.send_ship_arrived_at_dock.emit(
 					entity,
 					dock,
 				)
@@ -412,7 +445,6 @@ func move_agents_2d(
 				else:
 					printerr("node does not have path_3d_node")
 					pass
-
 
 			# TODO : handle moving to dock, moving to exit
 			cmd.remove_components(entity, [

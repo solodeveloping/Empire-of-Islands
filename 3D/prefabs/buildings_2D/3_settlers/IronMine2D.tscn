@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bfrxjxac0bg2c"]
+
+[ext_resource type="Script" uid="uid://ciio2oh7ttmtd" path="res://3D/prefabs/buildings_2D/3_settlers/iron_mine_2d.gd" id="1_fx7jk"]
+
+[node name="IronMine2d" type="Node2D" unique_id=1437834015]
+script = ExtResource("1_fx7jk")

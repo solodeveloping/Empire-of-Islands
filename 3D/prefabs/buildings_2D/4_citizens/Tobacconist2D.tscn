@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://qibd5rjvmu8d"]
+
+[ext_resource type="Script" uid="uid://cx6xo44lvvjbp" path="res://3D/prefabs/buildings_2D/4_citizens/tobacconist_2d.gd" id="1_sovcd"]
+
+[node name="Tobacconist2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_sovcd")

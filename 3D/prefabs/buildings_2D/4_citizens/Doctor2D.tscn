@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cesfnb1m11m2y"]
+
+[ext_resource type="Script" uid="uid://dyi7yda60vtma" path="res://3D/prefabs/buildings_2D/4_citizens/doctor_2d.gd" id="1_n15pf"]
+
+[node name="Doctory2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_n15pf")

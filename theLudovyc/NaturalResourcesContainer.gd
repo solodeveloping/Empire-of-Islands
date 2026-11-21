@@ -4,7 +4,7 @@ extends Node2D
 
 @onready var ground_layer: TileMapLayer = $"../TileMap/GroundLayer"
 
-const NATURAL_RESOURCE = preload("res://theLudovyc/NaturalResource/NaturalResource.tscn")
+const NATURAL_RESOURCE = preload("uid://bl1hgyy50orya")
 
 const max_count := 10
 
@@ -37,7 +37,7 @@ func attempt_to_spawn(max_attempt_count: int) -> bool:
 			if is_constructible == -1:
 				continue
 			
-			var instance = NATURAL_RESOURCE.instantiate()
+			var instance: NaturalResource = NATURAL_RESOURCE.instantiate()
 			
 			instance.natural_resource_id = res_key
 			
@@ -48,15 +48,22 @@ func attempt_to_spawn(max_attempt_count: int) -> bool:
 			)
 		
 			tile_map.build_entityStatic(
-				instance, pos, cell_type
+				instance,
+				pos,
+				cell_type
 			)
 			
 			add_child(instance)
+			
+			# Info: we do this here because it triggers something
+			# with the child nodes
+			instance.update_texture()
 			
 			return true
 	return false
 
 func create_natural_resources_based_on_ground_tiles():
+	print("create_natural_resources_based_on_ground_tiles")
 	var cell_type: MyMap.Minimap_Cell_Type = MyMap.Minimap_Cell_Type.Ground
 	var source_id = MyMap.get_source_id(cell_type)
 	var atlas_coords = MyMap.get_atlas_coords(cell_type)
@@ -88,23 +95,27 @@ func attempt_to_spawn_in_tiles(max_attempt_count: int, tiles: Array[Vector2i]) -
 		if is_constructible == -1:
 			continue
 		
-		var instance = NATURAL_RESOURCE.instantiate()
+		var instance: NaturalResource = NATURAL_RESOURCE.instantiate()
 		
 		instance.position = tile_map.ground_layer.map_to_local(pos)
 		
-		var cell_type = NaturalResources.get_natural_resource_tile_type(
+		var cell_type: MyMap.Minimap_Cell_Type = NaturalResources.get_natural_resource_tile_type(
 			res_key
 		)
-	
+		
+		instance.natural_resource_id = res_key
+		
 		tile_map.build_entityStatic(
-			instance, pos, cell_type
+			instance,
+			pos,
+			cell_type
 		)
 		
 		add_child(instance)
 		
 		# Info: we do this here because it triggers something
 		# with the child nodes
-		instance.natural_resource_id = res_key
+		instance.update_texture()
 		
 		return true
 	return false

@@ -10,7 +10,7 @@ Signs pack by iPoly3D [CC0] via [Poly Pizza](https://poly.pizza/bundle/Signs-pac
 
 All the [Kay Lousberg](https://kaylousberg.com/game-assets) are provided under the CC0 license
 
-The licenses for the Kenney assets are provided in their respective folders.
+The licenses for the [Kenney](https://kenney.nl/) assets are provided in their respective folders.
 
 [Low Poly Medieval Weapons](https://lowpolyassets.itch.io/low-poly-medieval-weapons) by [lowpolyassets](https://lowpolyassets.itch.io/) is provided under the [CC0] license
 
@@ -57,6 +57,15 @@ Founded in 2004, Openclipart is an online media collection of more than 180,000 
 See: https://openclipart.org/share
 
 [Spain flag (bevelled)](https://openclipart.org/detail/275456/flag-of-spain) by @Firkin 
+
+https://openclipart.org/detail/301807/weight-icon
+
+## OpenGameArt
+
+[healthbar-sprite](https://opengameart.org/content/healthbar-sprite) from ArtBIT, under the [CC0 license](https://creativecommons.org/publicdomain/zero/1.0/).
+
+[Topdown Tileset](https://opengameart.org/content/topdown-tileset) from [Scribe!](https://opengameart.org/users/scribe), under the [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+Based on Clint Bellanger's [Grass and Water Tiles](https://opengameart.org/content/grass-and-water-tiles), [CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ## Le Lu VFX
 

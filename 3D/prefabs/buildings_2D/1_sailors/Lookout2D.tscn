@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://db720ojlrbb7a"]
+
+[ext_resource type="Script" uid="uid://b3fsar2koh61e" path="res://3D/prefabs/buildings_2D/1_sailors/lookout_2d.gd" id="1_4mf14"]
+
+[node name="Lookout2d" type="Node2D" unique_id=1659849208]
+script = ExtResource("1_4mf14")

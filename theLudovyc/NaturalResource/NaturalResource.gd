@@ -18,6 +18,11 @@ const datas = {
 		Datas.Width: 3,
 		Datas.Height: 3,
 	},
+	NaturalResources.Ids.IronDeposit: {
+		Datas.Texture: preload("uid://b5uffkbhxmr6j"),
+		Datas.Width: 4,
+		Datas.Height: 4,
+	},
 }
 
 var natural_resource_id: NaturalResources.Ids = -1:
@@ -33,9 +38,12 @@ var natural_resource_id: NaturalResources.Ids = -1:
 			
 			width = data[Datas.Width]
 			height = data[Datas.Height]
-			sprite_2d.texture = data[Datas.Texture]
-			
-			update_offset()
+
+func update_texture():
+	var data = datas.get(natural_resource_id)
+	sprite_2d.texture = data[Datas.Texture]
+	
+	update_offset()
 
 var event_bus: EventBus
 #@onready var event_bus: EventBus = %EventBus

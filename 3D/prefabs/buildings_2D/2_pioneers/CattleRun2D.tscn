@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dwbpwf6nk6j8r"]
+
+[ext_resource type="Script" uid="uid://c1bqknb86ge0e" path="res://3D/prefabs/buildings_2D/2_pioneers/cattle_run_2d.gd" id="1_ixx5t"]
+
+[node name="Pigsty2d" type="Node2D" unique_id=1237261915]
+script = ExtResource("1_ixx5t")

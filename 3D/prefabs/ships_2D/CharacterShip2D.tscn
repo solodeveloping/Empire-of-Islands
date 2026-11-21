@@ -86,6 +86,7 @@ target_position = Vector2(60, 180)
 path_desired_distance = 150.0
 target_desired_distance = 250.0
 path_max_distance = 200.0
+debug_enabled = true
 
 [node name="SelectionSprite2D" type="Sprite2D" parent="." unique_id=2066181394]
 scale = Vector2(1.5, 1.5)

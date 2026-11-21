@@ -4,11 +4,11 @@ class_name TradeExchangeSummaryFloatingUI2D
 @onready var trade_exchange_summary_floating_ui: TradeExchangeSummaryFloatingUI = $TradeExchangeSummaryFloatingUi
 
 func _ready() -> void:
-	print("TradeExchangeSummaryFloatingUI2D:_ready")
+	#print("TradeExchangeSummaryFloatingUI2D:_ready")
 	call_deferred("start_tween")
 
 func start_tween():
-	print("start_tween")
+	#print("start_tween")
 	var tween = create_tween()
 	tween.tween_property(
 		self,

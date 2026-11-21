@@ -34,11 +34,13 @@ var cycle_food_consumed = {}
 func instantiate_building(building_id: Buildings.Ids) -> Building2D:
 	var instance = Building_2D_Scene.instantiate() as Building2D
 	
+	instance.building_id = building_id
+	
 	node_buildings_preview.add_child(instance)
 	
-	# Info: we are doing it after add_child
-	# because it triggers something with his child nodes
-	instance.building_id = building_id
+	# Info: we do this here because it triggers something
+	# with the child nodes
+	instance.update_texture()
 	
 	return instance
 	

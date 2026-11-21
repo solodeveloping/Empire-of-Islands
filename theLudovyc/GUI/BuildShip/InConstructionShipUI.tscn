@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cu6qut851e2re"]
+
+[ext_resource type="Texture2D" uid="uid://b3ofupndssimr" path="res://Art/Image/Gui/Background/MainMenu/ingame.png" id="1_4bqxc"]
+[ext_resource type="Texture2D" uid="uid://bg7lau7ujp2f3" path="res://Art/Image/Units/Frigate/directions/Frigate_SouthWest_atlas_texture.tres" id="2_1fd54"]
+[ext_resource type="Script" uid="uid://b5w50v367moxb" path="res://theLudovyc/GUI/BuildShip/in_construction_ship_ui.gd" id="2_gjr0s"]
+[ext_resource type="Texture2D" uid="uid://b404vwuucqd87" path="res://Art/Image/Gui/Buttons/close.png" id="3_gjr0s"]
+[ext_resource type="Texture2D" uid="uid://cje33ynj0lnqi" path="res://Art/Image/Gui/Buttons/close_h.png" id="4_oupfs"]
+[ext_resource type="Texture2D" uid="uid://cdq2hvl5bwom5" path="res://Art/Image/Gui/Buttons/close_bw.png" id="5_qepv6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r0mue"]
+texture = ExtResource("1_4bqxc")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sfkqh"]
+bg_color = Color(0.6265307, 0.5991821, 0.52568233, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d66px"]
+bg_color = Color(0.85490197, 0.7921569, 0.69803923, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="InConstructionShipUI" type="PanelContainer" unique_id=1757646991]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_r0mue")
+script = ExtResource("2_gjr0s")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1345732915]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_1fd54")
+
+[node name="CancelTextureButton" type="TextureButton" parent="TextureRect" unique_id=2003017378]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Cancel construction (no refunds)"
+texture_normal = ExtResource("3_gjr0s")
+texture_pressed = ExtResource("3_gjr0s")
+texture_hover = ExtResource("4_oupfs")
+texture_disabled = ExtResource("5_qepv6")
+
+[node name="ProgressBar" type="ProgressBar" parent="TextureRect" unique_id=1220708955]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.09765625
+anchor_top = 0.9296875
+anchor_right = 0.8203125
+anchor_bottom = 0.9296875
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_sfkqh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_d66px")
+value = 50.0
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[connection signal="button_up" from="TextureRect/CancelTextureButton" to="." method="_on_CancelTextureButton_button_up"]

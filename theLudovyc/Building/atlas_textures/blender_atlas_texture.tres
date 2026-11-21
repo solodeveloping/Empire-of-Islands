@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://7cbp3j3c6jus"]
+
+[ext_resource type="Texture2D" uid="uid://xqqvo7a5guct" path="res://Art/Image/Buildings/Blender/Blender_idle.png" id="1_4b8nr"]
+
+[resource]
+atlas = ExtResource("1_4b8nr")
+region = Rect2(0, 0, 128, 128)

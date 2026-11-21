@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://csuucolb6fpil"]
+
+[ext_resource type="Script" uid="uid://3t81ikam00je" path="res://3D/prefabs/buildings_2D/5_merchants/public_bath_2d.gd" id="1_r30v2"]
+
+[node name="PublicBath2d" type="Node2D" unique_id=1999053479]
+script = ExtResource("1_r30v2")

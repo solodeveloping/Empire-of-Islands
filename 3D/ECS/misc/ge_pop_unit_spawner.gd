@@ -95,13 +95,13 @@ func create_pop_unit_with_ship(
 	ship: Entity,
 	pop_unit_type: int,
 	faction: Entity,
-	_c_faction: C_Faction,
+	c_faction: C_Faction,
 	# TODO: could have different nationalities
 	ship_nationality: Nationality,
 ) -> Entity:
 	var pop_unit: Entity
 	if spawn_pop_unit_visuals:
-		#print("GE_MapShipSpawner: spawning instance")
+		#print("GE_PopUnitSpawner: spawning instance")
 		var visual = pop_unit_definitions.pick_random()
 		pop_unit = visual.scene.instantiate()
 		# FIXME: does not guarantee unique names
@@ -112,7 +112,9 @@ func create_pop_unit_with_ship(
 		# TODO: find a better system
 		# that handles MMs
 		#pop_unit.disable_physics()
-		pop_unit.add_component(C_PopUnitWithVisual.new())
+		pop_unit.add_component(
+			C_PopUnitWithVisual.new()
+		)
 		
 		# WARN: can't use get_component before it's added to the world
 		
@@ -142,7 +144,9 @@ func create_pop_unit_with_ship(
 				last_name,
 			]
 		),
-		C_PopUnitLocation.new(C_PopUnitLocation.LOCATION.IN_SHIP),
+		C_PopUnitLocation.new(
+			C_PopUnitLocation.LOCATION.IN_SHIP
+		),
 		C_ConsumeResources.new(),
 		C_Nationality.new(ship_nationality),
 		# TODO: could have a more complicated system
@@ -160,14 +164,21 @@ func create_pop_unit_with_ship(
 		C_IsMoving.new(false)
 	])
 	
-	pop_unit.add_relationship(Rels.create_travels_in(
-		ship,
-	))
+	pop_unit.add_relationship(
+		Rels.create_travels_in(
+			ship,
+		)
+	)
 	pop_unit.add_relationship(
 		Rels.create_belongs_to_faction(
 			faction
 		)
 	)
+	if c_faction.faction_id == StaticFactions.local_player_faction_id:
+		ship.add_component(
+			C_LocalFaction.new()
+		)
+	
 	return pop_unit
 
 # This is unused
@@ -181,7 +192,7 @@ func spawn_pop_unit_2D(
 ) -> Entity:
 	var pop_unit: Entity
 	if spawn_pop_unit_visuals:
-		#print("GE_MapShipSpawner: spawning instance")
+		#print("GE_PopUnitSpawner: spawning instance")
 		var visual = pop_unit_definitions.pick_random()
 		pop_unit = visual.scene.instantiate()
 		# FIXME: does not guarantee unique names

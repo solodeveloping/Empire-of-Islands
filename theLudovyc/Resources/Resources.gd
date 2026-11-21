@@ -27,6 +27,23 @@ enum Types {
 	Sugar,
 	# TODO: other types of liquor
 	Liquor,
+	Salt,
+	Cattle,
+	Honey,
+	Grapes,
+	Hops,
+	Beer,
+	Tobacco,
+	Cigars,
+	Cocoa,
+	Confections,
+	Spices,
+	Condiments,
+	MedicinalHerbs,
+	IronOre,
+	IronIngots,
+	Charcoal,
+	Tools,
 }
 
 const Icons = {
@@ -39,6 +56,7 @@ const Icons = {
 	Types.Plank: preload("res://Art/Image/Gui/Icons/Resources/32/004.png"),
 	Types.Potato: preload("res://Art/Image/Gui/Icons/Resources/32/015.png"),
 	Types.Pig: preload("res://Art/Image/Gui/Icons/Resources/32/036.png"),
+	Types.Cattle: preload("uid://xsql24udu3vg"),
 	Types.Meat: preload("res://Art/Image/Gui/Icons/Resources/32/005.png"),
 	Types.Wool: preload("res://Art/Image/Gui/Icons/Resources/32/010.png"),
 	Types.Wheat: preload("res://Art/Image/Gui/Icons/Resources/32/042.png"),
@@ -52,7 +70,23 @@ const Icons = {
 	Types.Textile: preload("res://Art/Image/Gui/Icons/Resources/32/003.png"),
 	Types.Stone: preload("res://Art/Image/Gui/Icons/Resources/32/051.png"),
 	Types.StoneBrick: preload("res://Art/Image/Gui/Icons/Resources/32/052.png"),
+	Types.Salt: preload("uid://cgx4ai7ucbjp7"),
+	Types.IronOre: preload("uid://cq7c6s7v2jkj6"),
+	Types.IronIngots: preload("uid://b6fxwtlna8nnx"),
+	Types.Charcoal: preload("uid://f057fc4g43b7"),
+	Types.Tools: preload("uid://coxtq1wymx47"),
 	# Level 4
+	Types.Honey: preload("uid://b7bvyubqbjdqs"),
+	Types.Grapes: preload("uid://c4o7hx0kgn0by"),
+	Types.Hops: preload("uid://dduu7s00g6lqd"),
+	Types.Beer: preload("uid://clyhdkx8qoo3i"),
+	Types.Tobacco: preload("uid://o5d0lo5fryo1"),
+	Types.Cigars: preload("uid://s7hew2muqik4"),
+	Types.Cocoa: preload("uid://t28stg4a7p30"),
+	Types.Confections: preload("uid://0dv55tpv7a40"),
+	Types.Spices: preload("uid://cv61q4dv7a75k"),
+	Types.Condiments: preload("uid://y2idb63mtmfa"),
+	Types.MedicinalHerbs: preload("uid://jv18k80kpqru"),
 	# Others
 	Types.Tomato: preload("uid://dsu42ubiaxcqq"),
 }
@@ -110,10 +144,20 @@ const datas = {
 		Datas.Name: &"Plank",
 		Datas.Type: Types.Plank,
 	},
+	Types.Hops:
+	{
+		Datas.Name: &"Hops",
+		Datas.Type: Types.Hops,
+	},
 	Types.Pig:
 	{
 		Datas.Name: &"Pig",
 		Datas.Type: Types.Pig,
+	},
+	Types.Cattle:
+	{
+		Datas.Name: &"Cattle",
+		Datas.Type: Types.Cattle,
 	},
 	Types.Flour:
 	{
@@ -140,6 +184,11 @@ const datas = {
 		Datas.Name: &"Liquor",
 		Datas.Type: Types.Liquor,
 	},
+	Types.Beer:
+	{
+		Datas.Name: &"Beer",
+		Datas.Type: Types.Beer,
+	},
 	# Level 3
 	Types.Meat:
 	{
@@ -160,6 +209,72 @@ const datas = {
 	{
 		Datas.Name: &"Stone brick",
 		Datas.Type: Types.StoneBrick,
+	},
+	Types.Salt:
+	{
+		Datas.Name: &"Salt",
+		Datas.Type: Types.Salt,
+	},
+	Types.IronOre:
+	{
+		Datas.Name: &"Iron ore",
+		Datas.Type: Types.IronOre,
+	},
+	Types.IronIngots:
+	{
+		Datas.Name: &"Iron ingots",
+		Datas.Type: Types.IronIngots,
+	},
+	Types.Charcoal:
+	{
+		Datas.Name: &"Charcoal",
+		Datas.Type: Types.Charcoal,
+	},
+	# Level 4
+	Types.Honey:
+	{
+		Datas.Name: &"Honey",
+		Datas.Type: Types.Honey,
+	},
+	Types.Grapes:
+	{
+		Datas.Name: &"Grapes",
+		Datas.Type: Types.Grapes,
+	},
+	Types.Tobacco:
+	{
+		Datas.Name: &"Tobacco",
+		Datas.Type: Types.Tobacco,
+	},
+	Types.Cigars:
+	{
+		Datas.Name: &"Cigars",
+		Datas.Type: Types.Cigars,
+	},
+	Types.Cocoa:
+	{
+		Datas.Name: &"Cocoa",
+		Datas.Type: Types.Cocoa,
+	},
+	Types.Confections:
+	{
+		Datas.Name: &"Confections",
+		Datas.Type: Types.Confections,
+	},
+	Types.Spices:
+	{
+		Datas.Name: &"Spices",
+		Datas.Type: Types.Spices,
+	},
+	Types.Condiments:
+	{
+		Datas.Name: &"Condiments",
+		Datas.Type: Types.Condiments,
+	},
+	Types.MedicinalHerbs:
+	{
+		Datas.Name: &"Medicinal herbs",
+		Datas.Type: Types.MedicinalHerbs,
 	},
 }
 
@@ -217,3 +332,22 @@ const Foods = [
 
 static func is_food(resource_type: Types) -> bool:
 	return Foods.has(resource_type)
+
+static func add_cost_to_rich_text_label(
+	rtl: RichTextLabel,
+	# type, cost, has_it
+	building_cost: Array,
+):
+	for i in range(building_cost.size()):
+		var cost = building_cost[i]
+
+		if i > 0:
+			rtl.add_text(" / ")
+		
+		if cost[2] == false:
+			rtl.append_text("[color=red]" + \
+				str(cost[1]) + "[/color] ")
+		else:
+			rtl.add_text(str(cost[1]) + " ")
+		rtl.add_image(Resources.Icons[cost[0]], 20)
+	

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dq3bperolwi5y"]
+
+[ext_resource type="Script" uid="uid://3h30icb8b4qc" path="res://3D/prefabs/buildings_2D/3_settlers/charcoal_burner_2d.gd" id="1_kog17"]
+
+[node name="CharcoalBurner2d" type="Node2D" unique_id=1629873056]
+script = ExtResource("1_kog17")

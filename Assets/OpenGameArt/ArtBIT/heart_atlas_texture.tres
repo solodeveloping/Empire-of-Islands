@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://00oh0flkkvi5"]
+
+[ext_resource type="Texture2D" uid="uid://d3tu2bv7gwmlk" path="res://Assets/OpenGameArt/ArtBIT/heart.png" id="1_b8axl"]
+
+[resource]
+atlas = ExtResource("1_b8axl")
+region = Rect2(0, 0, 17, 15)

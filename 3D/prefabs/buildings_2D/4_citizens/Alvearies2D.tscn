@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kgwndj174co2"]
+
+[ext_resource type="Script" uid="uid://daoxa5vxmeuyx" path="res://3D/prefabs/buildings_2D/4_citizens/alvearies_2d.gd" id="1_m2o5e"]
+
+[node name="Alvearies2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_m2o5e")

@@ -49,12 +49,20 @@ func _on_pop_unit_reached_move_target(
 					POP_UNIT_WORK_SYSTEM.TIMER_BASED_HIDE_POP:
 						entity.hide()
 						entity.disable_physics()
-						var works_at = entity.get_relationship(Rels.works_at)
+						var works_at = entity.get_relationship(
+							Rels.works_at
+						)
 						if !works_at:
 							printerr("!works_at but reached workplace")
-						var c_workers: C_Workers = works_at.target.get_component(C_Workers)
-						var c_unit: C_PopUnit = entity.get_component(C_PopUnit)
-						var workers: WorkerQuantity = c_workers.present_workers.get(c_unit.pop_type)
+						var c_workers: C_Workers = works_at.target.get_component(
+							C_Workers
+						)
+						var c_unit: C_PopUnit = entity.get_component(
+							C_PopUnit
+						)
+						var workers: WorkerQuantity = c_workers.present_workers.get(
+							c_unit.pop_type
+						)
 						workers.worker_count += 1
 					_:
 						printerr("pop_unit_work_system %s is not implemented" % [

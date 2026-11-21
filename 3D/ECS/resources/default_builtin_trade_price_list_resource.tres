@@ -9,6 +9,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 5
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_efsv7"]
@@ -18,6 +19,7 @@ initial_sell_price = 30
 max_sell_price_variation = 3
 initial_buy_price = 25
 max_buy_price_variation = 3
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_n3oqw"]
@@ -27,6 +29,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 5
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_bry1t"]
@@ -36,6 +39,7 @@ initial_sell_price = 20
 max_sell_price_variation = 2
 initial_buy_price = 15
 max_buy_price_variation = 2
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_cqqty"]
@@ -45,6 +49,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 5
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_igr1f"]
@@ -54,6 +59,7 @@ initial_sell_price = 20
 max_sell_price_variation = 2
 initial_buy_price = 15
 max_buy_price_variation = 2
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_mc2sr"]
@@ -63,6 +69,7 @@ initial_sell_price = 30
 max_sell_price_variation = 3
 initial_buy_price = 25
 max_buy_price_variation = 3
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_pkadk"]
@@ -72,6 +79,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 15
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_og528"]
@@ -81,6 +89,7 @@ initial_sell_price = 20
 max_sell_price_variation = 2
 initial_buy_price = 15
 max_buy_price_variation = 2
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_xej2v"]
@@ -90,6 +99,7 @@ initial_sell_price = 20
 max_sell_price_variation = 2
 initial_buy_price = 15
 max_buy_price_variation = 2
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_x265o"]
@@ -99,6 +109,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 5
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_4rk3d"]
@@ -108,6 +119,7 @@ initial_sell_price = 20
 max_sell_price_variation = 2
 initial_buy_price = 15
 max_buy_price_variation = 2
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_ngjoy"]
@@ -117,6 +129,7 @@ initial_sell_price = 30
 max_sell_price_variation = 3
 initial_buy_price = 25
 max_buy_price_variation = 3
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_56ujn"]
@@ -126,6 +139,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 5
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_opf2b"]
@@ -135,6 +149,7 @@ initial_sell_price = 10
 max_sell_price_variation = 1
 initial_buy_price = 5
 max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [sub_resource type="Resource" id="Resource_2whpa"]
@@ -144,9 +159,190 @@ initial_sell_price = 20
 max_sell_price_variation = 2
 initial_buy_price = 15
 max_buy_price_variation = 2
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_g4rse"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 19
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_4amk4"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 20
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_if4nj"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 22
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_tgnu4"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 23
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_0grc0"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 24
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_f8w88"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 25
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_vxory"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 26
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_6ws8l"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 27
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_yqd48"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 28
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_hibtf"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 29
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_5b3eo"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 30
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_h2xwg"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 31
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_yvivl"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 32
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_sec67"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 33
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_5angc"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 34
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_0wccf"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 35
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_8cjh2"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 36
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
+metadata/_custom_type_script = "uid://to15tmro3nc6"
+
+[sub_resource type="Resource" id="Resource_ooua1"]
+script = ExtResource("1_nj44d")
+builtin_resource_id = 18
+initial_sell_price = 10
+max_sell_price_variation = 1
+initial_buy_price = 5
+max_buy_price_variation = 1
+main_square_initial_sell_price = 5
 metadata/_custom_type_script = "uid://to15tmro3nc6"
 
 [resource]
 script = ExtResource("2_owdie")
-list = Array[ExtResource("1_nj44d")]([SubResource("Resource_245iv"), SubResource("Resource_efsv7"), SubResource("Resource_n3oqw"), SubResource("Resource_bry1t"), SubResource("Resource_cqqty"), SubResource("Resource_igr1f"), SubResource("Resource_mc2sr"), SubResource("Resource_pkadk"), SubResource("Resource_og528"), SubResource("Resource_xej2v"), SubResource("Resource_x265o"), SubResource("Resource_4rk3d"), SubResource("Resource_ngjoy"), SubResource("Resource_56ujn"), SubResource("Resource_opf2b"), SubResource("Resource_2whpa")])
+list = Array[ExtResource("1_nj44d")]([SubResource("Resource_245iv"), SubResource("Resource_efsv7"), SubResource("Resource_n3oqw"), SubResource("Resource_bry1t"), SubResource("Resource_cqqty"), SubResource("Resource_igr1f"), SubResource("Resource_mc2sr"), SubResource("Resource_pkadk"), SubResource("Resource_og528"), SubResource("Resource_xej2v"), SubResource("Resource_x265o"), SubResource("Resource_4rk3d"), SubResource("Resource_ngjoy"), SubResource("Resource_56ujn"), SubResource("Resource_opf2b"), SubResource("Resource_2whpa"), SubResource("Resource_g4rse"), SubResource("Resource_4amk4"), SubResource("Resource_if4nj"), SubResource("Resource_tgnu4"), SubResource("Resource_0grc0"), SubResource("Resource_f8w88"), SubResource("Resource_vxory"), SubResource("Resource_6ws8l"), SubResource("Resource_yqd48"), SubResource("Resource_hibtf"), SubResource("Resource_5b3eo"), SubResource("Resource_h2xwg"), SubResource("Resource_yvivl"), SubResource("Resource_sec67"), SubResource("Resource_5angc"), SubResource("Resource_0wccf"), SubResource("Resource_8cjh2"), SubResource("Resource_ooua1")])
 metadata/_custom_type_script = "uid://m3kikw27jqnm"

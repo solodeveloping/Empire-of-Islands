@@ -51,6 +51,7 @@ var asp_build = AudioStreamPlayer.new()
 var asp_voice = AudioStreamPlayer.new()
 
 func _ready() -> void:
+	print("Audio:_ready")
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 	asp_click.bus = "Effects"

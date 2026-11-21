@@ -1,4 +1,8 @@
 extends VBoxContainer
+## @deprecated: we are using the other UI now
+
+# TODO: open issue: deprecated is not visible in tree or view
+# https://github.com/godotengine/godot-proposals/discussions/6559
 
 var event_bus: EventBus = null
 
@@ -82,4 +86,9 @@ func _on_receive_update_order_buy(resource_type: Resources.Types, buy_amount: in
 
 
 func _on_receive_money_production_rate_updated(production_rate):
-	tooltip.set_money_production_rate_info(production_rate)
+	print("_on_receive_money_production_rate_updated")
+	# FIXME: dirty fix
+	# it was triggering regularly
+	# erasing the content of the tooltip
+	if !Global.use_ecs:
+		tooltip.set_money_production_rate_info(production_rate)

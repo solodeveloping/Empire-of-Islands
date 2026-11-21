@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cob13olyyn323" path="res://Art/Image/Gui/Buttons/down_15_h.png" id="9_oxgtq"]
 [ext_resource type="Texture2D" uid="uid://dluuf8nag8n0t" path="res://Art/Image/Gui/Buttons/down_15.png" id="10_pmk2o"]
 
-[node name="ResourceTradingItemUi" type="MarginContainer" unique_id=1786308434]
+[node name="ResourceTradingItemUI" type="MarginContainer" unique_id=1786308434]
 custom_maximum_size = Vector2(-1, 100)
 anchors_preset = 15
 anchor_right = 1.0

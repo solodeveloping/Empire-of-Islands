@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bhb3ppcp7r65e"]
+
+[ext_resource type="Script" uid="uid://bkxgmai7u4q3l" path="res://3D/prefabs/buildings_2D/4_citizens/herbary_2d.gd" id="1_jfhaw"]
+
+[node name="Herbary2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_jfhaw")

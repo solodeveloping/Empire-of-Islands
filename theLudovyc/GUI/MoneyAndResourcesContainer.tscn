@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b36bl6fmufdh"]
 
+[ext_resource type="Script" uid="uid://mladxiktth4q" path="res://theLudovyc/GUI/money_and_resources_container.gd" id="1_28ttq"]
 [ext_resource type="PackedScene" uid="uid://dm2nc5paqgg5i" path="res://theLudovyc/GUI/ResourceControl.tscn" id="1_qhaj4"]
 [ext_resource type="Script" uid="uid://bcdb83064j5pw" path="res://theLudovyc/GUI/MoneyControl.gd" id="2_28ttq"]
 
@@ -9,15 +10,16 @@ offset_top = 20.0
 offset_right = 1192.0
 offset_bottom = 238.0
 columns = 6
+script = ExtResource("1_28ttq")
 
 [node name="ControlMoney" parent="." unique_id=1869868042 instance=ExtResource("1_qhaj4")]
 layout_mode = 2
 script = ExtResource("2_28ttq")
 
-[node name="PanelContainer" parent="ControlMoney/HBoxContainer" index="1"]
+[node name="PanelContainer" parent="ControlMoney/HBoxContainer" parent_id_path=PackedInt32Array(1869868042, 898529882) index="1" unique_id=1324266219]
 tooltip_text = "Money"
 
-[node name="TextureButton" parent="ControlMoney" index="1"]
+[node name="TextureButton" parent="ControlMoney" index="1" unique_id=762120082]
 tooltip_text = "Money"
 script = null
 
@@ -29,10 +31,10 @@ resource_type = 3
 layout_mode = 2
 resource_type = 1
 
-[node name="PanelContainer" parent="ControlResourceTextile/HBoxContainer" index="1"]
+[node name="PanelContainer" parent="ControlResourceTextile/HBoxContainer" parent_id_path=PackedInt32Array(1587244381, 898529882) index="1" unique_id=1324266219]
 tooltip_text = "Textile"
 
-[node name="TextureButton" parent="ControlResourceTextile" index="1"]
+[node name="TextureButton" parent="ControlResourceTextile" index="1" unique_id=762120082]
 tooltip_text = "Textile"
 
 [node name="ControlResourceGameMeat" parent="." unique_id=1026927580 instance=ExtResource("1_qhaj4")]
@@ -83,6 +85,10 @@ resource_type = 11
 [node name="ControlResourceBread" parent="." unique_id=658462027 instance=ExtResource("1_qhaj4")]
 layout_mode = 2
 resource_type = 12
+
+[node name="ControlResourceSalt" parent="." unique_id=308373375 instance=ExtResource("1_qhaj4")]
+layout_mode = 2
+resource_type = 20
 
 [node name="ControlResourceStone2" parent="." unique_id=649892522 instance=ExtResource("1_qhaj4")]
 layout_mode = 2

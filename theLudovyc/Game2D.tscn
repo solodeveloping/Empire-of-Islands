@@ -42,7 +42,7 @@
 [ext_resource type="AudioStream" uid="uid://dmf1nh1vw7ykm" path="res://Art/Sound/Music/Ambient/goldenvalley.ogg" id="15_gjnua"]
 [ext_resource type="Script" uid="uid://b4x16tyyfihmb" path="res://addons/gaea/nodes/renderers/tilemap_renderer.gd" id="15_idqfw"]
 [ext_resource type="Script" uid="uid://b3vi2ingux88g" path="res://addons/gecs/lib/system_group.gd" id="15_jpsas"]
-[ext_resource type="Script" uid="uid://bpnyku4wivd2w" path="res://3D/ECS/systems/s_simple_transfer_resources.gd" id="16_aq1vs"]
+[ext_resource type="Script" uid="uid://bpnyku4wivd2w" path="res://3D/ECS/systems/production/s_simple_transfer_resources.gd" id="16_aq1vs"]
 [ext_resource type="Script" uid="uid://cj08rybcfwlle" path="res://addons/gaea/resources/materials/gaea_material.gd" id="16_gdr3j"]
 [ext_resource type="AudioStream" uid="uid://mbu7kx7ksu2y" path="res://Art/Sound/Music/Ambient/uh_gameplay2.ogg" id="16_rrjhd"]
 [ext_resource type="Script" uid="uid://db6vw0iasnipd" path="res://3D/ECS/systems/production/s_production.gd" id="17_hkbek"]
@@ -65,13 +65,16 @@
 [ext_resource type="Script" uid="uid://cq780xetjuetc" path="res://theLudovyc/NaturalResourcesContainer.gd" id="23_2ktmp"]
 [ext_resource type="Texture2D" uid="uid://cwpcc5s4i65os" path="res://Art/Temp/red_tile_transparent_border_2.png" id="23_4a8xc"]
 [ext_resource type="Script" uid="uid://dnmdvjs670ccj" path="res://3D/ECS/systems/ships/s_auto_find_closest_dock.gd" id="23_vmeqi"]
+[ext_resource type="AudioStream" uid="uid://b18ey6si4u67d" path="res://Assets/OpenGameArt/Little Robot Sound Factory/Coins Sound Library/Wav/Coins_Few/Coins_Few_00.wav" id="24_b1rl3"]
 [ext_resource type="Script" uid="uid://bknr5cftxu2cy" path="res://3D/ECS/systems/ships/s_ship_waiting_at_dock.gd" id="24_me28b"]
 [ext_resource type="Texture2D" uid="uid://bqcfoaibu2m5r" path="res://Art/Temp/white_tile_transparent_border_2.png" id="24_mgpa3"]
 [ext_resource type="Script" uid="uid://bc1h6qk6bfh34" path="res://3D/ECS/systems/population/s_population_misc.gd" id="25_ppttw"]
+[ext_resource type="AudioStream" uid="uid://glqsn6y0y2vb" path="res://Assets/OpenGameArt/Little Robot Sound Factory/Fantasy Sound Effects Library/Wav/Inventory_Open_00.wav" id="25_qvtdg"]
 [ext_resource type="Script" uid="uid://ky0y5vb0citw" path="res://3D/ECS/systems/faction/s_faction_misc.gd" id="26_r4opw"]
 [ext_resource type="Script" uid="uid://bfcfkv30j1ain" path="res://3D/ECS/observers/population/o_population_observer.gd" id="27_yr2qp"]
 [ext_resource type="Script" uid="uid://d0kb8ba4r3r77" path="res://3D/ECS/observers/population/o_populaton_movement_observer.gd" id="28_ynyqg"]
 [ext_resource type="Script" uid="uid://kj6ciqldjrt1" path="res://3D/ECS/observers/building/o_building_added_observer.gd" id="29_huqn6"]
+[ext_resource type="Script" uid="uid://b742n3mhwtdoo" path="res://3D/ECS/observers/o_ship_builder_observer.gd" id="29_uv3x8"]
 [ext_resource type="Script" uid="uid://g8evd6jpepr5" path="res://3D/ECS/observers/o_ship_misc_observer.gd" id="30_5te4q"]
 [ext_resource type="Script" uid="uid://c7xxoy0nw3jam" path="res://3D/ECS/observers/o_ship_trading_observer.gd" id="31_hrxim"]
 [ext_resource type="Script" uid="uid://b3ds2b80817im" path="res://3D/ECS/observers/building/o_building_misc_observer.gd" id="32_llcbi"]
@@ -88,6 +91,7 @@
 [ext_resource type="Script" uid="uid://cr8q6muvwhowx" path="res://3D/ECS/systems/movement/s_character_body_3d_movement.gd" id="41_tdah1"]
 [ext_resource type="Script" uid="uid://bhaoj88p1r13e" path="res://3D/ECS/systems/s_spatial_binning.gd" id="42_3rnm1"]
 [ext_resource type="Script" uid="uid://b7qlhw7m1kx21" path="res://3D/ECS/systems/navigation/s_follow_target.gd" id="43_7nel1"]
+[ext_resource type="Script" uid="uid://cu1070lg1oph8" path="res://3D/ECS/systems/ships/s_ship_production.gd" id="43_if4nj"]
 [ext_resource type="Script" uid="uid://c5gxomh6oa3ur" path="res://3D/ECS/systems/combat/s_aggro_using_area_3ds.gd" id="44_7i0t0"]
 [ext_resource type="Script" uid="uid://bdgs142g0wlm7" path="res://3D/ECS/systems/combat/s_deaggro.gd" id="45_fiyky"]
 [ext_resource type="Script" uid="uid://b4hebekeosrfw" path="res://3D/ECS/systems/combat/s_attack.gd" id="46_j2rmh"]
@@ -105,9 +109,11 @@
 [ext_resource type="Script" uid="uid://dmngn2gni6b6" path="res://3D/ECS/systems/movement/s_character_body_2d_movement.gd" id="64_xj5m0"]
 [ext_resource type="Shader" uid="uid://q6642plydoct" path="res://VFX/2D/water/water_shader_2D_1.gdshader" id="77_3j8bx"]
 [ext_resource type="Script" uid="uid://cc1run5l8ipia" path="res://3D/ECS/systems/debug/s_misc_debug_2.gd" id="78_mp0iy"]
+[ext_resource type="Script" uid="uid://c3h1jxwuc2027" path="res://3D/ECS/systems/debug/s_building_debug.gd" id="82_u8xak"]
 [ext_resource type="Script" uid="uid://bk5wb7xyu8f3p" path="res://3D/ECS/misc/ge_map_ship_spawner_2d.gd" id="83_tdah1"]
 [ext_resource type="Script" uid="uid://c3loctwsp2onb" path="res://3D/ECS/entities/e_map_exit_2d.gd" id="84_tdah1"]
 [ext_resource type="Script" uid="uid://coleo8w8s6w3i" path="res://theLudovyc/movement_2d.gd" id="87_gjnua"]
+[ext_resource type="Script" uid="uid://cpht101lc1jh1" path="res://3D/misc/definitions/cost_definition.gd" id="88_h74k1"]
 [ext_resource type="PackedScene" uid="uid://csj7g4n1rfq6i" path="res://3D/prefabs/ships_2D/CharacterShip2D.tscn" id="88_rrjhd"]
 [ext_resource type="Script" uid="uid://b6k13gc2m4e5s" path="res://addons/gecs/ecs/component.gd" id="94_7i0t0"]
 [ext_resource type="Script" uid="uid://dgb2rtm4fbr7y" path="res://3D/ECS/components/gameplay/c_cargo_storage.gd" id="95_fiyky"]
@@ -116,14 +122,51 @@
 [ext_resource type="Texture2D" uid="uid://cy7867fyflts7" path="res://Assets/jess-hammer/GrassTexture1_2.png" id="100_gqqjt"]
 [ext_resource type="TileSet" uid="uid://q8k2psomk2g3" path="res://theLudovyc/new_tile_set_3.tres" id="101_gtdd8"]
 [ext_resource type="Shader" uid="uid://cay0w8v8ufppp" path="res://VFX/2D/fow/fow_of_war_2.gdshader" id="101_x1qji"]
+[ext_resource type="Script" uid="uid://bexxxgjwrfo7k" path="res://3D/ECS/components/gameplay/ships/c_ship_population.gd" id="102_lpako"]
 [ext_resource type="Script" uid="uid://dykf6ioo0d0e2" path="res://GUI/fog_of_war/fow_texture_rect_2d.gd" id="102_x4ui3"]
+[ext_resource type="Texture2D" uid="uid://p0sb2mxycv0m" path="res://Art/Image/Terrain/resources/fish/idle/45/000.png" id="106_ktr8f"]
+[ext_resource type="Texture2D" uid="uid://04cqd4hjp6rn" path="res://Art/Image/Terrain/resources/fish/idle/45/001.png" id="107_kda74"]
+[ext_resource type="Shader" uid="uid://bid7r6x7ne2yg" path="res://VFX/2D/tree/foliage_wind_shader_1.gdshader" id="107_qvtdg"]
+[ext_resource type="Texture2D" uid="uid://bgy8ifkktph5o" path="res://Art/Image/Terrain/resources/fish/idle/45/002.png" id="108_2tdpu"]
+[ext_resource type="Texture2D" uid="uid://ypdxpx7wejw0" path="res://Art/Image/Terrain/resources/fish/idle/45/003.png" id="109_6i5iu"]
+[ext_resource type="Texture2D" uid="uid://celyqiwckkkvn" path="res://Art/Image/Terrain/resources/fish/idle/45/004.png" id="110_dflhf"]
+[ext_resource type="Texture2D" uid="uid://bjq277thtjftr" path="res://Art/Image/Terrain/resources/fish/idle/45/005.png" id="111_2s518"]
+[ext_resource type="Texture2D" uid="uid://c0yvi248icxxk" path="res://Art/Image/Terrain/resources/fish/idle/45/006.png" id="112_g8ffb"]
+[ext_resource type="Texture2D" uid="uid://dyvh5or2wypev" path="res://Art/Image/Terrain/resources/fish/idle/45/007.png" id="113_8d676"]
+[ext_resource type="Texture2D" uid="uid://h6kqfh1mp735" path="res://Art/Image/Terrain/resources/fish/idle/45/008.png" id="114_aoqid"]
 [ext_resource type="Shader" uid="uid://cw2e7e65gkvgk" path="res://VFX/minimap/MinimapTextureShader1/minimap_texture_shader_2d.gdshader" id="114_dk3lx"]
 [ext_resource type="Texture2D" uid="uid://bs23cjtyngrlu" path="res://Assets/Solo/minimap_0.png" id="114_e40r8"]
 [ext_resource type="Texture2D" uid="uid://bo4oi36wmu0k0" path="res://Art/Image/Gui/Background/Widgets/map_bg_2.png" id="114_l4ocx"]
 [ext_resource type="Texture2D" uid="uid://dy0rfl61gq6ue" path="res://Art/Image/Gui/Background/Widgets/map_bg_mask.png" id="115_dk3lx"]
 [ext_resource type="Script" uid="uid://cu3evv7ak0rg5" path="res://GUI/minimap/static_minimap_system_2d.gd" id="115_j2rmh"]
+[ext_resource type="Texture2D" uid="uid://ba4mu3d6elafy" path="res://Art/Image/Terrain/resources/fish/idle/45/009.png" id="115_uw51y"]
+[ext_resource type="Texture2D" uid="uid://b4jaxl5r0fefq" path="res://Art/Image/Terrain/resources/fish/idle/45/010.png" id="116_136w1"]
+[ext_resource type="Texture2D" uid="uid://cemhu0w70j4n1" path="res://Art/Image/Terrain/resources/fish/idle/45/011.png" id="117_shrhi"]
+[ext_resource type="Texture2D" uid="uid://34dlkr1hmfgg" path="res://Art/Image/Terrain/resources/fish/idle/45/012.png" id="118_fphe8"]
 [ext_resource type="Texture2D" uid="uid://bpxecalkxbq5w" path="res://Assets/Solo/minimap_0_2d.png" id="118_y4vgi"]
+[ext_resource type="Texture2D" uid="uid://b4a05lgdin3qc" path="res://Art/Image/Terrain/resources/fish/idle/45/013.png" id="119_50635"]
 [ext_resource type="Texture2D" uid="uid://cdnsbe7h1qlsp" path="res://VFX/2D/art/transparent_circle_gradient_texture_2d.tres" id="119_uy5vs"]
+[ext_resource type="Texture2D" uid="uid://758cvktd46md" path="res://Art/Image/Terrain/resources/fish/idle/45/014.png" id="120_1g8o4"]
+[ext_resource type="Texture2D" uid="uid://c4vaj3kr8f2a7" path="res://Art/Image/Terrain/resources/fish/idle/45/015.png" id="121_as5v6"]
+[ext_resource type="Texture2D" uid="uid://da2ky5c4sjtia" path="res://Art/Image/Terrain/resources/fish/idle/45/016.png" id="122_dubg6"]
+[ext_resource type="Texture2D" uid="uid://bowuxpqv2yrn6" path="res://Art/Image/Terrain/resources/fish/idle/45/017.png" id="123_jj826"]
+[ext_resource type="Texture2D" uid="uid://bh3p0n70g0cjd" path="res://Art/Image/Terrain/resources/fish/idle/45/018.png" id="124_dhpxj"]
+[ext_resource type="Shader" uid="uid://cqfj2uynaelh3" path="res://VFX/post_processing/pause/sepia_post_processing_shader_1_no_lines.gdshader" id="124_y3o4g"]
+[ext_resource type="Texture2D" uid="uid://q5yn0t4y4gpx" path="res://Art/Image/Terrain/resources/fish/idle/45/019.png" id="125_5v2nd"]
+[ext_resource type="Script" uid="uid://bcyj5eqlg0nip" path="res://theLudovyc/pause_color_rect.gd" id="125_wew62"]
+
+[sub_resource type="Resource" id="Resource_w8jtg"]
+script = ExtResource("88_h74k1")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_3rnm1"]
+script = ExtResource("54_vhkyg")
+scene = ExtResource("88_rrjhd")
+population_min_capacity = 5
+costs = Array[ExtResource("88_h74k1")]([SubResource("Resource_w8jtg")])
+metadata/_custom_type_script = "uid://b7xs0hemdgjhf"
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_d66px"]
 vertices = PackedVector2Array(4539.5313, -743.0625, 4777.6484, -624, 4699.5313, -584.9375, 4662, -566.1797, 4426, -649.8203, 4426, -662.1797, 4502, -761.8203, 4923.5313, 327.0625, 4886, 345.8203, 3274, 310.1797, 3274, 297.8203, 7402, 89.82031, 7382.3516, 80, 7402, 70.17969, 8167.672, 16, 7210, -230.17969, 7190.3516, -240, 7210, -249.82031, 7210, -262.1797, 7190.3516, -272, 7210, -281.8203, 5834, -918.1797, 5814.3516, -928, 5834, -937.8203, 5834, -950.1797, 5814.3516, -960, 5834, -969.8203, 5834, -982.1797, 5814.3516, -992, 5834, -1001.8203, 5834, -1014.1797, 5814.3516, -1024, 5834, -1033.8203, 3754, -1030.1797, 3734.3516, -1040, 3754, -1049.8203, 3722, -1110.1797, 3702.3516, -1120, 3722, -1129.8203, 3146, -534.1797, 3126.3516, -544, 3146, -553.8203, 3190, -534.1797, 3146, -566.1797, 3126.3516, -576, 3146, -585.8203, 3222, -582.1797, 3222, -569.8203, 4662, -470.1797, 4394, -486.1797, 4374.3516, -496, 4394, -505.8203, 4662, -489.8203, 4681.6406, -480, 3254.3516, 288, 3274, 278.1797, 3178, 153.82031, 3158.3516, 144, 3178, 134.17969, 2730, 633.8203, 2710.3516, 624, 2730, 614.1797, 2730, 601.8203, 2710.3516, 592, 2730, 582.1797, 4138, 889.8203, 4118.3516, 880, 4138, 870.1797, 4182, 889.8203, 4138, 857.8203, 4118.3516, 848, 4138, 838.1797, 4219.5313, 871.0625, 4138, 825.8203, 4118.3516, 816, 4138, 806.1797, 3946, 1145.8203, 3926.3516, 1136, 3946, 1126.1797, 4059.5313, 1143.0625, 5962, 1033.8203, 5942.3516, 1024, 5962, 1014.1797, 7370, 169.82031, 7350.3516, 160, 7370, 150.17969, 5435.5313, 935.0625, 5408, 948.8203, 5398.3516, 944, 5508.4688, 888.9375, 5472, 916.8203, 4074, -102.17969, 4054.3516, -112, 4356.4688, -263.0625, 7172.4688, -312.9375, 7030.3516, -384, 7050, -393.8203, 4598, -873.8203, 4617.6484, -864, 4539.5313, -824.9375, 3908.4688, 1095.0625, 3830.3516, 1056, 3850, 1046.1797, 7178, -118.17969, 7158.3516, -128, 7204.4688, -151.0625, 5770, -854.1797, 5750.3516, -864, 5796.4688, -887.0625, 4388.4688, -680.9375, 4342.3516, -704, 4362, -713.8203, 2006, -441.8203, 2025.6484, -432, 1979.5313, -408.9375, 3210, 393.8203, 3190.3516, 383.9922, 3204.4688, 376.9375, 3242, 345.8203, 3222.3516, 335.9922, 3236.4688, 328.9375, 4010, 665.8203, 3990.3516, 655.9922, 4004.4688, 648.9375, 4970, 1337.8203, 4950.3516, 1327.9922, 4964.4688, 1320.9375, 6858, 489.8203, 6838.3516, 479.9922, 6852.4688, 472.9375, 7274, 249.82031, 7254.3516, 239.99219, 7268.4688, 232.9375, 7370, 137.82031, 7350.3516, 127.99219, 7364.4688, 120.9375, 4566, -985.8203, 4585.6406, -976, 4566, -966.1797, 3972.4688, -952.9375, 4598, -905.8203, 4617.6406, -896, 4598, -886.1797, 4330, -761.8203, 4502, -793.8203, 4521.6406, -784, 4502, -774.1797, 4362, -726.1797, 4324.4688, -744.9375, 4310.3516, -752, 2070, -793.8203, 2089.6406, -784, 2070, -774.1797, 2070, -761.8203, 2089.6406, -752, 2070, -742.1797, 2070, -729.8203, 2089.6406, -720, 2070, -710.1797, 2006, -601.8203, 2025.6406, -592, 2006, -582.1797, 2006, -569.8203, 2025.6406, -560, 2006, -550.1797, 2998, -361.8203, 3017.6406, -352, 2998, -342.1797, 2934, -201.82031, 2953.6406, -192, 2934, -182.17969, 2404.4688, -247.0625, 4662, -553.8203, 4681.6406, -544, 4662, -534.1797, 4394, -601.8203, 4394, -614.1797, 4662, -521.8203, 4681.6406, -512, 4662, -502.1797, 4758, -249.82031, 4777.6406, -240, 4758, -230.17969, 4394, -281.8203, 4758, -217.82031, 4777.6406, -208, 4758, -198.17969, 4726, -73.82031, 4745.6406, -64, 4726, -54.179688, 3274, 265.8203, 6518, 246.17969, 6537.6406, 256, 6528, 260.8203, 6500.4688, 247.0625, 1910, 406.1797, 1929.6406, 416, 1920, 420.8203, 1892.4688, 407.0625, 4886, 358.1797, 4905.6406, 368, 4886, 377.8203, 4886, 390.1797, 4905.6406, 400, 4886, 409.8203, 4854, 534.1797, 4873.6406, 544, 4854, 553.8203, 4854, 566.1797, 4873.6406, 576, 4854, 585.8203, 4790, 662.1797, 4809.6406, 672, 4790, 681.8203, 4580.4688, 759.0625, 4790, 694.1797, 4809.6406, 704, 4790, 713.8203, 4758, 806.1797, 4777.6406, 816, 4758, 825.8203, 4758, 838.1797, 4777.6406, 848, 4768, 852.8203, 4740.4688, 839.0625, 2678, 790.1797, 2697.6406, 800, 2678, 809.8203, 2678, 822.1797, 2697.6406, 832, 2678, 841.8203, 2564.4688, 871.0625, 2742, 918.1797, 2761.6406, 928, 2752, 932.8203, 2724.4688, 919.0625, 4182, 902.1797, 4201.6406, 912, 4182, 921.8203, 4138, 902.1797, 4219.5313, 952.9375, 4457.6484, 1072, 4315.5313, 1143.0625, 4288, 1156.8203, 4260.4688, 1143.0625, 4224, 1124.8203, 4662, -457.8203, 4394, -294.1797, 4356.4688, -312.9375, 4214.3516, -384, 4356.4688, -455.0625, 4394, -473.8203, 7204.4688, -200.9375, 7190.3516, -208, 7210, -217.82031, 7242, -182.17969, 3716.4688, -1080.9375, 3702.3516, -1088, 3722, -1097.8203, 3754, -1062.1797, 2294, -1033.8203, 2313.6484, -1024, 2299.5313, -1016.9375, 2262, -998.1797, 2102, -841.8203, 2121.6484, -832, 2107.5313, -824.9375, 2070, -806.1797, 2070, -697.8203, 2089.6484, -688, 2075.5313, -680.9375, 2038, -662.1797, 2038, -649.8203, 2057.6484, -640, 2043.5313, -632.9375, 2006, -614.1797, 3146, -598.1797, 3126.3516, -608, 3140.4688, -615.0625, 3168, -628.8203, 3195.5313, -615.0625, 3241.6484, -560, 3227.5313, -552.9375, 2966, -249.82031, 2985.6484, -240, 2971.5313, -232.9375, 2934, -214.17969, 4394, -518.1797, 4356.4688, -536.9375, 4342.3516, -544, 4362, -553.8203, 4362, -566.1797, 4342.3516, -576, 4356.4688, -583.0625, 4374.3516, -624, 4388.4688, -631.0625, 4758, -185.82031, 4777.6484, -176, 4763.5313, -168.9375, 4726, -150.17969, 4074, -89.82031, 2006, -537.8203, 2043.5313, -519.0625, 2089.6484, -496, 2043.5313, -472.9375, 2006, -454.1797, 4758, -345.8203, 4795.5313, -327.0625, 4841.6484, -304, 4795.5313, -280.9375, 4758, -262.1797, 3850, 1033.8203, 3830.3516, 1023.9922, 3839.9922, 1019.1719, 3872, 1035.1797, 5471.992, -651.1719, 5444.4688, -664.9375, 5430.3516, -672, 5732.4688, -823.0625, 5504, -667.1797, 7364.4688, 39.0625, 7126.3516, -80, 7140.4688, -87.0625, 7178, -105.82031, 6596.4688, 647.0625, 6582.3516, 640, 6820.4688, 520.9375, 6634, 665.8203, 2916.4688, -407.0625, 3108.4688, -503.0625, 3146, -521.8203, 3190, -521.8203, 3227.5313, -503.0625, 3241.6484, -496, 3035.5313, -392.9375, 2998, -374.1797, 2299.5313, -967.0625, 2313.6484, -960, 2139.5313, -872.9375, 2262, -985.8203, 4100.4688, 775.0625, 3958.3516, 704, 3972.4688, 696.9375, 4010, 678.1797, 3236.4688, 247.0625, 3126.3516, 192, 3140.4688, 184.9375, 3178, 166.17969, 2998, -329.8203, 3035.5313, -311.0625, 3049.6484, -304, 3003.5313, -280.9375, 2966, -262.1797, 4790, 726.1797, 4827.5313, 744.9375, 4841.6484, 752, 4795.5313, 775.0625, 4758, 793.8203, 4448, 1259.1719, 4475.5313, 1272.9375, 4521.6484, 1296, 4507.5313, 1303.0625, 4470, 1321.8203, 4420.4688, 1272.9375, 1627.5313, 200.9375, 1641.6406, 207.99219, 1622, 217.82031, 1590, 182.17969, 1915.5313, 376.9375, 1929.6406, 383.9922, 1910, 393.8203, 1307.5313, 520.9375, 1321.6406, 527.9922, 1302, 537.8203, 2646, 742.1797, 2683.5313, 760.9375, 2697.6406, 767.9922, 2678, 777.8203, 2528, 852.8203, 2747.5313, 888.9375, 2761.6406, 895.9922, 2742, 905.8203, 2267.5313, 1032.9375, 2281.6406, 1039.9922, 2262, 1049.8203, 2230, 1014.1797, 4726, -137.82031, 4763.5313, -119.0625, 4777.6484, -112, 4763.5313, -104.9375, 4726, -86.17969, 6500.4688, 200.9375, 6528, 187.17188, 6555.5313, 200.9375, 6569.6484, 208, 6555.5313, 215.0625, 6518, 233.82031, 6464, 228.82031, 4886, 422.1797, 4923.5313, 440.9375, 4937.6484, 448, 4923.5313, 455.0625, 4886, 473.8203, 4603.5313, -935.0625, 4617.6406, -928, 4598, -918.1797, 4566, -953.8203, 3227.5313, -599.0625, 3241.6406, -592, 3003.5313, -135.0625, 3017.6406, -128, 2998, -118.17969, 2971.5313, -151.0625, 3035.5313, -87.0625, 3049.6406, -80, 3030, -70.17969, 2998, -105.82031, 3067.5313, -39.0625, 3081.6406, -32, 3062, -22.179688, 3030, -57.820313, 4699.5313, -439.0625, 4713.6406, -432, 4694, -422.1797, 4694, -409.8203, 4731.5313, -391.0625, 4763.5313, -375.0625, 4777.6406, -368, 4758, -358.1797, 1622, 134.17969, 1641.6406, 144, 1627.5313, 151.0625, 1590, 169.82031, 4886, 486.1797, 4905.6406, 496, 4891.5313, 503.0625, 4854, 521.8203, 3242, 358.1797, 4854, 598.1797, 4873.6406, 608, 4859.5313, 615.0625, 4827.5313, 631.0625, 4790, 649.8203, 3744, 468.8203, 3679.9922, -971.1719, 3670.3516, -976, 3716.4688, -999.0625, 3712, -987.1797, 2692.4688, 551.0625, 2678.3516, 544, 2687.9922, 539.1719, 2720, 555.1797, 2730, 569.8203, 5540.4688, -648.9375, 5636.4688, -600.9375, 5536, 916.8203, 5504, 932.8203, 5535.992, 875.1719, 5568, 891.1797, 5627.5313, 903.0625, 5595.5313, 919.0625, 5568, 932.8203, 5604.4688, 872.9375, 5636.4688, 856.9375, 5664, 884.8203, 5696, 900.8203, 5663.992, 843.1719, 5696, 859.1797, 5728, 884.8203, 5728, 843.1719, 5760, 859.1797, 5764.4688, 903.0625, 2752, 539.1719, 2779.5313, 552.9375, 7402, 102.17969, 7402, 57.820313, 4182, 934.1797, 4096, 1124.8203, 3946, 1113.8203, 3908.4688, 1016.9375, 4100.4688, 920.9375, 4726, -41.820313, 4763.5313, -23.0625, 4987.5313, 88.9375, 5024, 107.17969, 1659.5313, 248.9375, 1856, 388.8203, 2678, 854.1797, 2715.5313, 872.9375, 2692.4688, 903.0625, 2656, 884.8203, 5663.992, -587.1719, 5696, -603.1797, 3744, -971.1719, 3754, -1017.8203, 3776, -987.1797, 4138, 793.8203, 4042, 630.1797, 4443.5313, 759.0625, 1823.9922, 404.8203, 1764.4688, 375.0625, 1728, 356.8203, 1695.9922, 372.8203, 1668.4688, 359.0625, 1632, 340.8203, 1622, 230.17969, 1243.5313, 488.9375, 4996.4688, 1304.9375, 5051.5313, 1304.9375, 7236.4688, 280.9375, 7332.4688, 200.9375, 5732.4688, -584.9375, 5770, -841.8203, 5764.4688, -568.9375, 4330, -774.1797, 4502, -806.1797, 4260.4688, 1352.9375, 4470, 1334.1797, 5792, 843.1719, 5819.5313, 856.9375, 5924.4688, 983.0625, 5851.5313, 872.9375, 5888, 891.1797, 5962, 1001.8203, 5924.4688, 872.9375, 5988.4688, 840.9375, 1600, 356.8203, 1568, 340.8203, 4187.5313, 1143.0625, 4160, 1156.8203, 4132.4688, 1143.0625, 3946, 1158.1797, 3748.4688, 1256.9375, 3908.4688, 1176.9375, 3899.5313, 1223.0625, 3862, 1241.8203, 3862, 1254.1797, 4544, 740.8203, 5792, -555.1719, 5819.5313, -568.9375, 5984, -651.1797, 5947.5313, -632.9375, 5834, -905.8203, 6400, 251.17969, 6436.4688, 232.9375, 6427.5313, 247.0625, 6400, 260.8203, 6368, 244.82031, 6368, 235.17188, 6336, 251.17969, 6336, 260.8203, 6304, 244.82031, 6299.5313, 232.9375, 5979.5313, 72.9375, 6272, 260.8203, 6240, 244.82031, 6208, 260.8203, 6176, 244.82031, 5952, 59.171875, 6139.5313, 263.0625, 5883.5313, 391.0625, 5920, 75.17969, 5856, 75.17969, 5888, 59.171875, 5856, 404.8203, 5824, 388.8203, 5764.4688, 56.9375, 5792, 43.171875, 5819.5313, 56.9375, 5792, 404.8203, 5760, 388.8203, 5728, 75.17969, 5668.4688, 72.9375, 5695.992, 59.171875, 5727.992, 404.8203, 5508.4688, 295.0625, 5632, 91.17969, 5536, 107.17969, 5572.4688, 88.9375, 5599.992, 75.171875, 5472, 276.8203, 5440, 123.17969, 5476.4688, 104.9375, 5503.992, 91.171875, 5439.992, 292.8203, 5412.4688, 279.0625, 5376, 260.8203, 5376, 123.17969, 5408, 107.171875, 5343.992, 276.8203, 5252.4688, 231.0625, 5280, 107.17969, 5312, 91.171875, 5339.5313, 104.9375, 5216, 212.82031, 5216, 107.17969, 5248, 91.171875, 5184, 228.82031, 5152, 212.82031, 5152, 107.17969, 5184, 91.171875, 5115.5313, 231.0625, 5088, 107.17969, 5120, 91.171875, 5056, 91.171875, 3616, 139.17969, 6858, 502.1797, 7274, 262.1797, 2880, -388.8203, 2820.4688, -391.0625, 2784, -372.8203, 2816, 571.1797, 7210, -294.1797, 7050, -406.1797, 6016, 827.1719, 6043.5313, 840.9375, 6139.5313, 888.9375, 6176, 907.1797, 5962, 1046.1797, 6212.4688, 888.9375, 6596.4688, 696.9375, 6634, 678.1797, 2880, 571.1797, 2730, 646.1797, 2848, 555.1719, 6816, -523.1797, 6784, -507.17188, 6752, -523.1797, 5834, -1046.1797, 3840, -987.1797, 3808, -971.1719, 3876.4688, -968.9375, 3936, -971.1797, 3903.9922, -955.1719, 3392, -1275.1797, 3360, -1259.1719, 3328, -1275.1797, 4095, -2022.8125, 3296, -1259.1719, 3264, -1275.1797, 2976, -1323.1797, 2944, -1307.1719, 2912, -1323.1797, 3456, 155.17969, 3488, 139.17188, 3520, 155.17969, 2752, -59.179688, 2720, -43.171875, 2688, -59.179688, 1728, 763.1797, 1760, 747.1719, 1792, 763.1797, 2230, 1001.8203, 2272, 811.1797, 2304, 795.1719, 2336, 811.1797, 2267.5313, 983.0625, 3264, 1243.1797, 3296, 1227.1719, 3328, 1243.1797, 3424, 1259.1797, 3456, 1243.1719, 3488, 1259.1797, 3648, 1275.1797, 3680, 1259.1719, 3712, 1275.1797, 6528, -443.1797, 6495.992, -427.17188, 6468.4688, -440.9375, 6400, -475.1797, 6367.992, -459.17188, 6340.4688, -472.9375, 3488, -1259.1797, 3455.9922, -1243.1719, 3428.4688, -1256.9375, 3136, -1275.1797, 3103.9922, -1259.1719, 3076.4688, -1272.9375, 3556.4688, 136.9375, 3583.9922, 123.171875, 2848, -43.179688, 2815.9922, -27.171875, 2788.4688, -40.9375, 2655.9922, -43.171875, 2628.4688, -56.9375, 2592, -75.17969, 2304, -228.82031, 2559.9922, -59.171875, 2532.4688, -72.9375, 2235.5313, -263.0625, 2267.5313, -247.0625, 2400, -139.17969, 2367.9922, -123.171875, 2340.4688, -136.9375, 2304, -155.17969, 2176, -260.8203, 2208, -276.8203, 2372.4688, 792.9375, 2399.9922, 779.1719, 2432, 795.1797, 2491.5313, 871.0625, 5540.4688, 1224.9375, 5567.992, 1211.1719, 5600, 1227.1797, 6587.5313, -440.9375, 6560, -427.17188, 5408, -1259.1797, 5371.5313, -1240.9375, 5344, -1227.1719, 5312, -1243.1797, 4923.5313, -1144.9375, 4896, -1131.1719, 4864, -1147.1797, 2779.5313, -1256.9375, 2752, -1243.1719, 2720, -1259.1797, 3360, 139.17969, 3392, 123.171875, 3419.5313, 136.9375, 2107.5313, -56.9375, 2080, -43.171875, 2048, -59.179688, 1979.5313, -24.9375, 1952, -11.171875, 1920, -27.179688, 2176, 795.1797, 2208, 779.1719, 2235.5313, 792.9375, 2656, 1259.1797, 2688, 1243.1719, 2715.5313, 1256.9375, 2752, 1275.1797, 4098.0313, 2055.789, 3040, 1227.1797, 3072, 1211.1719, 3099.5313, 1224.9375, 3136, 1243.1797, 3360, 1227.1719, 3387.5313, 1240.9375, 2336, -244.82031, 2368, -228.82031, 2720, -372.8203, 2752, -388.8203, 4512, 756.8203, 4480, 740.8203, 3712, 484.8203, 3680, 468.8203, 3232, 500.8203, 3200, 516.8203, 3168, 500.8203, 3172.4688, 424.9375, 3210, 406.1797, 3136, 516.8203, 3104, 500.8203, 5211.5313, -1192.9375, 5184, -1179.1719, 5156.4688, -1192.9375, 3227.5313, -1256.9375, 3200, -1243.1719, 3172.4688, -1256.9375, 1924.4688, 696.9375, 1952, 683.1719, 1979.5313, 696.9375, 2916.4688, 1192.9375, 2944, 1179.1719, 2971.5313, 1192.9375, 3172.4688, 1224.9375, 3200, 1211.1719, 3227.5313, 1224.9375, 3524.4688, 1240.9375, 3552, 1227.1719, 3579.5313, 1240.9375, 4096, 1371.1797, 4132.4688, 1352.9375, 4160, 1339.1719, 4187.5313, 1352.9375, 4224, 1371.1797, 5024, 1291.1719, 5348.4688, 1224.9375, 5376, 1211.1719, 5403.5313, 1224.9375, 2687.9922, -388.8203, 2623.9922, 900.8203, 2847.9922, -404.8203, 1535.9922, 356.8203, 1508.4688, 343.0625, 1472, 324.8203, 3328, 516.8203, 3295.9922, 532.8203, 3268.4688, 519.0625, 3643.5313, 487.0625, 3483.5313, 567.0625, 3456, 580.8203, 3428.4688, 567.0625, 3364.4688, 535.0625, 7242, -169.82031, 4970, 1350.1797, 5083.5313, 1320.9375, 5120, 1339.1797, 1206, 470.1797, 1302, 550.1797, 52.210938, 1.0625, 7370, 182.17969, 2102, -854.1797, 2468.4688, 776.9375, 2646, 729.8203, 2934, -169.82031, 4292.4688, -792.9375, 3722, -1142.1797, 4566, -998.1797, 2294, -1046.1797, 3062, -9.8203125, 1622, 121.82031, 1243.5313, 439.0625, 1206, 457.8203, 2262, 1062.1797, 4042, 617.8203, 1435.5313, 343.0625, 1942, -390.1797, 6020.4688, -632.9375, 6436.4688, -456.9375, 6715.5313, -504.9375, 4507.5313, 1352.9375, 4699.5313, 1448.9375, 4736, 1467.1797, 4827.5313, -1128.9375, 4603.5313, -1016.9375, 3684.4688, -1160.9375, 3524.4688, -1240.9375, 5088, -1227.1797, 5051.5313, -1208.9375, 3012.4688, -1304.9375, 2875.5313, -1304.9375, 2436.4688, -120.9375, 2139.5313, -279.0625, 2267.5313, -136.9375, 1979.5313, -359.0625, 2011.5313, -40.9375, 1942, -377.8203, 5472, 1259.1797, 5508.4688, 1240.9375, 3899.5313, 1272.9375, 4059.5313, 1352.9375, 3178, 121.82031, 3323.5313, 120.9375, 3611.5313, 1256.9375, 5275.5313, -1224.9375, 5124.4688, -1208.9375, 1828.4688, 744.9375, 2139.5313, 776.9375, 2788.4688, 1256.9375, 3003.5313, 1208.9375, 5156.4688, 1320.9375, 5435.5313, 1240.9375, 4772.4688, 1448.9375, 4932.4688, 1368.9375, 3652.4688, 120.9375, 4036.4688, -71.0625, 4004.4688, 599.0625, 3780.4688, 487.0625, 2916.4688, 552.9375, 3067.5313, 519.0625, 2683.5313, 711.0625, 2692.4688, 664.9375, 3099.5313, 8.9375, 3140.4688, 103.0625, 2884.4688, -24.9375, 1883.5313, -8.9375, 1659.5313, 103.0625, 7012.4688, -424.9375, 6852.4688, -504.9375, 5796.4688, -1064.9375, 5444.4688, -1240.9375, 2683.5313, -1240.9375, 2331.5313, -1064.9375, 1339.5313, 568.9375, 5636.4688, 1208.9375, 5924.4688, 1064.9375, 1691.5313, 744.9375, 2299.5313, 1080.9375, 2619.5313, 1240.9375)
@@ -276,6 +319,41 @@ script = ExtResource("20_e0571")
 any_of = Array[ExtResource("21_ddc48")]([SubResource("Resource_ngjoy"), SubResource("Resource_56ujn"), SubResource("Resource_opf2b"), SubResource("Resource_2whpa"), SubResource("Resource_ogdtc")])
 metadata/_custom_type_script = "uid://biroevyqiyaes"
 
+[sub_resource type="Resource" id="Resource_wew62"]
+script = ExtResource("21_ddc48")
+resource_type = 2
+resource_count = 1
+metadata/_custom_type_script = "uid://dacb6wq8afxfx"
+
+[sub_resource type="Resource" id="Resource_h8man"]
+script = ExtResource("21_ddc48")
+resource_type = 4
+resource_count = 1
+metadata/_custom_type_script = "uid://dacb6wq8afxfx"
+
+[sub_resource type="Resource" id="Resource_eb1la"]
+script = ExtResource("21_ddc48")
+resource_type = 6
+resource_count = 1
+metadata/_custom_type_script = "uid://dacb6wq8afxfx"
+
+[sub_resource type="Resource" id="Resource_g0xi8"]
+script = ExtResource("21_ddc48")
+resource_type = 12
+resource_count = 1
+metadata/_custom_type_script = "uid://dacb6wq8afxfx"
+
+[sub_resource type="Resource" id="Resource_ue71m"]
+script = ExtResource("21_ddc48")
+resource_type = 13
+resource_count = 1
+metadata/_custom_type_script = "uid://dacb6wq8afxfx"
+
+[sub_resource type="Resource" id="Resource_y0o58"]
+script = ExtResource("20_e0571")
+any_of = Array[ExtResource("21_ddc48")]([SubResource("Resource_wew62"), SubResource("Resource_h8man"), SubResource("Resource_eb1la"), SubResource("Resource_g0xi8"), SubResource("Resource_ue71m")])
+metadata/_custom_type_script = "uid://biroevyqiyaes"
+
 [sub_resource type="Resource" id="Resource_vjx6c"]
 script = ExtResource("35_x4ui3")
 tag = "shark"
@@ -287,12 +365,6 @@ script = ExtResource("35_x4ui3")
 tag = "ship"
 list = Array[PackedScene]([ExtResource("37_rrjhd")])
 metadata/_custom_type_script = "uid://cbuxf8rntccaj"
-
-[sub_resource type="Resource" id="Resource_3rnm1"]
-script = ExtResource("54_vhkyg")
-scene = ExtResource("88_rrjhd")
-population_min_capacity = 5
-metadata/_custom_type_script = "uid://b7xs0hemdgjhf"
 
 [sub_resource type="Resource" id="Resource_51jye"]
 script = ExtResource("55_gtdd8")
@@ -708,7 +780,84 @@ gold_count = 50
 storage = Dictionary[int, ExtResource("96_j2rmh")]({
 1: SubResource("Resource_n4y2n")
 })
+max_weight = 50
+max_space = 50
+weight = 10
+space = 10
 metadata/_custom_type_script = "uid://dgb2rtm4fbr7y"
+
+[sub_resource type="Resource" id="Resource_u8xak"]
+script = ExtResource("102_lpako")
+maximum = 10
+metadata/_custom_type_script = "uid://bexxxgjwrfo7k"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sfkqh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("106_ktr8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_kda74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_2tdpu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_6i5iu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_dflhf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_2s518")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_g8ffb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_8d676")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_aoqid")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_uw51y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_136w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_shrhi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_fphe8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_50635")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_1g8o4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_as5v6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_dubg6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_jj826")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_dhpxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_5v2nd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gqqjt"]
 shader = ExtResource("99_gtdd8")
@@ -720,6 +869,22 @@ shader_parameter/alpha_threshold = 0.1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3j8bx"]
 shader = ExtResource("77_3j8bx")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_u8xak"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qvtdg"]
+noise = SubResource("FastNoiseLite_u8xak")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b1rl3"]
+shader = ExtResource("107_qvtdg")
+shader_parameter/render_noise = false
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_qvtdg")
+shader_parameter/amplitude = 0.0
+shader_parameter/time_scale = 0.04
+shader_parameter/noise_scale = 0.001
+shader_parameter/rotation_strength = 0.40000000596048
+shader_parameter/rotation_pivot = Vector2(0.5, 1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3uip7"]
 texture = ExtResource("24_mgpa3")
@@ -795,6 +960,18 @@ height = 1
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sfkqh"]
 noise = SubResource("FastNoiseLite_d66px")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wew62"]
+shader = ExtResource("124_y3o4g")
+shader_parameter/noise_scale = 3.550000121125
+shader_parameter/vignette_strength = 0.22500000742762
+shader_parameter/sepia_strength = 1.0
+shader_parameter/contrast = 0.5
+shader_parameter/glow_range = 12.0
+shader_parameter/glow_strength = 0.75
+shader_parameter/glow_falloff = 2.0
+shader_parameter/dirt_strength = 0.6110000290225
+shader_parameter/dirt_scale = 32.750001508124996
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_dihrj"]
 shader = ExtResource("114_dk3lx")
 shader_parameter/texture_size = Vector2(512, 512)
@@ -854,6 +1031,7 @@ script = ExtResource("1_i3wk0")
 main_viewport_cull_mask = 3
 USE_ECS = true
 building_list_definition = ExtResource("2_3j8bx")
+ship_definitions = Array[ExtResource("54_vhkyg")]([SubResource("Resource_3rnm1")])
 initial_resources = ExtResource("2_hkbek")
 resource_list_definition = ExtResource("2_jpsas")
 initial_factions_list = ExtResource("4_3j8bx")
@@ -882,6 +1060,8 @@ script = ExtResource("11_llcbi")
 in_game_music_tracks = Array[AudioStream]([ExtResource("12_r3j55"), ExtResource("13_x1qji"), ExtResource("14_x4ui3"), ExtResource("15_gjnua"), ExtResource("16_rrjhd"), ExtResource("17_vvigb"), ExtResource("18_xj5m0"), ExtResource("19_mp0iy"), ExtResource("20_tdah1")])
 invalid_construction = ExtResource("21_3rnm1")
 valid_construction = ExtResource("22_7nel1")
+sold_resource = ExtResource("24_b1rl3")
+bought_resource = ExtResource("25_qvtdg")
 metadata/_custom_type_script = "uid://yx8hwfe28cir"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=104666743]
@@ -971,8 +1151,13 @@ script = ExtResource("17_hkbek")
 group = &"gameplay"
 metadata/_custom_type_script = "uid://db6vw0iasnipd"
 
+[node name="ShipProductionSystem" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1732502028]
+script = ExtResource("43_if4nj")
+metadata/_custom_type_script = "uid://cu1070lg1oph8"
+
 [node name="PaySystem" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1628573881]
 script = ExtResource("18_w3efw")
+group = &"gameplay"
 metadata/_custom_type_script = "uid://dqtx6o3elcr2"
 
 [node name="FeedSystem" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1447725205]
@@ -982,7 +1167,8 @@ food_consumptions = Dictionary[int, ExtResource("20_e0571")]({
 0: SubResource("Resource_3jtf2"),
 1: SubResource("Resource_igr1f"),
 2: SubResource("Resource_4rk3d"),
-3: SubResource("Resource_5bweb")
+3: SubResource("Resource_5bweb"),
+4: SubResource("Resource_y0o58")
 })
 group = &"gameplay"
 metadata/_custom_type_script = "uid://ctldenwpgvnis"
@@ -1020,6 +1206,10 @@ metadata/_custom_type_script = "uid://g8evd6jpepr5"
 [node name="O_ShipTradingObserver" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1461751881]
 script = ExtResource("31_hrxim")
 metadata/_custom_type_script = "uid://c7xxoy0nw3jam"
+
+[node name="O_ShipBuilderObserver" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1271804822]
+script = ExtResource("29_uv3x8")
+metadata/_custom_type_script = "uid://b742n3mhwtdoo"
 
 [node name="O_BuildingMiscObserver" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1240713435]
 script = ExtResource("32_llcbi")
@@ -1080,7 +1270,6 @@ metadata/_custom_type_script = "uid://cr8q6muvwhowx"
 
 [node name="CharacterBody2DMovementSystem" type="Node" parent="ECS/World/Systems/physics" unique_id=997590905]
 script = ExtResource("64_xj5m0")
-group = &"physics"
 metadata/_custom_type_script = "uid://dmngn2gni6b6"
 
 [node name="SpatialBinningSystem" type="Node" parent="ECS/World/Systems/physics" unique_id=308076098]
@@ -1151,6 +1340,11 @@ script = ExtResource("52_uy5vs")
 group = &"debug"
 metadata/_custom_type_script = "uid://c6uubs6rymqd2"
 
+[node name="BuildingDebugSystem" type="Node" parent="ECS/World/Systems/debug" unique_id=1373200507]
+script = ExtResource("82_u8xak")
+group = &"debug"
+metadata/_custom_type_script = "uid://c3h1jxwuc2027"
+
 [node name="MiscDebug2System" type="Node" parent="ECS/World/Systems/debug" unique_id=1640982766]
 script = ExtResource("78_mp0iy")
 group = &"debug"
@@ -1216,12 +1410,20 @@ texture = ExtResource("2_ymyts")
 
 [node name="ZSorter" type="Node2D" parent="." unique_id=1691691763]
 y_sort_enabled = true
+position = Vector2(-50, -72)
 
 [node name="Ship2d" parent="ZSorter" unique_id=2142486486 instance=ExtResource("88_rrjhd")]
 position = Vector2(4096, 16)
 velocity = Vector2(-182.80836, -81.12397)
 selected_color = Color(0.047058824, 1, 0.7647059, 0.22352941)
-component_resources = Array[ExtResource("94_7i0t0")]([SubResource("Resource_7i0t0")])
+component_resources = Array[ExtResource("94_7i0t0")]([SubResource("Resource_7i0t0"), SubResource("Resource_u8xak")])
+
+[node name="Fish" type="AnimatedSprite2D" parent="ZSorter" unique_id=1332817258]
+modulate = Color(0.32544088, 0.3254409, 0.32544088, 1)
+position = Vector2(4387, 434)
+sprite_frames = SubResource("SpriteFrames_sfkqh")
+frame_progress = 0.1182279
+speed_scale = 1.5
 
 [node name="TileMap" type="TileMap" parent="ZSorter" unique_id=968258400]
 unique_name_in_owner = true
@@ -1248,6 +1450,7 @@ tile_set = ExtResource("101_gtdd8")
 [node name="TreesLayer" type="TileMapLayer" parent="ZSorter/TileMap" unique_id=851910840]
 z_index = 4
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_b1rl3")
 tile_map_data = PackedByteArray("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")
 tile_set = ExtResource("12_25naw")
 script = ExtResource("14_wtd65")
@@ -1317,6 +1520,15 @@ offset_top = 300.0
 offset_right = 43.095
 offset_bottom = 340.0
 text = "export"
+
+[node name="PauseColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1139599662]
+material = SubResource("ShaderMaterial_wew62")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("125_wew62")
 
 [node name="GUI" parent="." unique_id=1130177474 instance=ExtResource("6_lovin")]
 
@@ -1423,6 +1635,8 @@ render_target_update_mode = 4
 position = Vector2(2000, 500)
 zoom = Vector2(0.1, 0.1)
 limit_enabled = false
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=895806349]
 
 [connection signal="ask_create_building" from="EventBus" to="." method="_on_EventBus_ask_create_building"]
 [connection signal="ask_demolish_current_building" from="EventBus" to="." method="_on_EventBus_ask_demolish_current_building"]

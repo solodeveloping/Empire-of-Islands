@@ -77,6 +77,10 @@ func process_3D():
 			#uis.erase(ship.ecs_id)
 			continue
 		
+		# Info: could also use those
+		#VisibleOnScreenEnabler3D
+		#VisibleOnScreenNotifier3D
+		
 		var is_behind = cam.is_position_behind(
 			ship.global_position
 		)
@@ -272,7 +276,7 @@ func process_2D():
 		if ship.has_meta("is_visible"):
 			var _is_visible = ship.get_meta("is_visible")
 			if !_is_visible:
-				print("not visible")
+				#print("not visible")
 				ui.visible = false
 		else:
 			push_error("does not have meta is_visible")

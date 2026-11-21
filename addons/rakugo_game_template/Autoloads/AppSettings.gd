@@ -19,7 +19,9 @@ var config_file := ConfigFile.new()
 var busses_volume := {}
 
 func _ready():
-	print("AppSettings.gd:_ready")
+	print("AppSettings.gd:_ready %s" % [
+		ProjectSettings.globalize_path(CONFIG_FILE_LOCATION)
+	])
 	var err = config_file.load(CONFIG_FILE_LOCATION)
 	
 	if err != OK:

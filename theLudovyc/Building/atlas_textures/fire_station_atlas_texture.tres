@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://clgprdtpuk12t"]
+
+[ext_resource type="Texture2D" uid="uid://dqri8vouiltpc" path="res://Art/Image/Buildings/FireStation/FireStation_idle.png" id="1_4pbyi"]
+
+[resource]
+atlas = ExtResource("1_4pbyi")
+region = Rect2(128, 0, 128, 128)

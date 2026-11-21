@@ -78,6 +78,10 @@ signal send_animal_3D_deselected(unit: Entity)
 signal send_resource_updated(resource_type, resource_amount)
 signal send_resource_prodution_rate_updated(resource_type, production_rate)
 
+signal send_resource_ref(
+	ref_def: BuiltinResourcesSpaceWeightRefList
+)
+
 ## MONEY
 # FIXME: should be send_*
 signal money_updated(money_amount)
@@ -97,9 +101,25 @@ signal send_update_order_buy(resource_type, buy_amount)
 signal ask_update_order_sell(resource_type, sell_amount)
 signal send_update_order_sell(resource_type, sell_amount)
 
-signal send_trades_updated(trades: Array[TradeResourceDefinition])
+signal send_trades_updated(
+	trades: Array[TradeResourceDefinition]
+)
+signal send_main_square_trades_updated(
+	trades: Array[TradeResourceDefinition]
+)
+## this is used to pause the game
 signal notify_market_menu_opened()
+## this is used to unpause the game
 signal notify_market_menu_closed()
+
+signal notify_sold_resource(
+	resource_type: int,
+	quantity: int
+)
+signal notify_bought_resource(
+	resource_type: int,
+	quantity: int
+)
 
 ## CITY
 signal send_city_name_changed(new_city_name)
@@ -139,6 +159,18 @@ signal send_ecs_ship_appeared(
 signal send_ecs_ship_disappeared(
 	ship: Entity,
 )
+signal send_ship_arrived_at_dock(
+	ship: Entity,
+	dock: Entity,
+)
+signal send_ship_left_dock(
+	ship: Entity,
+	dock: Entity,
+)
+signal ask_build_ship(
+	ship_builder: Entity,
+	ship_type: int,
+)
 
 ## LOOT
 # FIXME: what's the right event word for it? instead of "updated"
@@ -171,6 +203,10 @@ signal send_mouse_over_object_changed(
 	object_name: String,
 	object_: Node,
 )
+signal ask_pause_gameplay()
+signal ask_restart_gameplay()
+signal send_restart_gameplay()
+signal send_pause_gameplay()
 
 ## DEBUG
 signal ask_change_ocean_visual(selected_ocean_visual_id: int)

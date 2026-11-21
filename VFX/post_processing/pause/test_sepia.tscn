@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://ln41av4e2gh2"]
+
+[ext_resource type="Texture2D" uid="uid://bpxecalkxbq5w" path="res://Assets/Solo/minimap_0_2d.png" id="1_4xnhu"]
+[ext_resource type="Shader" uid="uid://dbj0sori22gjh" path="res://VFX/post_processing/pause/sepia_post_processing_shader_1.gdshader" id="2_8tmbj"]
+[ext_resource type="Shader" uid="uid://hdfus4iawv1w" path="res://VFX/post_processing/pause/paper_shader_1.gdshader" id="2_kre8r"]
+[ext_resource type="Shader" uid="uid://cqfj2uynaelh3" path="res://VFX/post_processing/pause/sepia_post_processing_shader_1_no_lines.gdshader" id="4_ciriq"]
+[ext_resource type="Shader" uid="uid://c3j75u15ga77j" path="res://VFX/post_processing/pause/sepia_post_processing_shader_2.gdshader" id="4_kre8r"]
+[ext_resource type="Shader" uid="uid://cyuvn07diw5gt" path="res://VFX/post_processing/pause/old_film_shader_1.gdshader" id="5_woywo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4xnhu"]
+shader = ExtResource("2_kre8r")
+shader_parameter/cut = 2.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d66px"]
+shader = ExtResource("2_8tmbj")
+shader_parameter/noise_scale = 4.0
+shader_parameter/vignette_strength = 0.10000000149012
+shader_parameter/sepia_strength = 0.9610000456475
+shader_parameter/contrast = 1.13600003021
+shader_parameter/glow_range = 12.0
+shader_parameter/glow_strength = 0.75
+shader_parameter/glow_falloff = 2.0
+shader_parameter/dirt_strength = 0.4
+shader_parameter/dirt_scale = 8.0000003325
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_woywo"]
+shader = ExtResource("4_ciriq")
+shader_parameter/noise_scale = 3.550000121125
+shader_parameter/vignette_strength = 0.22500000742762
+shader_parameter/sepia_strength = 1.0
+shader_parameter/contrast = 0.5
+shader_parameter/glow_range = 12.0
+shader_parameter/glow_strength = 0.75
+shader_parameter/glow_falloff = 2.0
+shader_parameter/dirt_strength = 0.6110000290225
+shader_parameter/dirt_scale = 32.750001508124996
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8bg2h"]
+shader = ExtResource("5_woywo")
+shader_parameter/base = Color(0.83889705, 0.83889705, 0.838897, 1)
+shader_parameter/grain_strength = 0.3
+shader_parameter/fps = 1.0
+shader_parameter/stretch = 0.5
+shader_parameter/flashing = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ciriq"]
+shader = ExtResource("4_kre8r")
+shader_parameter/base = Color(0.71793216, 0.6866667, 0.5414357, 1)
+
+[node name="TestSepia" type="Node2D" unique_id=848778337]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1744043666]
+position = Vector2(447.5, 446.5)
+scale = Vector2(1.7363281, 1.7363281)
+texture = ExtResource("1_4xnhu")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=387554264]
+visible = false
+material = SubResource("ShaderMaterial_4xnhu")
+position = Vector2(1355, 447)
+scale = Vector2(1.7363281, 1.7363281)
+texture = ExtResource("1_4xnhu")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1806881998]
+
+[node name="Label" type="Label" parent="CanvasLayer2" unique_id=2031856631]
+offset_right = 40.0
+offset_bottom = 19.0
+text = "tttttttttttttt"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2058177143]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=217366826]
+visible = false
+material = SubResource("ShaderMaterial_d66px")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect3" type="ColorRect" parent="CanvasLayer" unique_id=178224780]
+material = SubResource("ShaderMaterial_woywo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect4" type="ColorRect" parent="CanvasLayer" unique_id=839022489]
+visible = false
+material = SubResource("ShaderMaterial_8bg2h")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=1824542787]
+visible = false
+material = SubResource("ShaderMaterial_ciriq")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

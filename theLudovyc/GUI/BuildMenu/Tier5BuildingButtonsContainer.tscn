@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://qsbjlcxakjr4"]
+
+[ext_resource type="Script" uid="uid://dgryi0w8mppr4" path="res://theLudovyc/GUI/BuildMenu/tier_5_building_buttons_container.gd" id="1_vfjhj"]
+[ext_resource type="Texture2D" uid="uid://ddlgbu2x5p4tg" path="res://Art/Image/Gui/Icons/BuildMenu/003.png" id="2_ufwx7"]
+[ext_resource type="Texture2D" uid="uid://cwbtvjpicrocv" path="res://Art/Image/Gui/Icons/BuildMenu/003_d.png" id="3_6ssar"]
+[ext_resource type="Texture2D" uid="uid://bnrw8bxew25wd" path="res://Art/Image/Gui/Icons/BuildMenu/003_h.png" id="4_vmsww"]
+[ext_resource type="Texture2D" uid="uid://c36pqi8rnvbl0" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/003.png" id="5_uabcg"]
+[ext_resource type="Script" uid="uid://dxo6pwnqt8tjp" path="res://theLudovyc/GUI/ButtonBuild.gd" id="6_vywod"]
+[ext_resource type="Texture2D" uid="uid://cry2y3lt786o1" path="res://Art/Image/Gui/Icons/BuildMenu/087.png" id="7_vfjhj"]
+[ext_resource type="Texture2D" uid="uid://2kv4ls7t6jxa" path="res://Art/Image/Gui/Icons/BuildMenu/087_d.png" id="8_3mecf"]
+[ext_resource type="Texture2D" uid="uid://k7yr6bgr4xpk" path="res://Art/Image/Gui/Icons/BuildMenu/087_h.png" id="9_iyiyt"]
+[ext_resource type="Texture2D" uid="uid://dhhybakxvjjrx" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/087.png" id="10_tkopu"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_kcqtq"]
+color = Color(0.31061712, 0.31061712, 0.3106171, 1)
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 5
+
+[node name="Tier5BuildingButtonsContainer" type="MarginContainer" unique_id=886590515]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vfjhj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1187846813]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1557171723]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Citizens"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=199477089]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_kcqtq")
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=281031303]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Residents and infrastructure"
+vertical_alignment = 1
+
+[node name="InfrastructureGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=780568173]
+layout_mode = 2
+columns = 4
+
+[node name="BuildEstate" type="TextureButton" parent="VBoxContainer/InfrastructureGridContainer" unique_id=142812548]
+layout_mode = 2
+texture_normal = ExtResource("2_ufwx7")
+texture_pressed = ExtResource("3_6ssar")
+texture_hover = ExtResource("4_vmsww")
+texture_disabled = ExtResource("5_uabcg")
+script = ExtResource("6_vywod")
+building_id = 44
+
+[node name="Label4" type="Label" parent="VBoxContainer" unique_id=464864461]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Companies"
+vertical_alignment = 1
+
+[node name="CompaniesGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1378156830]
+visible = false
+layout_mode = 2
+columns = 4
+
+[node name="Label6" type="Label" parent="VBoxContainer" unique_id=217671387]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Fields"
+vertical_alignment = 1
+
+[node name="FieldsGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=660054400]
+visible = false
+layout_mode = 2
+columns = 4
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1490215318]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Services"
+vertical_alignment = 1
+
+[node name="ServicesGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=11339295]
+layout_mode = 2
+columns = 4
+
+[node name="BuildPublicBath" type="TextureButton" parent="VBoxContainer/ServicesGridContainer" unique_id=1698166078]
+layout_mode = 2
+texture_normal = ExtResource("7_vfjhj")
+texture_pressed = ExtResource("8_3mecf")
+texture_hover = ExtResource("9_iyiyt")
+texture_disabled = ExtResource("10_tkopu")
+script = ExtResource("6_vywod")
+building_id = 43
+
+[node name="Label5" type="Label" parent="VBoxContainer" unique_id=1993269614]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Military"
+vertical_alignment = 1
+
+[node name="MilitaryGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=53155211]
+visible = false
+layout_mode = 2
+columns = 4

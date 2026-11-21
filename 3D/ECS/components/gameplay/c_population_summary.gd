@@ -2,13 +2,13 @@ extends Component
 class_name C_PopulationSummary
 
 @export
-var populations: Array[int] = [0, 0, 0, 0]
+var populations: Array[int] = [0, 0, 0, 0, 0]
 @export
-var housing_capacities: Array[int] = [0, 0, 0, 0]
+var housing_capacities: Array[int] = [0, 0, 0, 0, 0]
 @export
-var workers: Array[int] = [0, 0, 0, 0]
+var workers: Array[int] = [0, 0, 0, 0, 0]
 @export
-var worker_capacities: Array[int] = [0, 0, 0, 0]
+var worker_capacities: Array[int] = [0, 0, 0, 0, 0]
 
 
 func population_increase(population_type: int, amount: int):

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cjik88o0gfyrd" path="res://theLudovyc/GUI/BuildMenu/Tier2BuildingButtonsContainer.tscn" id="3_iul2e"]
 [ext_resource type="PackedScene" uid="uid://b3swpm6bia000" path="res://theLudovyc/GUI/BuildMenu/Tier3BuildingButtonsContainer.tscn" id="4_uhfhv"]
 [ext_resource type="PackedScene" uid="uid://beel24s6s0aw7" path="res://theLudovyc/GUI/BuildMenu/Tier4BuildingButtonsContainer.tscn" id="5_uhfhv"]
+[ext_resource type="PackedScene" uid="uid://qsbjlcxakjr4" path="res://theLudovyc/GUI/BuildMenu/Tier5BuildingButtonsContainer.tscn" id="6_vqrjx"]
 
 [node name="BuildingButtonsContainer" type="TabContainer" unique_id=1440244046]
 anchors_preset = 15
@@ -34,3 +35,8 @@ metadata/_tab_index = 2
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
+
+[node name="Tier5BuildingButtonsContainer" parent="." unique_id=886590515 instance=ExtResource("6_vqrjx")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4

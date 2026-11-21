@@ -23,6 +23,8 @@ func create_terrain(
 	var sand_tiles:PackedVector2Array
 	var ground_tiles:PackedVector2Array
 	
+	# TODO: make constant out of the Vector2is
+	
 	set_cells.call(deep_tiles_json, Vector2i(1, 2),
 		deep_tiles, MyMap.Minimap_Cell_Type.Deep)
 	set_cells.call(shallow_tiles_json, Vector2i(4, 2),

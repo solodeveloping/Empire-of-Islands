@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bpk8mhgl6ajgr"]
+
+[node name="TestIsometricPolygon" type="Node2D" unique_id=2116779736]
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1382322264]
+polygon = PackedVector2Array(0, 0, 32, -32, 64, 0, 32, 32)

@@ -136,7 +136,7 @@ var information_debug_scene: PackedScene
 
 @onready var the_buildings_cost: TheBuildingsCost = $TheBuildingsCost
 
-@onready var ge_map_ship_spawner: GE_MapShipSpawner = $World/GE_MapShipSpawner
+@onready var ge_map_ship_spawner: GE_MapShipSpawner3D = $World/GE_MapShipSpawner
 
 @onready var ship_bell_audio_stream_player_3d: AudioStreamPlayer3D = $ShipBellAudioStreamPlayer3D
 
@@ -2040,9 +2040,9 @@ func _on_multimesh_instance_area_exited_main_area(_area: MultiMeshInstanceArea):
 func _on_ProductionSystem_produced_resources(
 	changes_per_faction: Dictionary[int, FactionProductionChangeDef]
 ) -> void:
-	print("_on_ProductionSystem_produced_resources %s" % [
-		changes_per_faction.size(),
-	])
+	#print("_on_ProductionSystem_produced_resources %s" % [
+		#changes_per_faction.size(),
+	#])
 	var changes: FactionProductionChangeDef = changes_per_faction.get(
 		local_player_faction_index,
 	)
@@ -2246,14 +2246,19 @@ func _on_FeedSystem_consumed_resources(changes_per_faction: Dictionary[int, Dict
 	if !changes:
 		return
 	for key in changes.keys():
-		var quantity = local_player_storage.get_storage(key)
-		if quantity == null:
-			# FIXME: can be null if its neutral entity with infinite resources
-			printerr("initialize resources")
-			continue
-		event_bus.send_resource_updated.emit(
-			key, quantity.quantity
-		)
+		if key == Resources.Types.Gold:
+			event_bus.money_updated.emit(
+				local_player_c_faction.gold_count,
+			)
+		else:
+			var quantity = local_player_storage.get_storage(key)
+			if quantity == null:
+				# FIXME: can be null if its neutral entity with infinite resources
+				printerr("initialize resources")
+				continue
+			event_bus.send_resource_updated.emit(
+				key, quantity.quantity
+			)
 
 func _on_FeedSystem_pop_units_died(
 	changes_per_faction: Dictionary[int, Dictionary]
@@ -2297,7 +2302,7 @@ func _on_FeedSystem_island_population_changed(
 func _on_PaySystem_gold_count_changed(
 	changes_per_faction: Dictionary[int, int]
 ) -> void:
-	print("_on_PaySystem_gold_count_changed")
+	#print("_on_PaySystem_gold_count_changed")
 	if changes_per_faction.has(local_player_faction_index):
 		#var c_storage: C_Storage = local_player_faction.get_component(
 			#C_Storage

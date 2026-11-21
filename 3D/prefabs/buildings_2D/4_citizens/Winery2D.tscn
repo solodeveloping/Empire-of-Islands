@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b57kku7qyoylf"]
+
+[ext_resource type="Script" uid="uid://cimy2xqnhq0bw" path="res://3D/prefabs/buildings_2D/4_citizens/winery_2d.gd" id="1_72gh6"]
+
+[node name="Winery2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_72gh6")

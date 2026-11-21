@@ -187,7 +187,6 @@ func _on_spawn_pop_units_requested(
 					c_housing_capacity.pop_type,
 					false
 				),
-				C_JobLess.new(),
 			])
 			
 			pop_unit.add_relationship(
@@ -195,6 +194,13 @@ func _on_spawn_pop_units_requested(
 					faction
 				)
 			)
+			var c_faction: C_Faction = faction.get_component(
+				C_Faction
+			)
+			if c_faction.faction_id == StaticFactions.local_player_faction_id:
+				pop_unit.add_component(
+					C_LocalFaction.new()
+				)
 			
 			cmd.add_relationship(
 				pop_unit,
@@ -228,12 +234,16 @@ func _on_spawn_pop_units_requested(
 			
 			c_housing_capacity.current += 1
 			
-			_find_and_assign_production_buildings(
+			var found_building: bool = _find_and_assign_production_buildings(
 				null,
 				pop_unit,
 				data,
 				island
 			)
+			if !found_building:
+				pop_unit.add_component(
+					C_JobLess.new(),
+				)
 			
 			print("emitting new_pop_unit_joined")
 			new_pop_unit_joined.emit(
@@ -259,8 +269,12 @@ func _find_and_assign_production_buildings(
 	pop_unit: Entity,
 	_data: Variant,
 	island: Entity,
-):
-	var c_pop_unit: C_PopUnit = pop_unit.get_component(C_PopUnit)
+) -> bool:
+	var found_building: bool = false
+	
+	var c_pop_unit: C_PopUnit = pop_unit.get_component(
+		C_PopUnit
+	)
 	
 	var _b: ClassForLambdaFunction = ClassForLambdaFunction.new()
 	
@@ -294,15 +308,16 @@ func _find_and_assign_production_buildings(
 			if c_pop_unit_location:
 				c_pop_unit_location.location = C_PopUnitLocation.LOCATION.WORKPLACE
 		
-		c_pop_unit.is_working = true
-		cmd.add_relationship(
+		ECSUtils.add_working_data(
+			cmd,
 			pop_unit,
-			Rels.create_works_at(_b.building)
+			_b.building,
+			c_pop_unit,
+			C_Working.new(0, 5, 1, true),
 		)
-		cmd.add_component(
-			pop_unit,
-			C_Working.new(0, 5, 1, true)
-		)
+		
+		# Add or remove C_JobLess in the call
+		found_building = true
 		
 		if island.has_component(C_PopulationSummary):
 			var c_pop_summary: C_PopulationSummary = island.get_component(
@@ -349,6 +364,8 @@ func _find_and_assign_production_buildings(
 		pass
 		
 	#new_pop_unit_joined.emit(c_pop_unit.pop_type)
+	
+	return found_building
 
 func _find_building_needing_workers(b: ClassForLambdaFunction, c_pop_unit: C_PopUnit):
 	b.building_needing_workers_exist =  false
@@ -447,7 +464,10 @@ func _find_and_assign_housing_to_pop_unit(
 		print("adding lives_in relationship %s" % [
 			entity.name,
 		])
-		cmd.add_relationship(entity, Rels.create_lives_in(housing))
+		cmd.add_relationship(
+			entity,
+			Rels.create_lives_in(housing)
+		)
 		
 		# WARN: important to stop looping once we found a housing
 		break
@@ -556,21 +576,16 @@ func _find_and_assign_production_building_to_pop_units(
 	for pop_unit: Entity in entities:
 		LogMonitor.add(pop_unit.name)
 		
-		if existing_building:
-			#print("remove_relationship")
-			# FIXME: mutualize?
-			cmd.remove_relationship(
-				pop_unit,
-				Rels.create_works_at(existing_building)
-			)
-			cmd.remove_component(
-				pop_unit,
-				C_Working,
-			)
-		
 		var c_pop_unit: C_PopUnit = pop_unit.get_component(
 			C_PopUnit
 		)
+		
+		if existing_building:
+			ECSUtils.remove_working_data(
+				cmd,
+				pop_unit,
+				c_pop_unit,
+			)
 		
 		var found_building: bool = false
 		for building: Entity in buildings:
@@ -611,14 +626,12 @@ func _find_and_assign_production_building_to_pop_units(
 				if c_pop_unit_location:
 					c_pop_unit_location.location = C_PopUnitLocation.LOCATION.WORKPLACE
 			
-			cmd.add_relationship(
+			ECSUtils.add_working_data(
+				cmd,
 				pop_unit,
-				Rels.create_works_at(building)
-			)
-			cmd.add_component(
-				pop_unit,
-				# FIXME: should not be hardcoded
-				C_Working.new(0, 5, 1, true)
+				building,
+				c_pop_unit,
+				C_Working.new(0, 5, 1, true),
 			)
 			
 			if worker.worker_count >= req.worker_count:
@@ -761,10 +774,10 @@ func _on_pop_unit_leave_workplace_requested(
 			c_pop_unit,
 		])
 	
-	#print("remove_relationship")
-	cmd.remove_relationship(
+	ECSUtils.remove_working_data(
+		cmd,
 		pop_unit,
-		Rels.works_at
+		c_pop_unit,
 	)
 	
 	var r_built_on: Relationship = building.get_relationship(Rels.built_on)

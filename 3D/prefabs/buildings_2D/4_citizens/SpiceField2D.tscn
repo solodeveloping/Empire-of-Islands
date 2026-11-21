@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dsu8ptbmyc8yt"]
+
+[ext_resource type="Script" uid="uid://bx5utdfosxtwm" path="res://3D/prefabs/buildings_2D/4_citizens/spice_field_2d.gd" id="1_6vxk4"]
+
+[node name="SpiceField2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_6vxk4")

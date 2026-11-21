@@ -62,6 +62,17 @@ func move_bodies(
 		if entity.move_and_slide():
 			pass
 		
+		# TODO: we can use this to detect who is blocking the ship
+		var entity_: CharacterBody2D = entity as Variant as CharacterBody2D
+		for j in entity_.get_slide_collision_count():
+			var collision: KinematicCollision2D= entity_.get_slide_collision(
+				j
+			)
+			var collider: Object= collision.get_collider()
+			print("Blocked by %s" % [
+				collider.name,
+			])
+		
 		vel.velocity = entity.velocity
 		trans.transform = entity.global_transform
 		

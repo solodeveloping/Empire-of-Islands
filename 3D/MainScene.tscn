@@ -20,7 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://dmf1nh1vw7ykm" path="res://Art/Sound/Music/Ambient/goldenvalley.ogg" id="9_k0lxy"]
 [ext_resource type="AudioStream" uid="uid://mbu7kx7ksu2y" path="res://Art/Sound/Music/Ambient/uh_gameplay2.ogg" id="10_1jmv0"]
 [ext_resource type="Script" uid="uid://kj6ciqldjrt1" path="res://3D/ECS/observers/building/o_building_added_observer.gd" id="10_4evuf"]
-[ext_resource type="Script" uid="uid://bpnyku4wivd2w" path="res://3D/ECS/systems/s_simple_transfer_resources.gd" id="11_6uy4x"]
+[ext_resource type="Script" uid="uid://bpnyku4wivd2w" path="res://3D/ECS/systems/production/s_simple_transfer_resources.gd" id="11_6uy4x"]
 [ext_resource type="AudioStream" uid="uid://dgc3s5qxrc6tf" path="res://Art/Sound/Music/Ambient/uh_gameplay3.ogg" id="11_dokig"]
 [ext_resource type="AudioStream" uid="uid://cuoiainl75spf" path="res://Art/Sound/Music/Ambient/uh_gameplay4.ogg" id="12_nxbpq"]
 [ext_resource type="AudioStream" uid="uid://c635jvpdrla5x" path="res://Art/Sound/Music/Ambient/irelands_coast.ogg" id="13_o1gnf"]
@@ -55,7 +55,7 @@
 [ext_resource type="Script" uid="uid://bfcfkv30j1ain" path="res://3D/ECS/observers/population/o_population_observer.gd" id="26_vr5bk"]
 [ext_resource type="Shader" uid="uid://c2bcg4e8ymnec" path="res://VFX/post_processing/test_drawing_1.gdshader" id="27_bpuvv"]
 [ext_resource type="Script" uid="uid://cr8q6muvwhowx" path="res://3D/ECS/systems/movement/s_character_body_3d_movement.gd" id="27_ws72x"]
-[ext_resource type="Script" uid="uid://1bta6sms7xv4" path="res://3D/ECS/misc/ge_map_ship_spawner.gd" id="29_hc4vk"]
+[ext_resource type="Script" uid="uid://1bta6sms7xv4" path="res://3D/ECS/misc/ge_map_ship_spawner_3d.gd" id="29_hc4vk"]
 [ext_resource type="Script" uid="uid://brbq51ujpbd5p" path="res://3D/misc/the_buildings_cost.gd" id="29_tnibl"]
 [ext_resource type="Resource" uid="uid://cxpu1r8wgneq3" path="res://3D/misc/resources/default_initial_factions_resource.tres" id="30_fok55"]
 [ext_resource type="Script" uid="uid://b7xs0hemdgjhf" path="res://3D/ECS/misc/ge_travelling_ship_definition.gd" id="30_r0xnc"]
@@ -96,6 +96,7 @@
 [ext_resource type="Script" uid="uid://bdgs142g0wlm7" path="res://3D/ECS/systems/combat/s_deaggro.gd" id="85_6qx5i"]
 [ext_resource type="Script" uid="uid://cms0bxmibxjg8" path="res://3D/ECS/systems/s_entity_misc.gd" id="85_6xf4k"]
 [ext_resource type="Script" uid="uid://cr1l28s0f7m6b" path="res://3D/ECS/systems/s_water_endurance.gd" id="86_51jye"]
+[ext_resource type="Script" uid="uid://cpht101lc1jh1" path="res://3D/misc/definitions/cost_definition.gd" id="86_ks6ji"]
 [ext_resource type="Script" uid="uid://b7m4bb5n1y6x0" path="res://3D/ECS/misc/ge_pop_unit_spawner.gd" id="88_ks6ji"]
 [ext_resource type="Script" uid="uid://dgb2rtm4fbr7y" path="res://3D/ECS/components/gameplay/c_cargo_storage.gd" id="98_56ujn"]
 [ext_resource type="Script" uid="uid://bx6scx0xgauoc" path="res://3D/ECS/components/gameplay/faction/c_assign_to_faction_by_alias.gd" id="98_ngjoy"]
@@ -731,6 +732,15 @@ information_debug_scene = ExtResource("50_fhx1l")
 [node name="GUI" parent="." unique_id=653385081 instance=ExtResource("1_d5f84")]
 layer = 0
 
+[node name="MenuContainer" parent="GUI/Widget/BottomContainer/PanelContainer" parent_id_path=PackedInt32Array(653385081, 54609295) index="0" unique_id=1881198739]
+current_tab = 0
+
+[node name="MarketContainer" parent="GUI/Widget/BottomContainer/PanelContainer/MenuContainer" index="1" unique_id=457980682]
+visible = true
+
+[node name="BuildingContainer" parent="GUI/Widget/BottomContainer/PanelContainer/MenuContainer" index="2" unique_id=748671080]
+visible = false
+
 [node name="MinimapMaskTextureRect" type="TextureRect" parent="GUI/Widget/Map" parent_id_path=PackedInt32Array(653385081, 871893199) index="0" unique_id=1259330025]
 clip_children = 1
 layout_mode = 1
@@ -789,11 +799,8 @@ grow_vertical = 2
 texture = ExtResource("34_0c8lp")
 expand_mode = 1
 
-[node name="RichTextLabelInfo" parent="GUI" index="3" unique_id=321514513]
+[node name="RichTextLabelInfo" parent="GUI" index="4" unique_id=321514513]
 text = "RichTextLabelInfo"
-
-[node name="MarketUI" parent="GUI" index="6" unique_id=281317628]
-visible = false
 
 [node name="PauseMenu" parent="GUI" unique_id=1978842181 instance=ExtResource("2_20g1j")]
 unique_name_in_owner = true
@@ -837,7 +844,6 @@ metadata/_custom_type_script = "uid://b3vi2ingux88g"
 
 [node name="SimpleTransferResourcesSystem" type="Node" parent="World/Systems/gameplay" unique_id=1626421095]
 script = ExtResource("11_6uy4x")
-group = &"gameplay"
 metadata/_custom_type_script = "uid://bpnyku4wivd2w"
 
 [node name="ProductionSystem" type="Node" parent="World/Systems/gameplay" unique_id=1587522906]

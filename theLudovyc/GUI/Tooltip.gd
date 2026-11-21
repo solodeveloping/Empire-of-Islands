@@ -1,8 +1,9 @@
 extends PanelContainer
+class_name WidgetTooltip
 
 # FIXME: what does it do?
 
-@onready var rtl := $VBoxContainer/PanelContainer/RichTextLabel
+@onready var rtl: RichTextLabel = $VBoxContainer/PanelContainer/RichTextLabel
 
 var the_storage: TheStorage
 
@@ -17,6 +18,7 @@ func _ready() -> void:
 		push_error("TheStorage is not present")
 
 func set_building_info(p_building_id: Buildings.Ids):
+	print("WidgetTooltip:set_building_info")
 	rtl.clear()
 	
 	building_id = p_building_id
@@ -42,7 +44,7 @@ func _set_building_info(
 	building_name: String,
 	building_cost: Array,
 ):
-	print("_set_building_info")
+	print("WidgetTooltip:_set_building_info")
 	rtl.clear()
 	
 	building_id = p_building_id
@@ -61,21 +63,14 @@ func _set_building_info(
 	
 	if !building_cost.is_empty():
 		rtl.add_text("Cost :\n")
-
-		for i in range(building_cost.size()):
-			var cost = building_cost[i]
-
-			if i > 0:
-				rtl.add_text(" / ")
-			
-			if cost[2] == false:
-				rtl.append_text("[color=red]" + \
-					str(cost[1]) + "[/color] ")
-			else:
-				rtl.add_text(str(cost[1]) + " ")
-			rtl.add_image(Resources.Icons[cost[0]], 20)
+		
+		Resources.add_cost_to_rich_text_label(
+			rtl,
+			building_cost,
+		)
 
 func set_money_production_rate_info(production_rate: int = 0):
+	print("WidgetTooltip:set_money_production_rate_info")
 	rtl.clear()
 	rtl.append_text("[center]")
 	rtl.add_image(TheBank.money_icon, 20)
@@ -83,4 +78,3 @@ func set_money_production_rate_info(production_rate: int = 0):
 	var text_sign = "+" if production_rate >= 0 else ""
 
 	rtl.append_text("(" + text_sign + str(production_rate) + ")")
-	pass

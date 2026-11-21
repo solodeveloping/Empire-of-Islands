@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://3m1yroforvs8"]
+
+[ext_resource type="Texture2D" uid="uid://b20x8ulvxiwqi" path="res://Art/Image/Gui/book.png" id="1_ukqej"]
+[ext_resource type="Script" uid="uid://cvqa7x582fxei" path="res://theLudovyc/GUI/Ship/ships_overview_ui.gd" id="2_k668j"]
+[ext_resource type="Script" uid="uid://by7ubl72da02t" path="res://addons/dynamic_table/dynamic_table.gd" id="3_sjm5k"]
+[ext_resource type="Texture2D" uid="uid://b404vwuucqd87" path="res://Art/Image/Gui/Buttons/close.png" id="4_3p6r7"]
+[ext_resource type="Texture2D" uid="uid://cje33ynj0lnqi" path="res://Art/Image/Gui/Buttons/close_h.png" id="5_t0qkq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kcflh"]
+texture = ExtResource("1_ukqej")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 3.0
+
+[node name="ShipsOverviewUi" type="PanelContainer" unique_id=1208714354]
+offset_right = 129.0
+offset_bottom = 27.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_kcflh")
+script = ExtResource("2_k668j")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=786598255]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=9829307]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=632187174]
+layout_mode = 2
+text = "Ships"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=355321784]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1646863854]
+visible = false
+layout_mode = 2
+text = "Tiers"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/VBoxContainer2" unique_id=1395637951]
+visible = false
+layout_mode = 2
+
+[node name="AllCheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1607281850]
+layout_mode = 2
+button_pressed = true
+text = "All"
+
+[node name="SailorsCheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1593926553]
+layout_mode = 2
+button_pressed = true
+text = "Sailors"
+
+[node name="PioneersCheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=157894263]
+layout_mode = 2
+button_pressed = true
+text = "Pioneers"
+
+[node name="SettlersCheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=615483191]
+layout_mode = 2
+button_pressed = true
+text = "Settlers"
+
+[node name="CitizensCheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=343091461]
+layout_mode = 2
+button_pressed = true
+text = "Citizens"
+
+[node name="MerchantsCheckButton" type="CheckButton" parent="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=977248105]
+layout_mode = 2
+button_pressed = true
+text = "Merchants"
+
+[node name="DynamicTable" type="Control" parent="MarginContainer/VBoxContainer" unique_id=813332119]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+focus_mode = 2
+script = ExtResource("3_sjm5k")
+headers = Array[String](["ID|C", "Name", "Health", "Gold", "Storage", "Space", "Weight", "Population"])
+header_color = Color(0.5561264, 0.48550487, 0.39593175, 1)
+row_color = Color(0.7176471, 0.64705884, 0.5529412, 1)
+alternate_row_color = Color(0.6666667, 0.5921569, 0.49803922, 1)
+metadata/_custom_type_script = "uid://by7ubl72da02t"
+
+[node name="CloseTextureButton" type="TextureButton" parent="." unique_id=1253667411]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("4_3p6r7")
+texture_pressed = ExtResource("5_t0qkq")
+
+[connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/AllCheckButton" to="." method="_on_AllCheckButton_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/SailorsCheckButton" to="." method="_on_SailorsCheckButton_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/PioneersCheckButton" to="." method="_on_PioneersCheckButton_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/SettlersCheckButton" to="." method="_on_SettlersCheckButton_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/CitizensCheckButton" to="." method="_on_CitizensCheckButton_button_up"]
+[connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/MerchantsCheckButton" to="." method="_on_MerchantsCheckButton_button_up"]
+[connection signal="button_up" from="CloseTextureButton" to="." method="_on_CloseTextureButton_button_up"]

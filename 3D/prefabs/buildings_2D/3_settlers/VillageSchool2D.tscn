@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dh05guygm4suk"]
+
+[ext_resource type="Script" uid="uid://f0c1l2ynmaqj" path="res://3D/prefabs/buildings_2D/3_settlers/village_school_2d.gd" id="1_b2v3c"]
+
+[node name="VillageSchool2d" type="Node2D" unique_id=1999053479]
+script = ExtResource("1_b2v3c")

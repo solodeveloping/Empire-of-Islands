@@ -78,6 +78,16 @@ const datas = {
 		Datas.Width: 2,
 		Datas.Height: 2,
 	},
+	Buildings.Ids.FireStation: {
+		Datas.Texture: preload("uid://clgprdtpuk12t"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.Lookout: {
+		Datas.Texture: preload("uid://dnqicw3hx1tkj"),
+		Datas.Width: 1,
+		Datas.Height: 1,
+	},
 	# Level 2
 	Buildings.Ids.Hut: {
 		Datas.Texture: preload("res://theLudovyc/Building/atlas_textures/hut_atlas_texture.tres"),
@@ -101,6 +111,11 @@ const datas = {
 	},
 	Buildings.Ids.Pigsty: {
 		Datas.Texture: preload("res://theLudovyc/Building/atlas_textures/pigsty_atlas_texture.tres"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.CattleRun: {
+		Datas.Texture: preload("uid://dbfnpdcrig5pq"),
 		Datas.Width: 3,
 		Datas.Height: 3,
 	},
@@ -129,6 +144,34 @@ const datas = {
 		Datas.Texture: preload("uid://c7vtt8fi0m4t2"),
 		Datas.Width: 2,
 		Datas.Height: 2,
+	},
+	Buildings.Ids.HopField: {
+		Datas.Texture: preload("uid://c1t8i1po1dl2y"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.Brewery: {
+		Datas.Texture: preload("uid://dx8mv05pwsnuo"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.Tavern: {
+		Datas.Texture: preload("uid://cs72tp4ufxydv"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.VillageSchool: {
+		Datas.Texture: preload("uid://b83oqo3dh5eyn"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.ShipBuilder: {
+		Datas.TextureNorthWest: preload("uid://djtosl6r2kk07"),
+		Datas.TextureNorthEast: preload("uid://clpr816housu3"),
+		Datas.TextureSouthEast: preload("uid://8r5l8swhckpy"),
+		Datas.TextureSouthWest: preload("uid://dhrfvchv571yo"),
+		Datas.Width: 3,
+		Datas.Height: 3,
 	},
 	# Level 3
 	Buildings.Ids.House: {
@@ -171,9 +214,105 @@ const datas = {
 		Datas.Width: 2,
 		Datas.Height: 2,
 	},
+	Buildings.Ids.SaltPond: {
+		Datas.TextureNorthWest: preload("uid://qvready8ntxi"),
+		Datas.TextureNorthEast: preload("uid://h8vlki3b7iav"),
+		Datas.TextureSouthEast: preload("uid://b1dlcxlioors3"),
+		Datas.TextureSouthWest: preload("uid://bc21wrd7boice"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.IronMine: {
+		Datas.Texture: preload("uid://b1o0csat030t5"),
+		Datas.Width: 4,
+		Datas.Height: 4,
+	},
+	Buildings.Ids.CharcoalBurner: {
+		Datas.Texture: preload("uid://bb1l8mdstw510"),
+		Datas.Width: 2,
+		Datas.Height: 3,
+		Datas.WidthOffset: 1,
+	},
+	Buildings.Ids.Smeltery: {
+		Datas.Texture: preload("uid://b7hbmdo578sls"),
+		Datas.Width: 4,
+		Datas.Height: 4,
+		Datas.WidthOffset: -1,
+	},
+	Buildings.Ids.Toolmaker: {
+		Datas.Texture: preload("uid://deqjtyuc3765f"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
 	# Level 4
 	Buildings.Ids.StoneHouse: {
 		Datas.Texture: preload("res://theLudovyc/Building/atlas_textures/stone_house_atlas_texture.tres"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.Alvearies: {
+		Datas.Texture: preload("uid://cylatvaw4kh6y"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.Vineyard: {
+		Datas.Texture: preload("uid://ctsg8q8bjp3nk"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.Winery: {
+		Datas.Texture: preload("uid://dp3vwns5d6uc2"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.TobaccoField: {
+		Datas.Texture: preload("uid://bwpr0eruhqlp4"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.Tobacconist: {
+		Datas.Texture: preload("uid://dmk8ba3a63vqf"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.CocaoField: {
+		Datas.Texture: preload("uid://cmljuxljeulkn"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.PastryShop: {
+		Datas.Texture: preload("uid://bi4xhluhuoqdl"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.SpiceField: {
+		Datas.Texture: preload("uid://d3stjf3mqv2b7"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.Blender: {
+		Datas.Texture: preload("uid://7cbp3j3c6jus"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.Herbary: {
+		Datas.Texture: preload("uid://dg7tbp0ia24is"),
+		Datas.Width: 3,
+		Datas.Height: 3,
+	},
+	Buildings.Ids.Doctor: {
+		Datas.Texture: preload("uid://b3ldrrsp6ovp6"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	# Level 5
+	Buildings.Ids.Estate: {
+		Datas.Texture: preload("uid://c0gkl45an2fgs"),
+		Datas.Width: 2,
+		Datas.Height: 2,
+	},
+	Buildings.Ids.PublicBath: {
+		Datas.Texture: preload("uid://d3db1frxwc57b"),
 		Datas.Width: 2,
 		Datas.Height: 2,
 	},
@@ -201,13 +340,15 @@ var building_id: Buildings.Ids = -1:
 			height_offset = get_height_offset()
 			width_offset = get_width_offset()
 			
-			var is_coastal = Buildings.get_is_coastal(building_id)
-			if !is_coastal:
-				sprite_2d.texture = building_data[Datas.Texture]
-			else:
-				sprite_2d.texture = building_data[Datas.TextureNorthWest]
-			
-			update_offset()
+func update_texture():
+	var building_data = datas.get(building_id)
+	var is_coastal = Buildings.get_is_coastal(building_id)
+	if !is_coastal:
+		sprite_2d.texture = building_data[Datas.Texture]
+	else:
+		sprite_2d.texture = building_data[Datas.TextureNorthWest]
+	
+	update_offset()
 
 var event_bus: EventBus
 
@@ -233,7 +374,8 @@ func build():
 	if current_scene.has_node("EventBus"):
 		event_bus = current_scene.get_node("EventBus")
 		event_bus.send_selection_changed.connect(_on_event_bus_send_selection_changed)
-		
+	
+	# Info: we have to set it up after the building was built
 	var area2d := $Area2D
 	area2d.input_event.connect(_on_Area2d_input_event)
 	area2d.mouse_entered.connect(_on_Area2d_mouse_entered)
@@ -259,9 +401,11 @@ func build():
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if event.pressed:
-			if is_build and is_selected:
-				deselect()
+		if event.is_action_pressed("left_click") \
+			or event.is_action_pressed("right_click"):
+				if event.pressed:
+					if is_build and is_selected:
+						deselect()
 
 func _on_Area2d_input_event(
 	_viewport,

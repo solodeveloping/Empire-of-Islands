@@ -41,7 +41,6 @@ func update_item(
 		item.buy_max_price,
 	]
 	
-	
 	update_resource_icon()
 	
 	resource_icon_texture_button.tooltip_text = item.item_name

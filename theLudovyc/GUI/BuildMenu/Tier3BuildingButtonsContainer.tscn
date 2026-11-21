@@ -22,18 +22,50 @@
 [ext_resource type="Texture2D" uid="uid://pcttsvsppfsv" path="res://Art/Image/Gui/Icons/BuildMenu/048_h.png" id="13_ojw66"]
 [ext_resource type="Texture2D" uid="uid://cy3kb84wgmo7e" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/047.png" id="14_rptys"]
 [ext_resource type="Texture2D" uid="uid://cvfmbonc68uck" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/048.png" id="14_yswbp"]
+[ext_resource type="Texture2D" uid="uid://b763g2nkn3pvc" path="res://Art/Image/Gui/Icons/BuildMenu/028.png" id="15_18060"]
 [ext_resource type="Texture2D" uid="uid://qbyjam3478ta" path="res://Art/Image/Gui/Icons/BuildMenu/054.png" id="15_iyc25"]
+[ext_resource type="Texture2D" uid="uid://c02cfu6bcbrui" path="res://Art/Image/Gui/Icons/BuildMenu/028_d.png" id="16_8e6ch"]
 [ext_resource type="Texture2D" uid="uid://dkpa3kwuxtxvn" path="res://Art/Image/Gui/Icons/BuildMenu/054_d.png" id="16_msrwu"]
 [ext_resource type="Texture2D" uid="uid://b6wfqgtsw61me" path="res://Art/Image/Gui/Icons/BuildMenu/054_h.png" id="17_fmskn"]
+[ext_resource type="Texture2D" uid="uid://behlqdgfdxlf3" path="res://Art/Image/Gui/Icons/BuildMenu/028_h.png" id="17_qnh1b"]
 [ext_resource type="Texture2D" uid="uid://cg015lc2qdy2f" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/054.png" id="18_dfvr6"]
+[ext_resource type="Texture2D" uid="uid://i64kpkl71agh" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/028.png" id="18_ru1xb"]
 [ext_resource type="Texture2D" uid="uid://dllnqwm5uidpt" path="res://Art/Image/Gui/Icons/BuildMenu/055.png" id="19_4urec"]
 [ext_resource type="Texture2D" uid="uid://d06s04d06gpg3" path="res://Art/Image/Gui/Icons/BuildMenu/018.png" id="19_dm245"]
+[ext_resource type="Texture2D" uid="uid://bemiu8pqk7ymf" path="res://Art/Image/Gui/Icons/BuildMenu/031.png" id="19_h24hq"]
 [ext_resource type="Texture2D" uid="uid://btjpbjtllg176" path="res://Art/Image/Gui/Icons/BuildMenu/055_d.png" id="20_3ybyy"]
+[ext_resource type="Texture2D" uid="uid://bnr41n7bf2a2f" path="res://Art/Image/Gui/Icons/BuildMenu/031_d.png" id="20_rgiq1"]
 [ext_resource type="Texture2D" uid="uid://csflapl4smyst" path="res://Art/Image/Gui/Icons/BuildMenu/018_d.png" id="20_t6qks"]
 [ext_resource type="Texture2D" uid="uid://c25d2gqjswcio" path="res://Art/Image/Gui/Icons/BuildMenu/018_h.png" id="21_3t2ql"]
 [ext_resource type="Texture2D" uid="uid://cpwh4wjrdxk26" path="res://Art/Image/Gui/Icons/BuildMenu/055_h.png" id="21_k3a0t"]
+[ext_resource type="Texture2D" uid="uid://dfnp2rfw1k6jb" path="res://Art/Image/Gui/Icons/BuildMenu/031_h.png" id="21_ntf8n"]
+[ext_resource type="Texture2D" uid="uid://bh5vdnqwvplv0" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/031.png" id="22_sfnq5"]
 [ext_resource type="Texture2D" uid="uid://btqpf17vpcpn0" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/055.png" id="22_skvjs"]
 [ext_resource type="Texture2D" uid="uid://cr078gitr0b2e" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/018.png" id="22_xp0w3"]
+[ext_resource type="Texture2D" uid="uid://caurwhtqbmdix" path="res://Art/Image/Gui/Icons/BuildMenu/029.png" id="23_dqsa4"]
+[ext_resource type="Texture2D" uid="uid://dmpx1f5ohyefj" path="res://Art/Image/Gui/Icons/BuildMenu/029_d.png" id="24_rsmbp"]
+[ext_resource type="Texture2D" uid="uid://ck0pvq8ars0cr" path="res://Art/Image/Gui/Icons/BuildMenu/029_h.png" id="25_0d56o"]
+[ext_resource type="Texture2D" uid="uid://c81wetbinafdo" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/029.png" id="26_uk3sg"]
+[ext_resource type="Texture2D" uid="uid://bqrapogpc05lo" path="res://Art/Image/Gui/Icons/BuildMenu/035.png" id="27_tl3vv"]
+[ext_resource type="Texture2D" uid="uid://5vyyn2hm5wyo" path="res://Art/Image/Gui/Icons/BuildMenu/030.png" id="27_vfp6o"]
+[ext_resource type="Texture2D" uid="uid://c2gbudrpxe4rd" path="res://Art/Image/Gui/Icons/BuildMenu/030_d.png" id="28_jjghn"]
+[ext_resource type="Texture2D" uid="uid://diaqfc6o002oh" path="res://Art/Image/Gui/Icons/BuildMenu/035_d.png" id="28_w01uy"]
+[ext_resource type="Texture2D" uid="uid://dq3k5q6mi0qj5" path="res://Art/Image/Gui/Icons/BuildMenu/030_h.png" id="29_1wini"]
+[ext_resource type="Texture2D" uid="uid://c0amedw4ykfca" path="res://Art/Image/Gui/Icons/BuildMenu/035_h.png" id="29_mfuqf"]
+[ext_resource type="Texture2D" uid="uid://c2oem2cs1f2kb" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/035.png" id="30_rptys"]
+[ext_resource type="Texture2D" uid="uid://cael74hh28wm2" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/030.png" id="30_v5wtb"]
+[ext_resource type="Texture2D" uid="uid://ckxyx1pqnrd28" path="res://Art/Image/Gui/Icons/BuildMenu/068.png" id="31_tufur"]
+[ext_resource type="Texture2D" uid="uid://571loucv6hbt" path="res://Art/Image/Gui/Icons/BuildMenu/068_d.png" id="32_he6pf"]
+[ext_resource type="Texture2D" uid="uid://erm3rrsj4oo6" path="res://Art/Image/Gui/Icons/BuildMenu/068_h.png" id="33_mcsew"]
+[ext_resource type="Texture2D" uid="uid://csashxivjtity" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/068.png" id="34_34dsp"]
+[ext_resource type="Texture2D" uid="uid://bewijwjpmqtad" path="res://Art/Image/Gui/Icons/BuildMenu/069.png" id="43_4bgvm"]
+[ext_resource type="Texture2D" uid="uid://dm1abm2ibavvo" path="res://Art/Image/Gui/Icons/BuildMenu/069_d.png" id="44_18mqg"]
+[ext_resource type="Texture2D" uid="uid://daf67i4ryb2sy" path="res://Art/Image/Gui/Icons/BuildMenu/069_h.png" id="45_mhx5m"]
+[ext_resource type="Texture2D" uid="uid://d3srmlkcxxp22" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/069.png" id="46_eumqc"]
+[ext_resource type="Texture2D" uid="uid://cm5ubqwnyxh4x" path="res://Art/Image/Gui/Icons/BuildMenu/021.png" id="51_h24hq"]
+[ext_resource type="Texture2D" uid="uid://vfmhlkmrbfl3" path="res://Art/Image/Gui/Icons/BuildMenu/021_d.png" id="52_rgiq1"]
+[ext_resource type="Texture2D" uid="uid://bc7sild2d0xxp" path="res://Art/Image/Gui/Icons/BuildMenu/021_h.png" id="53_ntf8n"]
+[ext_resource type="Texture2D" uid="uid://cuirqvq01auye" path="res://Art/Image/Gui/Icons/BuildMenu/Greyscale/021.png" id="54_sfnq5"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_kcqtq"]
 color = Color(0.31061712, 0.31061712, 0.3106171, 1)
@@ -86,7 +118,7 @@ building_id = 14
 [node name="Label7" type="Label" parent="VBoxContainer" unique_id=986194271]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "Mining"
+text = "Mining and industry"
 vertical_alignment = 1
 
 [node name="MiningGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=338051595]
@@ -111,17 +143,41 @@ texture_disabled = ExtResource("22_skvjs")
 script = ExtResource("6_18mqg")
 building_id = 11
 
-[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1911490552]
-visible = false
+[node name="BuildIronMine" type="TextureButton" parent="VBoxContainer/MiningGridContainer" unique_id=60406751]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Services"
-vertical_alignment = 1
+texture_normal = ExtResource("15_18060")
+texture_pressed = ExtResource("16_8e6ch")
+texture_hover = ExtResource("17_qnh1b")
+texture_disabled = ExtResource("18_ru1xb")
+script = ExtResource("6_18mqg")
+building_id = 45
 
-[node name="ServicesGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=518214103]
-visible = false
+[node name="BuildCharcoalBurner" type="TextureButton" parent="VBoxContainer/MiningGridContainer" unique_id=670167745]
 layout_mode = 2
-columns = 4
+texture_normal = ExtResource("19_h24hq")
+texture_pressed = ExtResource("20_rgiq1")
+texture_hover = ExtResource("21_ntf8n")
+texture_disabled = ExtResource("22_sfnq5")
+script = ExtResource("6_18mqg")
+building_id = 46
+
+[node name="BuildSmeltery" type="TextureButton" parent="VBoxContainer/MiningGridContainer" unique_id=1230064225]
+layout_mode = 2
+texture_normal = ExtResource("23_dqsa4")
+texture_pressed = ExtResource("24_rsmbp")
+texture_hover = ExtResource("25_0d56o")
+texture_disabled = ExtResource("26_uk3sg")
+script = ExtResource("6_18mqg")
+building_id = 47
+
+[node name="BuildToolmaker" type="TextureButton" parent="VBoxContainer/MiningGridContainer" unique_id=2055802362]
+layout_mode = 2
+texture_normal = ExtResource("27_vfp6o")
+texture_pressed = ExtResource("28_jjghn")
+texture_hover = ExtResource("29_1wini")
+texture_disabled = ExtResource("30_v5wtb")
+script = ExtResource("6_18mqg")
+building_id = 48
 
 [node name="Label4" type="Label" parent="VBoxContainer" unique_id=266917471]
 layout_mode = 2
@@ -151,6 +207,15 @@ texture_disabled = ExtResource("14_yswbp")
 script = ExtResource("6_18mqg")
 building_id = 17
 
+[node name="BuildBrewery" type="TextureButton" parent="VBoxContainer/CompaniesGridContainer" unique_id=1314193859]
+layout_mode = 2
+texture_normal = ExtResource("31_tufur")
+texture_pressed = ExtResource("32_he6pf")
+texture_hover = ExtResource("33_mcsew")
+texture_disabled = ExtResource("34_34dsp")
+script = ExtResource("6_18mqg")
+building_id = 31
+
 [node name="BuildWeaver" type="TextureButton" parent="VBoxContainer/CompaniesGridContainer" unique_id=213062532]
 layout_mode = 2
 texture_normal = ExtResource("7_hhwta")
@@ -159,6 +224,15 @@ texture_hover = ExtResource("9_1d1i6")
 texture_disabled = ExtResource("10_6oe3d")
 script = ExtResource("6_18mqg")
 building_id = 13
+
+[node name="BuildSaltPond" type="TextureButton" parent="VBoxContainer/CompaniesGridContainer" unique_id=1651035671]
+layout_mode = 2
+texture_normal = ExtResource("27_tl3vv")
+texture_pressed = ExtResource("28_w01uy")
+texture_hover = ExtResource("29_mfuqf")
+texture_disabled = ExtResource("30_rptys")
+script = ExtResource("6_18mqg")
+building_id = 25
 
 [node name="Label6" type="Label" parent="VBoxContainer" unique_id=841827070]
 layout_mode = 2
@@ -179,6 +253,15 @@ texture_disabled = ExtResource("10_y3bwm")
 script = ExtResource("6_18mqg")
 building_id = 15
 
+[node name="BuildHopField" type="TextureButton" parent="VBoxContainer/FieldsGridContainer" unique_id=360024088]
+layout_mode = 2
+texture_normal = ExtResource("43_4bgvm")
+texture_pressed = ExtResource("44_18mqg")
+texture_hover = ExtResource("45_mhx5m")
+texture_disabled = ExtResource("46_eumqc")
+script = ExtResource("6_18mqg")
+building_id = 30
+
 [node name="BuildPasture" type="TextureButton" parent="VBoxContainer/FieldsGridContainer" unique_id=1296188885]
 layout_mode = 2
 texture_normal = ExtResource("19_dm245")
@@ -187,6 +270,25 @@ texture_hover = ExtResource("21_3t2ql")
 texture_disabled = ExtResource("22_xp0w3")
 script = ExtResource("6_18mqg")
 building_id = 12
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1911490552]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Services"
+vertical_alignment = 1
+
+[node name="ServicesGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=518214103]
+layout_mode = 2
+columns = 4
+
+[node name="BuildVillageSchool" type="TextureButton" parent="VBoxContainer/ServicesGridContainer" unique_id=998131089]
+layout_mode = 2
+texture_normal = ExtResource("51_h24hq")
+texture_pressed = ExtResource("52_rgiq1")
+texture_hover = ExtResource("53_ntf8n")
+texture_disabled = ExtResource("54_sfnq5")
+script = ExtResource("6_18mqg")
+building_id = 41
 
 [node name="Label5" type="Label" parent="VBoxContainer" unique_id=2084633217]
 visible = false

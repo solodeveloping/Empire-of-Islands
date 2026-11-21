@@ -1,4 +1,5 @@
 extends PanelContainer
+class_name ResourceControl
 
 @export var resource_type: Resources.Types
 

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dmk8ba3a63vqf"]
+
+[ext_resource type="Texture2D" uid="uid://k0ojauvkgjfn" path="res://Art/Image/Buildings/Tobacconist/Tobacconist_idle.png" id="1_25lu8"]
+
+[resource]
+atlas = ExtResource("1_25lu8")
+region = Rect2(0, 160, 128, 96)

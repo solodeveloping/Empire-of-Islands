@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c2miywxbm3l2d"]
+
+[ext_resource type="Script" uid="uid://buqun4lq4s26s" path="res://3D/prefabs/buildings_2D/3_settlers/smeltery_2d.gd" id="1_luqny"]
+
+[node name="Smeltery2d" type="Node2D" unique_id=1629873056]
+script = ExtResource("1_luqny")

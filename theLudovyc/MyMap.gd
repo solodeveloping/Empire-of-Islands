@@ -9,7 +9,8 @@ enum Minimap_Cell_Type{
 	Tree,
 	Building,
 	ClayDeposit,
-	StoneDeposit
+	StoneDeposit,
+	IronDeposit,
 }
 
 enum Datas {
@@ -101,6 +102,11 @@ const datas = {
 	},
 	MyMap.Minimap_Cell_Type.StoneDeposit: {
 		Datas.Name: "Stone Deposit",
+		Datas.SourceId: -1,
+		Datas.AtlasCoords: [],
+	},
+	MyMap.Minimap_Cell_Type.IronDeposit: {
+		Datas.Name: "Iron Deposit",
 		Datas.SourceId: -1,
 		Datas.AtlasCoords: [],
 	},

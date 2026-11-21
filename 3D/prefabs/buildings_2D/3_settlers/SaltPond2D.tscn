@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://k04obttukyit"]
+
+[ext_resource type="Script" uid="uid://c6rmagrc5k6vl" path="res://3D/prefabs/buildings_2D/3_settlers/salt_pond_2d.gd" id="1_5vtci"]
+
+[node name="SaltPond2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_5vtci")

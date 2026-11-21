@@ -344,11 +344,13 @@ func _on_SelectionArea2d_input_event(
 	event: InputEvent,
 	_shape_idx: int
 ) -> void:
+	#print("Ship:_on_SelectionArea2d_input_event")
 	if not is_selected and event.is_action_pressed("left_click"):
 		select()
 		event_bus.send_ecs_ship_selected.emit(self)
 
 func _on_SelectionArea2d_mouse_entered() -> void:
+	#print("Ship:_on_SelectionArea2d_mouse_entered")
 	is_mouse_hover = true
 	if is_selected:
 		return
@@ -356,6 +358,7 @@ func _on_SelectionArea2d_mouse_entered() -> void:
 	selection_sprite_2d.show()
 
 func _on_SelectionArea2d_mouse_exited() -> void:
+	#print("Ship:_on_SelectionArea2d_mouse_exited")
 	is_mouse_hover = false
 	if is_selected:
 		return
@@ -368,10 +371,10 @@ func _on_SelectionArea2d_mouse_exited() -> void:
 func _on_vision_area_area_entered(
 	area: Area2D
 ):
-	print("_on_vision_area_body_entered %s %s" % [
-		self.get_path(),
-		area.get_path(),
-	])
+	#print("_on_vision_area_body_entered %s %s" % [
+		#self.get_path(),
+		#area.get_path(),
+	#])
 	if area == self or area.get_parent() == self:
 		return
 	
@@ -387,10 +390,10 @@ func _on_vision_area_area_entered(
 func _on_vision_area_area_exited(
 	area: Area2D
 ):
-	print("_on_vision_area_body_exited %s %s" % [
-		self.get_path(),
-		area.get_path(),
-	])
+	#print("_on_vision_area_body_exited %s %s" % [
+		#self.get_path(),
+		#area.get_path(),
+	#])
 	if area == self or area.get_parent() == self:
 		return
 	
@@ -409,9 +412,9 @@ var inside_visions: Dictionary[int, int] = {}
 func handle_area_entered(
 	entity: Entity
 ):
-	print("handle_area_entered %s" % [
-		inside_visions.size(),
-	])
+	#print("handle_area_entered %s" % [
+		#inside_visions.size(),
+	#])
 	inside_visions.set(
 		entity.ecs_id,
 		entity.ecs_id,
@@ -421,9 +424,9 @@ func handle_area_entered(
 func handle_area_exited(
 	entity: Entity
 ):
-	print("handle_area_exited %s" % [
-		inside_visions.size(),
-	])
+	#print("handle_area_exited %s" % [
+		#inside_visions.size(),
+	#])
 	inside_visions.erase(
 		entity.ecs_id,
 	)

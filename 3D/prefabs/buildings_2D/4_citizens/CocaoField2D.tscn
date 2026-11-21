@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d4hqhxq2xgeii"]
+
+[ext_resource type="Script" uid="uid://cpvbs6txuv8s2" path="res://3D/prefabs/buildings_2D/4_citizens/cocao_field_2d.gd" id="1_hlm2h"]
+
+[node name="CocaoField2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_hlm2h")

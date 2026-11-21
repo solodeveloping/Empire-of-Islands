@@ -1,6 +1,9 @@
 extends Object
 class_name Populations
 
+# TODO: this is hard coded
+# not so good
+
 enum Types {
 	# Level 1
 	Sailor,
@@ -10,6 +13,8 @@ enum Types {
 	Settler,
 	# Level 4
 	Citizen,
+	# Level 5
+	Merchant,
 }
 
 enum Datas {
@@ -34,9 +39,15 @@ const datas = {
 	{
 		Datas.Name: &"Citizen",
 	},
+	Types.Merchant:
+	{
+		Datas.Name: &"Merchant",
+	},
 }
 
-static func get_population_name(pop_type: Populations.Types) -> StringName:
+static func get_population_name(
+	pop_type: Populations.Types
+) -> StringName:
 	if not datas.has(pop_type):
 		push_warning('pop_type of id "%d" was not found ' % pop_type)
 		return StringName()

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c58uk1sv2q8am"]
+
+[ext_resource type="Script" uid="uid://d8fiwa2s1f2j" path="res://3D/prefabs/buildings_2D/4_citizens/pastry_shop_2d.gd" id="1_ylqvs"]
+
+[node name="PastryShop2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_ylqvs")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dkcmbp0ss7qsi"]
+
+[ext_resource type="Script" uid="uid://ffx1ihb28nw1" path="res://3D/prefabs/buildings_2D/4_citizens/blender_2d.gd" id="1_ydta3"]
+
+[node name="Blender2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_ydta3")

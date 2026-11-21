@@ -11,8 +11,14 @@ enum FeedSystemOption {
 	USE_UNIT_FACTION_GLOBAL_FOOD,
 }
 
+# TODO: system where the entity bought it at a store
+# and consume it when hungry
+
 @export
 var feed_system_option: FeedSystemOption = FeedSystemOption.USE_UNIT_FACTION_GLOBAL_FOOD
+
+@export
+var pop_pays_for_resource: bool = true
 
 # TODO: could be better to have all these in same place
 # Production & Consumption
@@ -102,6 +108,9 @@ func feed_entities(
 						pass
 					
 				var c_pop_unit: C_PopUnit = components[C_PopUnit_Index][i]
+				var c_storage: C_Storage = entity.get_component(
+					C_Storage
+				)
 				
 				var consumption_list: ConsumptionList = food_consumptions.get(
 					c_pop_unit.pop_type
@@ -109,74 +118,32 @@ func feed_entities(
 				
 				var found_all: bool = true
 				for consumption: Builtin_Resource_Requirement in consumption_list.needed:
-					# TODO: could have consume at least as an option
-					if faction.storage_node.has_at_least(
-						consumption.resource_type,
-						consumption.resource_count,
-					):
-						var result = faction.storage_node.take_at_least(
-							consumption.resource_type,
-							consumption.resource_count,
-						)
-						if !result.successful:
-							printerr("!result.successful when taking food")
-							found_all = false
-							break
-						
-						var changes: Dictionary[int, int]
-						if changes_per_faction.has(c_faction.faction_id):
-							changes = changes_per_faction.get(c_faction.faction_id)
-						else:
-							changes = {}
-							changes_per_faction.set(c_faction.faction_id, changes)
-						
-						if changes.has(consumption.resource_type):
-							changes[consumption.resource_type] -= consumption.resource_count
-						else:
-							changes.set(
-								consumption.resource_type,
-								-consumption.resource_count
-							)
-						
-					else:
-						if c_faction.def.is_neutral_faction:
-							printerr("neutral faction does not have food %s" % [
-								c_faction.faction_id,
-							])
+					var consumed: bool = _attempt_to_consume(
+						consumption,
+						faction,
+						c_faction,
+						c_storage,
+						changes_per_faction,
+					)
+					if !consumed:
 						found_all = false
+						# TODO?: break as an option?
 						break
 				
+				# FIXME: don't consume is already false?
 				if !consumption_list.any_of.is_empty():
 					var found_any_of: bool = false
 					for consumption: Builtin_Resource_Requirement in consumption_list.any_of:
-						# TODO: could have consume at least as an option
-						if faction.storage_node.has_at_least(
-							consumption.resource_type,
-							consumption.resource_count,
-						):
-							var result = faction.storage_node.take_at_least(
-								consumption.resource_type,
-								consumption.resource_count,
-							)
-							if !result.successful:
-								printerr("!result.successful when taking food")
-							else:
-								found_any_of = true
-								var changes: Dictionary[int, int]
-								if changes_per_faction.has(c_faction.faction_id):
-									changes = changes_per_faction.get(c_faction.faction_id)
-								else:
-									changes = {}
-									changes_per_faction.set(c_faction.faction_id, changes)
-								
-								if changes.has(consumption.resource_type):
-									changes[consumption.resource_type] -= consumption.resource_count
-								else:
-									changes.set(
-										consumption.resource_type,
-										-consumption.resource_count
-									)
-								break
+						var consumed: bool = _attempt_to_consume(
+							consumption,
+							faction,
+							c_faction,
+							c_storage,
+							changes_per_faction,
+						)
+						if consumed:
+							found_any_of = true
+							break
 					
 					if !found_any_of:
 						found_all = false
@@ -202,9 +169,95 @@ func feed_entities(
 				printerr("unknown feed_system_option %s" % [
 					feed_system_option,
 				])
-		
+	
+	# TODO: find a way to display the gold gained
+	
 	if !changes_per_faction.is_empty():
 		consumed_resources.emit(changes_per_faction)
+
+func _attempt_to_consume(
+	consumption: Builtin_Resource_Requirement,
+	faction: Faction_ECS,
+	c_faction: C_Faction,
+	c_storage: C_Storage,
+	changes_per_faction: Dictionary[int, Dictionary],
+) -> bool:
+	# TODO: could have consume at least as an option
+	if faction.storage_node.has_at_least(
+		consumption.resource_type,
+		consumption.resource_count,
+	):
+		# FIXME: different version dependig
+		# on pop_pays_for_resource ?
+		var price: TradeResourceDefinition = c_faction.main_square_trades_as_dict.get(
+			consumption.resource_type
+		)
+		if pop_pays_for_resource:
+			if !price:
+				return false
+			if !price.enabled:
+				return false
+			
+			if price.sell_min_quantity > 0 and !faction.storage_node.has_at_least(
+				consumption.resource_type,
+				price.sell_min_quantity,
+			):
+				return false
+			
+			if c_storage.gold_count < price.sell_min_price:
+				return false
+			
+		
+		var result = faction.storage_node.take_at_least(
+			consumption.resource_type,
+			consumption.resource_count,
+		)
+		if !result.successful:
+			printerr("!result.successful when taking food")
+			return false
+		
+		if pop_pays_for_resource:
+			c_storage.gold_count -= price.sell_min_price
+			c_faction.gold_count += price.sell_min_price
+			
+		
+		var changes: Dictionary[int, int]
+		if changes_per_faction.has(c_faction.faction_id):
+			changes = changes_per_faction.get(
+				c_faction.faction_id
+			)
+		else:
+			changes = {}
+			changes_per_faction.set(
+				c_faction.faction_id,
+				changes
+			)
+		
+		if changes.has(consumption.resource_type):
+			changes[consumption.resource_type] -= consumption.resource_count
+		else:
+			changes.set(
+				consumption.resource_type,
+				-consumption.resource_count
+			)
+		
+		if pop_pays_for_resource:
+			if changes.has(Resources.Types.Gold):
+				changes[consumption.resource_type] += price.sell_min_price
+			else:
+				changes.set(
+					consumption.resource_type,
+					price.sell_min_price
+				)
+		
+		return true
+		
+	else:
+		if c_faction.def.is_neutral_faction:
+			printerr("neutral faction does not have food %s" % [
+				c_faction.faction_id,
+			])
+		return false
 
 func process_starving_entities(
 	entities: Array[Entity],
@@ -231,6 +284,8 @@ func process_starving_entities(
 		
 		if c_starving.starving_time <= starving_death_time_limit:
 			continue
+		
+		print("pop_unit died")
 		
 		#var c_pop_unit: C_PopUnit = entity.get_component(
 			#C_PopUnit
@@ -278,10 +333,10 @@ func process_starving_entities(
 					1
 				)
 			
-			#print("remove_relationship")
-			cmd.remove_relationship(
+			ECSUtils.remove_working_data(
+				cmd,
 				entity,
-				Rels.works_at
+				c_pop_unit,
 			)
 		
 		var r_lives_in = entity.get_relationship(Rels.lives_in)
@@ -368,7 +423,9 @@ func process_starving_entities(
 				C_NavigationDestination,
 			)
 		
-		var r_faction = entity.get_relationship(Rels.belongs_to_faction)
+		var r_faction = entity.get_relationship(
+			Rels.belongs_to_faction
+		)
 		var pop_unit_faction: C_Faction = r_faction.target.get_component(
 			C_Faction
 		)

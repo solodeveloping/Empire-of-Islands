@@ -3,6 +3,7 @@ extends Node2D
 class_name Game2D
 
 const BUOY_2D_1 = preload("uid://5h8h5povuddd")
+const SHIP_BUILDER_BUOY_2D_1 = preload("uid://d4lnc7j4rr1cm")
 
 const TRADE_EXCHANGE_SUMMARY_FLOATING_UI_2D = preload("uid://cnqqefs5a1tsi")
 
@@ -40,6 +41,9 @@ var default_map: MapDefinition
 @export
 var building_list_definition: BuildingListDefinition
 
+@export 
+var ship_definitions: Array[GE_TravellingShipDefinition] = []
+
 # TODO: this should go to ship or storage
 @export
 var initial_resources: ResourceCollectionDefinition
@@ -69,6 +73,8 @@ var default_builtin_resources_space_weight_ref_def: BuiltinResourcesSpaceWeightR
 
 @export
 var default_basic_trade_system_prices: BuiltinTradePriceList
+
+
 
 @export_flags_2d_physics
 var physics_visible_entity_layers_2d: int = 0
@@ -109,7 +115,7 @@ var debug_display_names: bool = false
 
 @onready var node_buildings := %Buildings
 
-@onready var event_bus := $EventBus
+@onready var event_bus: EventBus = $EventBus
 
 @onready var audio_player: AudioPlayer = $AudioPlayer
 @onready var ship_bell_audio_stream_player_2d: AudioStreamPlayer2D = $ShipBellAudioStreamPlayer2D
@@ -150,6 +156,9 @@ var debug_display_names: bool = false
 #@onready var o_ship_trading_observer: O_ShipTradingObserver = $ECS/World/Systems/gameplay/O_ShipTradingObserver
 @onready var navigation_system: NavigationSystem = $ECS/World/Systems/physics/NavigationSystem
 @onready var loot_system: LootSystem = $ECS/World/Systems/physics/LootSystem
+@onready 
+var ship_production_system: ShipProductionSystem = $ECS/World/Systems/gameplay/ShipProductionSystem
+
 
 @onready var ground_layer: TileMapLayer = $ZSorter/TileMap/GroundLayer
 
@@ -177,6 +186,8 @@ var current_building_def: BuildingDefinition = null
 var current_building: Entity
 var current_island_for_building: Entity
 
+var default_basic_trade_system_prices_dict: Dictionary[int, BuiltinDefaultResourceTradePrice] = {}
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if Engine.is_editor_hint():
@@ -196,6 +207,27 @@ func _ready():
 	)
 	
 	event_bus.send_hide_build_position_rotation_ui.emit()
+	
+	event_bus.notify_sold_resource.connect(
+		_on_event_bus_notify_sold_resource
+	)
+	event_bus.notify_bought_resource.connect(
+		_on_event_bus_notify_bought_resource
+	)
+	event_bus.ask_restart_gameplay.connect(
+		_on_event_bus_ask_restart_gameplay
+	)
+	event_bus.ask_pause_gameplay.connect(
+		_on_event_bus_ask_pause_gameplay
+	)
+	event_bus.notify_market_menu_opened.connect(
+		_on_event_bus_notify_market_menu_opened
+	)
+	event_bus.notify_market_menu_closed.connect(
+		_on_event_bus_notify_market_menu_closed
+	)
+	
+	Global.use_ecs = USE_ECS
 	
 	# tm.create_island("res://theLudovyc/singularity_40.json")
 	tm.create_minimap_from_gaea_layers()
@@ -264,7 +296,9 @@ func initialize_not_ecs():
 func initialize_ecs():
 	# FIXME: this is common
 	var rect = ground_layer.get_used_rect()
-	var center = ground_layer.to_global(ground_layer.map_to_local(rect.get_center()))
+	var center = ground_layer.to_global(
+		ground_layer.map_to_local(rect.get_center())
+	)
 	camera_2d.position = center
 	camera_2d.reset_smoothing()
 	
@@ -351,6 +385,10 @@ func initialize_ecs():
 		
 		faction_entity.storage_node = storage
 	
+	# FIXME: network
+	# could have different prices per game
+	Global.ship_definitions = ship_definitions
+	ge_map_ship_spawner_2d.ship_definitions = ship_definitions
 	ge_map_ship_spawner_2d.set_faction_entities(faction_entities)
 	ge_map_ship_spawner_2d.default_basic_trade_system_prices = default_basic_trade_system_prices
 	
@@ -366,6 +404,10 @@ func initialize_ecs():
 	local_player_c_faction = local_player_faction.get_component(
 		C_Faction
 	)
+	Global.local_player_faction = local_player_faction
+	Global.local_player_c_faction = local_player_c_faction
+	Global.local_player_storage = local_player_storage
+	
 	gm_storage_evolution_sampler.storage = local_player_storage
 	gm_storage_evolution_sampler.local_player_c_faction = local_player_c_faction
 	movement_2d.allowed_to_move_faction_ids = [
@@ -382,6 +424,12 @@ func initialize_ecs():
 	
 	if resource_list_definition.list.is_empty():
 		printerr("resource_list_definition.list is empty")
+	
+	for ref: BuiltinDefaultResourceTradePrice in default_basic_trade_system_prices.list:
+		default_basic_trade_system_prices_dict.set(
+			ref.builtin_resource_id,
+			ref,
+		)
 	
 	var trades: Array[TradeResourceDefinition] = []
 	for resource_def in resource_list_definition.list:
@@ -411,17 +459,70 @@ func initialize_ecs():
 				resource_list_definition.list.size(),
 			])
 	
+	var main_square_trades: Array[TradeResourceDefinition] = []
+	for resource_def in resource_list_definition.list:
+		if resource_def.builtin_resource_id == Resources.Types.Gold:
+			continue
+		
+		var trade: TradeResourceDefinition = TradeResourceDefinition.new()
+		trade.resource_id = resource_def.builtin_resource_id
+		trade.item_name = Resources.get_resource_name(
+			trade.resource_id
+		)
+		trade.enabled = false
+		trade.res_icon_normal = resource_def.normal_icon
+		trade.res_icon_disabled = resource_def.grey_icon
+		
+		var ref: BuiltinDefaultResourceTradePrice = default_basic_trade_system_prices_dict.get(
+			trade.resource_id,
+		)
+		if ref == null:
+			push_error("trade ref is missing %s %s" % [
+				trade.resource_id,
+				trade.item_name,
+			])
+		
+		trade.sell_min_price = ref.main_square_initial_sell_price
+		trade.sell_min_quantity = 0
+		
+		main_square_trades.push_back(
+			trade
+		)
+	if main_square_trades.is_empty() \
+		or main_square_trades.size() != resource_list_definition.list.size():
+			printerr("main_square_trades.size() is bad %s %s" % [
+				main_square_trades.size(),
+				resource_list_definition.list.size(),
+			])
+	
+	event_bus.send_resource_ref.emit(
+		default_builtin_resources_space_weight_ref_def
+	)
+	
+	# TODONOW : we need to do this for every factions
+	
 	var local_c_faction: C_Faction = local_player_faction.get_component(
 		C_Faction
 	)
-	local_c_faction.set_global_trades(trades)
-	
+	local_c_faction.set_global_trades(
+		trades
+	)
 	if local_c_faction.global_trades.is_empty() \
 		or local_c_faction.global_trades_as_dict.is_empty():
 			printerr("local faction global_trades is empty")
 	
+	local_c_faction.set_main_square_trades(
+		main_square_trades
+	)
+	if local_c_faction.main_square_trades.is_empty() \
+		or local_c_faction.main_square_trades_as_dict.is_empty():
+			printerr("local faction main_square_trades is empty")
+	
 	event_bus.send_trades_updated.emit(
 		local_c_faction.global_trades
+	)
+	event_bus.send_main_square_trades_updated.emit(
+		local_c_faction.main_square_trades
 	)
 	
 	o_ship_trading_observer.set_default_builtin_resources_space_weight_ref_def(
@@ -473,6 +574,10 @@ func initialize_ecs():
 			local_player_faction
 		)
 	)
+	ship_2d.add_component(
+		C_LocalFaction.new(),
+	)
+	
 	ECS.world.add_entity(
 		ship_2d
 	)
@@ -582,6 +687,11 @@ func bind_ecs_events():
 	loot_system.loots_realized.connect(
 		_on_LootSystem_loots_realized
 	)
+	
+	ship_production_system.produced_ships.connect(
+		_on_ShipProductionSystem_produced_ships
+	)
+	
 
 func call_after_init_is_done():
 	# TODO: only do this once ECS and everything has started
@@ -594,13 +704,15 @@ func call_after_init_is_done():
 	#)
 	
 	# Info: we have to do this after because UI is not init otherwise
-	var local_c_faction: C_Faction = local_player_faction.get_component(
-		C_Faction
-	)
 	
-	event_bus.send_trades_updated.emit(
-		local_c_faction.global_trades
-	)
+	# FIXME: remove this?
+	#var local_c_faction: C_Faction = local_player_faction.get_component(
+		#C_Faction
+	#)
+	#
+	#event_bus.send_trades_updated.emit(
+		#local_c_faction.global_trades
+	#)
 	
 	#event_bus.send_local_player_faction_id_changed.emit(
 		#local_player_faction_index,
@@ -689,12 +801,14 @@ func get_building_total_cost(
 func _process(delta):
 	if Engine.is_editor_hint():
 		return
+	
+	# FIXME: improve this
 	if pause_menu.visible == false and Input.is_action_just_pressed("ui_cancel"):
 		pause_menu.show()
 		pause_menu.set_process(true)
 		get_tree().paused = true
 	
-	if USE_ECS:
+	if USE_ECS and !Global.is_gameplay_paused:
 		world.process(delta, 'gameplay')
 		world.process(delta, 'debug')
 	
@@ -737,10 +851,10 @@ func _process(delta):
 			is_pos_visible = _physics_is_position_inside_discovered_area(
 				mouse_pos
 			)
-			print("is_pos_visible: %s" % [
-				is_pos_visible,
-			])
-
+			#print("is_pos_visible: %s" % [
+				#is_pos_visible,
+			#])
+		
 		var building_id = the_cursor.cursor_entity.building_id
 		var is_coastal = Buildings.get_is_coastal(building_id)
 		var trees_to_destroy = 0
@@ -748,8 +862,17 @@ func _process(delta):
 			trees_to_destroy = handle_coastal_building(tile_pos)
 		else:
 			# FIXME : this probably uses a lot of performances
-			# -1 can not build, 0 yes and 0 tree, 1+ yes and 1+ tree to destroy
-			trees_to_destroy = tm.is_entityStatic_constructible(the_cursor.cursor_entity, tile_pos)
+			# -1 can not build
+			# 0 yes and 0 tree
+			# 1+ yes and 1+ tree to destroy
+			trees_to_destroy = tm.is_entityStatic_constructible(
+				the_cursor.cursor_entity,
+				tile_pos
+			)
+		
+		#print("trees_to_destroy %s" % [
+			#trees_to_destroy,
+		#])
 		
 		# TODO: use ECS
 		var max_range = Buildings.get_dependency_max_range(
@@ -764,7 +887,7 @@ func _process(delta):
 			tm.show_area_of_building(the_cursor.cursor_entity)
 		
 		if trees_to_destroy < 0 or is_pos_visible == false:
-			print("trees_to_destroy < 0 or is_pos_visible == false")
+			#print("trees_to_destroy < 0 or is_pos_visible == false")
 			the_cursor.cursor_entity.modulate = Color(Color.RED, 0.6)
 			
 			gui.set_rtl_visibility(false)
@@ -796,8 +919,16 @@ func _process(delta):
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	if USE_ECS:
+	if USE_ECS and !Global.is_gameplay_paused:
 		world.process(delta, 'physics')
+
+# Info: can be used to debug events
+#func _input(event: InputEvent) -> void:
+	#print("_input:", event.as_text())
+#
+## this made the game befome laggy
+#func _unhandled_input(event: InputEvent) -> void:
+	#print("_unhandled_input:", event.as_text())
 
 # FIXME: don't really need building_id as a parameter?
 func cancel_construction(
@@ -993,7 +1124,8 @@ func try_build_building_ecs(
 		Buildings.Ids.Tent, \
 		Buildings.Ids.Hut, \
 		Buildings.Ids.House, \
-		Buildings.Ids.StoneHouse:
+		Buildings.Ids.StoneHouse, \
+		Buildings.Ids.Estate:
 			# TODO: implement this
 			var found_a_main_square = false
 			for building: Entity in buildings:
@@ -1015,17 +1147,44 @@ func try_build_building_ecs(
 				printerr("did not find a main square in the right range")
 		
 		Buildings.Ids.Warehouse,\
+		Buildings.Ids.ShipBuilder,\
 		Buildings.Ids.Lumberjack,\
 		Buildings.Ids.Fishery,\
 		Buildings.Ids.HunterTent, \
 		Buildings.Ids.MainSquare, \
 		Buildings.Ids.ClayPit, \
+		Buildings.Ids.WheatField, \
+		Buildings.Ids.PotatoField, \
+		Buildings.Ids.HopField, \
+		Buildings.Ids.Pigsty, \
+		Buildings.Ids.SugarcaneField, \
+		Buildings.Ids.TobaccoField, \
+		Buildings.Ids.CocaoField, \
+		Buildings.Ids.Vineyard, \
+		Buildings.Ids.SpiceField, \
+		Buildings.Ids.Herbary, \
+		#Buildings.Ids.Pasture, \
 		Buildings.Ids.Brickyard, \
 		Buildings.Ids.StonePit, \
 		Buildings.Ids.Weaver, \
 		Buildings.Ids.Stonemason, \
 		Buildings.Ids.Windmill, \
-		Buildings.Ids.Bakery:
+		Buildings.Ids.Bakery, \
+		Buildings.Ids.Brewery, \
+		Buildings.Ids.SaltPond, \
+		Buildings.Ids.Winery, \
+		Buildings.Ids.Tobacconist, \
+		Buildings.Ids.PastryShop, \
+		Buildings.Ids.Blender, \
+		Buildings.Ids.PublicBath, \
+		Buildings.Ids.IronMine, \
+		Buildings.Ids.CharcoalBurner, \
+		Buildings.Ids.Smeltery, \
+		Buildings.Ids.Toolmaker, \
+		Buildings.Ids.Alvearies:
+			pass
+		
+		Buildings.Ids.Lookout:
 			pass
 		
 		Buildings.Ids.Farm:
@@ -1078,20 +1237,28 @@ func try_build_building_ecs(
 					)
 					
 					break
-			
+		
+		Buildings.Ids.Doctor:
+			# TODO: implement this
+			pass
+		
 		_:
 			var name_ = Buildings.get_building_name(
 				building_id
 			)
-			printerr("building of id not handled: %s %s" % [
+			printerr("building of id not handled (1): %s %s" % [
 				building_id,
 				name_,
 			])
+			print_stack()
 	
 	current_building.add_relationship(
 		Rels.create_belongs_to_faction(
 			local_player_faction
 		)
+	)
+	current_building.add_component(
+		C_LocalFaction.new()
 	)
 	
 	current_building.global_position = the_cursor.cursor_entity.global_position
@@ -1103,9 +1270,11 @@ func try_build_building_ecs(
 	
 	# Info: we don't have components before it's added to the world
 	match building_id:
-		Buildings.Ids.Tent,\
-		Buildings.Ids.House,\
-		Buildings.Ids.StoneHouse:
+		Buildings.Ids.Tent, \
+		Buildings.Ids.Hut, \
+		Buildings.Ids.House, \
+		Buildings.Ids.StoneHouse, \
+		Buildings.Ids.Estate:
 			# Info: we have to do this before adding the building to the world
 			# otherwise we modify the archetype
 			#print("building is tent or house or stonehouse")
@@ -1130,10 +1299,45 @@ func try_build_building_ecs(
 				}
 			)
 			
-		
+		# FIXME: should we be using a list?
 		Buildings.Ids.Lumberjack,\
 		Buildings.Ids.Fishery,\
-		Buildings.Ids.HunterTent:
+		Buildings.Ids.HunterTent, \
+		Buildings.Ids.Sawmill, \
+		Buildings.Ids.Farm, \
+		Buildings.Ids.PotatoField, \
+		Buildings.Ids.Pigsty, \
+		Buildings.Ids.Butchery, \
+		Buildings.Ids.StonePit, \
+		Buildings.Ids.Stonemason, \
+		Buildings.Ids.Pasture, \
+		Buildings.Ids.Weaver, \
+		Buildings.Ids.WheatField, \
+		Buildings.Ids.HopField, \
+		Buildings.Ids.Vineyard, \
+		Buildings.Ids.TobaccoField, \
+		Buildings.Ids.CocaoField, \
+		Buildings.Ids.SpiceField, \
+		Buildings.Ids.Herbary, \
+		Buildings.Ids.Windmill, \
+		Buildings.Ids.Bakery, \
+		Buildings.Ids.Brewery, \
+		Buildings.Ids.ClayPit, \
+		Buildings.Ids.Brickyard, \
+		Buildings.Ids.SugarcaneField, \
+		Buildings.Ids.Distillery, \
+		Buildings.Ids.SaltPond, \
+		Buildings.Ids.Winery, \
+		Buildings.Ids.Tobacconist, \
+		Buildings.Ids.PastryShop, \
+		Buildings.Ids.Blender, \
+		Buildings.Ids.PublicBath, \
+		Buildings.Ids.IronMine, \
+		Buildings.Ids.CharcoalBurner, \
+		Buildings.Ids.Smeltery, \
+		Buildings.Ids.Toolmaker, \
+		#Buildings.Ids.ShipBuilder, \
+		Buildings.Ids.Alvearies:
 			ECS.world.emit_event(
 				ECSEvents.PRODUCTION_BUILDING_ADDED, 
 				current_building,
@@ -1141,9 +1345,29 @@ func try_build_building_ecs(
 					"island": current_island_for_building,
 				}
 			)
-		Buildings.Ids.Warehouse:
+			
+		Buildings.Ids.Warehouse,\
+		Buildings.Ids.ShipBuilder:
 			print("adding buoy to world")
-			var buoy: Entity = BUOY_2D_1.instantiate()
+			var buoy: Entity
+			match building_id:
+				Buildings.Ids.Warehouse:
+					buoy = BUOY_2D_1.instantiate()
+				Buildings.Ids.ShipBuilder:
+					# Info: we have to do this
+					ECS.world.emit_event(
+						ECSEvents.PRODUCTION_BUILDING_ADDED, 
+						current_building,
+						{
+							"island": current_island_for_building,
+						}
+					)
+					buoy = SHIP_BUILDER_BUOY_2D_1.instantiate()
+				_:
+					push_error("unmanage building id %s" % [
+						building_id,
+					])
+			
 			buoy.add_relationship(
 				Rels.create_belongs_to(current_building)
 			)
@@ -1187,18 +1411,25 @@ func try_build_building_ecs(
 			
 			ECS.world.add_entity(buoy)
 			
+		Buildings.Ids.Lookout:
+			pass
+			
 		Buildings.Ids.MainSquare:
 			pass
-		Buildings.Ids.Farm:
+			
+		Buildings.Ids.Doctor:
+			# TODO: implement this
 			pass
-			# TODO?
-			#current_building.hide_indicators()
-		Buildings.Ids.Pasture:
-			pass
-			# TODO?
-			#current_building.hide_indicators()
+		
 		_:
-			print("current_building_id:", building_id)
+			var name_ = Buildings.get_building_name(
+				building_id
+			)
+			printerr("building of id not handled (2): %s %s" % [
+				building_id,
+				name_,
+			])
+			print_stack()
 	
 	ECS.world.emit_event(
 		ECSEvents.GENERIC_BUILDING_ADDED, 
@@ -1616,22 +1847,22 @@ func identify_node_below_mouse():
 # TODO : it's shit for now, worker does not work
 # Need population vs needed
 # FIXME: can't use population because of call to the_factory
-var populations: Array[int] = [0, 0, 0, 0]:
+var populations: Array[int] = [0, 0, 0, 0, 0]:
 	set(value):
 		populations = value
 		#notify_population_updated()
 
-var housing_capacities: Array[int] = [0, 0, 0, 0]:
+var housing_capacities: Array[int] = [0, 0, 0, 0, 0]:
 	set(value):
 		housing_capacities = value
 		#notify_housing_capacity_updated()
 
-var workers: Array[int] = [0, 0, 0, 0]:
+var workers: Array[int] = [0, 0, 0, 0, 0]:
 	set(value):
 		workers = value
 		#notify_workers_updated()
 
-var worker_capacities: Array[int] = [0, 0, 0, 0]:
+var worker_capacities: Array[int] = [0, 0, 0, 0, 0]:
 	set(value):
 		worker_capacities = value
 		#notify_worker_capacities_updated()
@@ -1878,9 +2109,9 @@ func notify_summary_changed():
 func _on_ProductionSystem_produced_resources(
 	changes_per_faction: Dictionary[int, FactionProductionChangeDef]
 ) -> void:
-	print("_on_ProductionSystem_produced_resources %s" % [
-		changes_per_faction.size(),
-	])
+	#print("_on_ProductionSystem_produced_resources %s" % [
+		#changes_per_faction.size(),
+	#])
 	var changes: FactionProductionChangeDef = changes_per_faction.get(
 		local_player_faction_index,
 	)
@@ -1929,6 +2160,13 @@ func _on_NavigationSystem_ship_arrived_at_dock(
 	_ship: Entity,
 	dock: Entity
 ) -> void:
+	#print("_on_NavigationSystem_ship_arrived_at_dock %s %s %s %s" % [
+		#_ship.global_position,
+		#_ship.get_path(),
+		#dock.global_position,
+		#dock.get_path(),
+	#])
+	#print_stack()
 	# TODO: find another sound
 	ship_bell_audio_stream_player_2d.global_position = dock.global_position
 	ship_bell_audio_stream_player_2d.play()
@@ -1947,14 +2185,19 @@ func _on_FeedSystem_consumed_resources(changes_per_faction: Dictionary[int, Dict
 	if !changes:
 		return
 	for key in changes.keys():
-		var quantity = local_player_storage.get_storage(key)
-		if quantity == null:
-			# FIXME: can be null if its neutral entity with infinite resources
-			printerr("initialize resources")
-			continue
-		event_bus.send_resource_updated.emit(
-			key, quantity.quantity
-		)
+		if key == Resources.Types.Gold:
+			event_bus.money_updated.emit(
+				local_player_c_faction.gold_count,
+			)
+		else:
+			var quantity = local_player_storage.get_storage(key)
+			if quantity == null:
+				# FIXME: can be null if its neutral entity with infinite resources
+				printerr("initialize resources")
+				continue
+			event_bus.send_resource_updated.emit(
+				key, quantity.quantity
+			)
 
 func _on_FeedSystem_pop_units_died(
 	changes_per_faction: Dictionary[int, Dictionary]
@@ -2209,7 +2452,45 @@ func _show_resource_change(
 
 #endregion
 
+#region "Market"
+
+func _on_event_bus_notify_sold_resource(
+	_resource_type: int,
+	_quantity: int,
+):
+	audio_player.play_sold_resource()
+
+func _on_event_bus_notify_bought_resource(
+	_resource_type: int,
+	_quantity: int,
+):
+	audio_player.play_bought_resource()
+
+func _on_event_bus_notify_market_menu_opened():
+	if Global.is_gameplay_paused == false:
+		Global.is_gameplay_paused = true
+		event_bus.send_pause_gameplay.emit()
+
+func _on_event_bus_notify_market_menu_closed():
+	if Global.is_gameplay_paused == true:
+		Global.is_gameplay_paused = false
+		event_bus.send_restart_gameplay.emit()
+
+#endregion
+
 #region "Pause"
+
+func _on_event_bus_ask_restart_gameplay():
+	print("_on_event_bus_ask_restart_gameplay")
+	Global.is_gameplay_paused = false
+	# Info: we are kinda forced to notify afterward
+	# It makes it a 3 round trip for some elements
+	# Not sure how to fix it or if we should
+	event_bus.send_restart_gameplay.emit()
+
+func _on_event_bus_ask_pause_gameplay():
+	Global.is_gameplay_paused = true
+	event_bus.send_pause_gameplay.emit()
 
 func _on_PauseMenu_ask_to_save() -> void:
 	var dicoToSave := {
@@ -2232,3 +2513,14 @@ func _on_PauseMenu_visibility_changed():
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 
 #endregion
+
+func _on_ShipProductionSystem_produced_ships(
+	changes: Array[ShipProductionChangeDef]
+) -> void:
+	print("_on_ShipProductionSystem_produced_ships %s" % [
+		changes.size(),
+	])
+	for change in changes:
+		ge_map_ship_spawner_2d.spawn_ship(
+			change
+		)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cnrsarabk6jbe"]
+
+[ext_resource type="Script" uid="uid://56bi7w6havab" path="res://3D/prefabs/buildings_2D/3_settlers/hop_field_2d.gd" id="1_76kk1"]
+
+[node name="HopField2d" type="Node2D" unique_id=2070762170]
+script = ExtResource("1_76kk1")

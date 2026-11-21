@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c4rdts88a0dwt"]
+
+[ext_resource type="Script" uid="uid://dobsdib1j8rfp" path="res://theLudovyc/GUI/BuildShip/building_view_ship_constructor_ui.gd" id="1_6oh4p"]
+[ext_resource type="PackedScene" uid="uid://cu6qut851e2re" path="res://theLudovyc/GUI/BuildShip/InConstructionShipUI.tscn" id="2_vvkh5"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_kcqtq"]
+color = Color(0.31061712, 0.31061712, 0.3106171, 1)
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 5
+
+[node name="BuildingViewShipConstructorUI" type="MarginContainer" unique_id=1586110652]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6oh4p")
+
+[node name="RefreshTimer" type="Timer" parent="." unique_id=2133356058]
+wait_time = 0.25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1711810732]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=486143701]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Ship builder"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WorkersLabel" type="Label" parent="VBoxContainer" unique_id=1366473552]
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Workers: 0/0"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=192556514]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_kcqtq")
+
+[node name="ExplanationLabel" type="Label" parent="VBoxContainer" unique_id=458750318]
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "To build a boat, click on one of the class tabs, select the desired ship and confirm the order."
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ShipInConstructionVBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1609957179]
+layout_mode = 2
+
+[node name="InConstructionShipUI" parent="VBoxContainer/ShipInConstructionVBoxContainer" unique_id=1757646991 instance=ExtResource("2_vvkh5")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[connection signal="timeout" from="RefreshTimer" to="." method="_on_RefreshTimer_timeout"]

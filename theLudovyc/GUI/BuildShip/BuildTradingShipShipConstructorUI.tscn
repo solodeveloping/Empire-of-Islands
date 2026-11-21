@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://b71lhg1ivs8b1"]
+
+[ext_resource type="Script" uid="uid://cip0ly7xsoyki" path="res://theLudovyc/GUI/BuildShip/build_trading_ship_ship_constructor_ui.gd" id="1_ji677"]
+[ext_resource type="Texture2D" uid="uid://b3ofupndssimr" path="res://Art/Image/Gui/Background/MainMenu/ingame.png" id="2_v5ijm"]
+[ext_resource type="Texture2D" uid="uid://bg7lau7ujp2f3" path="res://Art/Image/Units/Frigate/directions/Frigate_SouthWest_atlas_texture.tres" id="3_mgteu"]
+[ext_resource type="Texture2D" uid="uid://chdqwlfbqggvn" path="res://Art/Image/Gui/Buttons/ok.png" id="5_k3wq6"]
+[ext_resource type="Texture2D" uid="uid://3g81ilh2clv1" path="res://Art/Image/Gui/Buttons/ok_h.png" id="6_hptjh"]
+[ext_resource type="Texture2D" uid="uid://w7yqpoer5l7p" path="res://Art/Image/Gui/Buttons/ok_bw.png" id="7_avijg"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_kcqtq"]
+color = Color(0.31061712, 0.31061712, 0.3106171, 1)
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mgteu"]
+texture = ExtResource("2_v5ijm")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[node name="BuildTradingShipShipConstructorUI" type="MarginContainer" unique_id=1586110652]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ji677")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1711810732]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=486143701]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Trading ships"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=192556514]
+layout_mode = 2
+theme_override_constants/separation = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_kcqtq")
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=885463676]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Click to build a trading ship"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=486801108]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_mgteu")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainer" unique_id=1269377332]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("3_mgteu")
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/PanelContainer/TextureRect" unique_id=847121805]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Start building ship"
+texture_normal = ExtResource("5_k3wq6")
+texture_pressed = ExtResource("6_hptjh")
+texture_hover = ExtResource("6_hptjh")
+texture_disabled = ExtResource("7_avijg")
+
+[node name="CostsRichTextLabel" type="RichTextLabel" parent="VBoxContainer/PanelContainer" unique_id=61416220]
+custom_minimum_size = Vector2(200, 60)
+custom_maximum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+tooltip_text = "Costs"
+theme_override_font_sizes/normal_font_size = 23
+bbcode_enabled = true
+text = "test"
+fit_content = true
+vertical_alignment = 1
+
+[node name="PropertiesRichTextLabel" type="RichTextLabel" parent="VBoxContainer/PanelContainer" unique_id=102105166]
+custom_minimum_size = Vector2(75, 200)
+custom_maximum_size = Vector2(75, 200)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+tooltip_text = "Characteristics"
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "test"
+fit_content = true
+
+[connection signal="pressed" from="VBoxContainer/PanelContainer/TextureRect/TextureButton" to="." method="_on_TextureButton_pressed"]

@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://cmljuxljeulkn"]
+
+[ext_resource type="Texture2D" uid="uid://b48ty44l41n6w" path="res://Art/Image/Buildings/CocoaField/CocoaField_idle_full.png" id="1_37rjp"]
+
+[resource]
+atlas = ExtResource("1_37rjp")
+region = Rect2(0, 32, 192, 160)

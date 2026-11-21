@@ -21,7 +21,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="trading-empire"
 config/version="0.01"
-run/main_scene="res://RGT/Bootstrap/bootstrap.tscn"
+run/main_scene="uid://cblhpjvwon5kf"
 config/features=PackedStringArray("4.7")
 boot_splash/image="res://boot_splash.png"
 config/icon="res://icon.png"
@@ -80,7 +80,7 @@ naming/scene_name_casing=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/debug_menu/plugin.cfg", "res://addons/gaea/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/gecs/plugin.cfg", "res://addons/godotmarket/plugin.cfg", "res://addons/goshapes/plugin.cfg", "res://addons/loggie/plugin.cfg", "res://addons/mesh_inspector/plugin.cfg", "res://addons/o_c_p_r/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/rakugo_game_template/plugin.cfg", "res://addons/sound_manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/debug_menu/plugin.cfg", "res://addons/dynamic_table/plugin.cfg", "res://addons/gaea/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/gecs/plugin.cfg", "res://addons/godotmarket/plugin.cfg", "res://addons/goshapes/plugin.cfg", "res://addons/loggie/plugin.cfg", "res://addons/mesh_inspector/plugin.cfg", "res://addons/o_c_p_r/plugin.cfg", "res://addons/phantom_camera/plugin.cfg", "res://addons/rakugo_game_template/plugin.cfg", "res://addons/sound_manager/plugin.cfg")
 
 [global_group]
 

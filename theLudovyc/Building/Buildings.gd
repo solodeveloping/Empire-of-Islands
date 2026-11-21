@@ -1,12 +1,14 @@
 extends Object
 class_name Buildings
 
+# FIXME: is this any good?
 enum Types { 
 	Placeholder,
 	Warehouse,
 	MainSquare,
 	Residential,
-	Producing
+	Producing,
+	#ShipBuilder,
 }
 
 # WARN : if you change this order, you will have to modify the BuildingGridContainer
@@ -37,6 +39,32 @@ enum Ids {
 	MainSquare,
 	SugarcaneField,
 	Distillery,
+	SaltPond,
+	CattleRun,
+	Alvearies,
+	Vineyard,
+	Winery,
+	HopField,
+	Brewery,
+	TobaccoField,
+	Tobacconist,
+	CocaoField,
+	PastryShop,
+	SpiceField,
+	Blender,
+	Herbary,
+	Doctor,
+	FireStation,
+	VillageSchool,
+	Tavern,
+	PublicBath,
+	Estate,
+	IronMine,
+	CharcoalBurner,
+	Smeltery,
+	Toolmaker,
+	Lookout,
+	ShipBuilder,
 }
 
 # FIXME : PopulationType is duplicated with the Recipes
@@ -77,7 +105,10 @@ const datas = {
 	{
 		Datas.Name: &"Tent",
 		Datas.Type: Types.Residential,
-		Datas.Cost: [[Resources.Types.Plank, 1], [Resources.Types.Textile, 1]],
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+			[Resources.Types.Textile, 1]
+		],
 		Datas.Max_Workers: 4,
 		Datas.Level: 1,
 		Datas.PopulationType: Populations.Types.Sailor,
@@ -100,7 +131,10 @@ const datas = {
 	{
 		Datas.Name: &"Hunter's tent",
 		Datas.Type: Types.Producing,
-		Datas.Cost: [[Resources.Types.Plank, 1], [Resources.Types.Textile, 1]],
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+			[Resources.Types.Textile, 1]
+		],
 		Datas.Produce: Resources.Types.GameMeat,
 		Datas.Max_Workers: 1,
 		Datas.Max_Count: 3,
@@ -117,12 +151,26 @@ const datas = {
 		Datas.Maintenance_Cost: 1,
 		Datas.Is_Coastal: true,
 	},
+	Ids.Lookout:
+	{
+		Datas.Name: &"Lookout",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+			[Resources.Types.Textile, 1]
+		],
+		Datas.Max_Workers: 1,
+		Datas.Max_Count: 3,
+		Datas.Maintenance_Cost: 1,
+	},
 	# Level 2
 	Ids.Hut:
 	{
 		Datas.Name: &"Hut",
 		Datas.Type: Types.Residential,
-		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+		],
 		Datas.Max_Workers: 4,
 		Datas.Level: 2,
 		Datas.PopulationType: Populations.Types.Pioneer,
@@ -142,7 +190,9 @@ const datas = {
 	{
 		Datas.Name: &"Farm",
 		Datas.Type: Types.Producing,
-		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+		],
 		Datas.Max_Workers: 2,
 		Datas.Level: 2,
 		Datas.PopulationType: Populations.Types.Pioneer,
@@ -153,7 +203,9 @@ const datas = {
 	{
 		Datas.Name: &"Potato field",
 		Datas.Type: Types.Producing,
-		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+		],
 		Datas.Produce: Resources.Types.Potato,
 		Datas.Max_Workers: 1,
 		Datas.Level: 2,
@@ -164,8 +216,21 @@ const datas = {
 	{
 		Datas.Name: &"Pigsty",
 		Datas.Type: Types.Producing,
-		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+		],
 		Datas.Produce: Resources.Types.Pig,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.CattleRun:
+	{
+		Datas.Name: &"Cattle run",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Cattle,
 		Datas.Max_Workers: 1,
 		Datas.Level: 2,
 		Datas.PopulationType: Populations.Types.Pioneer,
@@ -234,7 +299,9 @@ const datas = {
 	{
 		Datas.Name: &"Clay pit",
 		Datas.Type: Types.Producing,
-		Datas.Cost: [[Resources.Types.Wood, 1], [Resources.Types.Textile, 1]],
+		Datas.Cost: [
+			[Resources.Types.Wood, 1], [Resources.Types.Textile, 1]
+		],
 		Datas.Produce: Resources.Types.Clay,
 		Datas.Max_Workers: 2,
 		Datas.Maintenance_Cost: 1,
@@ -260,6 +327,58 @@ const datas = {
 		Datas.Level: 2,
 		Datas.PopulationType: Populations.Types.Pioneer,
 		Datas.Maintenance_Cost: 2,
+	},
+	Ids.HopField:
+	{
+		Datas.Name: &"Hop field",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Hops,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.Brewery:
+	{
+		Datas.Name: &"Brewery",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Beer,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.Tavern:
+	{
+		Datas.Name: &"Tavern",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		#Datas.Produce: Resources.Types.Beer,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.FireStation:
+	{
+		Datas.Name: &"Fire station",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		#Datas.Produce: Resources.Types.Beer,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.ShipBuilder:
+	{
+		Datas.Name: &"Ship builder",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		#Datas.Produce: Resources.Types.Beer,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Is_Coastal: true,
 	},
 	# Level 3
 	Ids.House:
@@ -326,6 +445,83 @@ const datas = {
 		Datas.Max_Workers: 2,
 		Datas.Maintenance_Cost: 1,
 	},
+	Ids.SaltPond:
+	{
+		Datas.Name: &"Salt pond",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+			[Resources.Types.Textile, 1]
+		],
+		Datas.Produce: Resources.Types.Salt,
+		Datas.Max_Count: 3,
+		Datas.Max_Workers: 2,
+		Datas.Maintenance_Cost: 1,
+		Datas.Is_Coastal: true,
+	},
+	Ids.VillageSchool:
+	{
+		Datas.Name: &"Village school",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+			[Resources.Types.Textile, 1]
+		],
+		#Datas.Produce: Resources.Types.Salt,
+		Datas.Max_Count: 3,
+		Datas.Max_Workers: 2,
+		Datas.Maintenance_Cost: 1,
+	},
+	Ids.IronMine:
+	{
+		Datas.Name: &"Iron mine",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Wood, 1],
+			[Resources.Types.Textile, 1]
+		],
+		Datas.Produce: Resources.Types.IronOre,
+		Datas.Max_Workers: 2,
+		Datas.Maintenance_Cost: 1,
+		Datas.Require_MapCellType: MyMap.Minimap_Cell_Type.IronDeposit,
+		Datas.Require_NaturalResource: NaturalResources.Ids.IronDeposit,
+	},
+	Ids.CharcoalBurner:
+	{
+		Datas.Name: &"Charcoal burner",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Wood, 1],
+			[Resources.Types.Textile, 1]
+		],
+		Datas.Produce: Resources.Types.Charcoal,
+		Datas.Max_Workers: 2,
+		Datas.Maintenance_Cost: 1,
+	},
+	Ids.Smeltery:
+	{
+		Datas.Name: &"Smeltery",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Wood, 1],
+			[Resources.Types.Textile, 1]
+		],
+		Datas.Produce: Resources.Types.IronIngots,
+		Datas.Max_Workers: 2,
+		Datas.Maintenance_Cost: 1,
+	},
+	Ids.Toolmaker:
+	{
+		Datas.Name: &"Toolmaker",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [
+			[Resources.Types.Wood, 1],
+			[Resources.Types.Textile, 1]
+		],
+		Datas.Produce: Resources.Types.Tools,
+		Datas.Max_Workers: 2,
+		Datas.Maintenance_Cost: 1,
+	},
 	# Level 4
 	Ids.StoneHouse:
 	{
@@ -339,6 +535,146 @@ const datas = {
 		Datas.Max_Workers: 4,
 		Datas.Level: 3,
 		Datas.PopulationType: Populations.Types.Citizen,
+	},
+	Ids.Alvearies:
+	{
+		Datas.Name: &"Alvearies",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Honey,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.Vineyard:
+	{
+		Datas.Name: &"Vineyard",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Grapes,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.Winery:
+	{
+		Datas.Name: &"Winery",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Liquor,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.TobaccoField:
+	{
+		Datas.Name: &"Tobacco field",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Tobacco,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.Tobacconist:
+	{
+		Datas.Name: &"Tobacconist",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Cigars,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.CocaoField:
+	{
+		Datas.Name: &"Cocao field",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Cocoa,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.PastryShop:
+	{
+		Datas.Name: &"Pastry shop",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Confections,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.SpiceField:
+	{
+		Datas.Name: &"Spice field",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Spices,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.Blender:
+	{
+		Datas.Name: &"Blender",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.Condiments,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	Ids.Herbary:
+	{
+		Datas.Name: &"Herbary",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		Datas.Produce: Resources.Types.MedicinalHerbs,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+		Datas.Require_Building: Ids.Farm,
+	},
+	Ids.Doctor:
+	{
+		Datas.Name: &"Doctor",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		#Datas.Produce: Resources.Types.Spices,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
+	},
+	# Level 5
+	Ids.Estate:
+	{
+		Datas.Name: &"Estate",
+		Datas.Type: Types.Residential,
+		Datas.Cost: [
+			[Resources.Types.Plank, 1],
+			[Resources.Types.Textile, 1],
+			[Resources.Types.StoneBrick, 1],
+		],
+		Datas.Max_Workers: 4,
+		Datas.Level: 3,
+		Datas.PopulationType: Populations.Types.Merchant,
+	},
+	Ids.PublicBath:
+	{
+		Datas.Name: &"Public bath",
+		Datas.Type: Types.Producing,
+		Datas.Cost: [[Resources.Types.Plank, 1],],
+		#Datas.Produce: Resources.Types.Spices,
+		Datas.Max_Workers: 1,
+		Datas.Level: 2,
+		Datas.PopulationType: Populations.Types.Pioneer,
 	},
 }
 

@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://uwtq6pqqc8lm"]
+[gd_scene format=3 uid="uid://uwtq6pqqc8lm"]
 
 [ext_resource type="Texture2D" uid="uid://i3jf27r6a5xg" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/build.png" id="1_xfwas"]
 [ext_resource type="Texture2D" uid="uid://b1uxpsysuqamr" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/build_d.png" id="2_ajxoa"]
 [ext_resource type="Texture2D" uid="uid://bmvtkldjxuyqy" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/build_h.png" id="3_gcih5"]
-[ext_resource type="Texture2D" uid="uid://bl4w2owswjhc8" path="res://Art/Image/Gui/Buttons/glass_big.png" id="4_pexcr"]
+[ext_resource type="Texture2D" uid="uid://egts78b1pvp3" path="res://Art/Image/Gui/Buttons/glass_big_1.png" id="4_c534x"]
 
-[node name="BuildMenuButton" type="TextureButton"]
+[node name="BuildMenuButton" type="TextureButton" unique_id=1261961919]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -18,7 +18,7 @@ texture_normal = ExtResource("1_xfwas")
 texture_pressed = ExtResource("2_ajxoa")
 texture_hover = ExtResource("3_gcih5")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1552625845]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 8
@@ -33,4 +33,4 @@ offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_pexcr")
+texture = ExtResource("4_c534x")

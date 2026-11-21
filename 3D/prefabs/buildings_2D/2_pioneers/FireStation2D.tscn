@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bucq2he1hdwsy"]
+
+[ext_resource type="Script" uid="uid://4psx8uu0kd54" path="res://3D/prefabs/buildings_2D/2_pioneers/fire_station_2d.gd" id="1_f1psj"]
+
+[node name="FireStation2d" type="Node2D" unique_id=1999053479]
+script = ExtResource("1_f1psj")

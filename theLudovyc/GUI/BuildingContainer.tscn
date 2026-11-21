@@ -7,14 +7,7 @@
 [ext_resource type="Script" uid="uid://cdcwfqdo6vj8p" path="res://theLudovyc/GUI/BuildingInfoContainer.gd" id="5_fqvj7"]
 [ext_resource type="Script" uid="uid://b4x5j0fphwjmf" path="res://theLudovyc/GUI/BuildingResidentialContainer.gd" id="6_qjnp0"]
 [ext_resource type="Texture2D" uid="uid://dry1ceb3p6yk1" path="res://Art/Image/Gui/Icons/Widgets/CityInfo/inhabitants.png" id="7_lpybr"]
-[ext_resource type="Script" uid="uid://bm10utk6s3gk4" path="res://theLudovyc/GUI/BuildingProducingContainer.gd" id="8_rsc1d"]
-[ext_resource type="PackedScene" uid="uid://n6f00tsqpgrm" path="res://theLudovyc/GUI/ResourceTextureRect.tscn" id="9_lrt0v"]
-[ext_resource type="Texture2D" uid="uid://rqkqu27konps" path="res://Art/Image/Gui/Icons/Templates/Production/production_arrow.png" id="10_6rv1b"]
-[ext_resource type="Texture2D" uid="uid://bntbwjpu7i64e" path="res://Art/Image/Gui/Icons/Templates/Production/toggle_active.png" id="11_22spo"]
-[ext_resource type="Texture2D" uid="uid://bwf1wdtyfp4ll" path="res://Art/Image/Gui/Icons/Templates/Production/toggle_active_d.png" id="12_7olbk"]
-[ext_resource type="Texture2D" uid="uid://cvaw1myityac7" path="res://Art/Image/Gui/Icons/Templates/Production/toggle_active_h.png" id="13_fxsbu"]
-[ext_resource type="Texture2D" uid="uid://b6nuq70hohg0w" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/speed_up.png" id="14_tp62s"]
-[ext_resource type="Texture2D" uid="uid://toeqa364p2tp" path="res://Art/Image/Gui/Icons/Resources/32/001.png" id="15_tbaih"]
+[ext_resource type="PackedScene" uid="uid://byleo42f7qipe" path="res://theLudovyc/GUI/BuildingProducingContainer.tscn" id="8_dxrau"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_or0xk"]
 bg_color = Color(0.388235, 0.341176, 0.247059, 1)
@@ -76,90 +69,7 @@ texture = ExtResource("7_lpybr")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="BuildingProducingContainer" type="VBoxContainer" parent="BuildingInfoContainer" unique_id=1276039287]
-visible = false
+[node name="BuildingProducingContainer" parent="BuildingInfoContainer" unique_id=1330785346 instance=ExtResource("8_dxrau")]
 layout_mode = 2
-script = ExtResource("8_rsc1d")
-metadata/_tab_index = 1
-
-[node name="GridContainer" type="GridContainer" parent="BuildingInfoContainer/BuildingProducingContainer" unique_id=1343140088]
-layout_mode = 2
-size_flags_horizontal = 4
-columns = 3
-
-[node name="ResourceIn" parent="BuildingInfoContainer/BuildingProducingContainer/GridContainer" unique_id=457986508 instance=ExtResource("9_lrt0v")]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="BuildingInfoContainer/BuildingProducingContainer/GridContainer" unique_id=1006846562]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="BuildingInfoContainer/BuildingProducingContainer/GridContainer/MarginContainer" unique_id=264405555]
-layout_mode = 2
-texture = ExtResource("10_6rv1b")
-stretch_mode = 3
-
-[node name="TextureButton" type="TextureButton" parent="BuildingInfoContainer/BuildingProducingContainer/GridContainer/MarginContainer" unique_id=644161749]
-layout_mode = 2
-texture_normal = ExtResource("11_22spo")
-texture_pressed = ExtResource("12_7olbk")
-texture_hover = ExtResource("13_fxsbu")
-stretch_mode = 5
-
-[node name="ResourceOut" parent="BuildingInfoContainer/BuildingProducingContainer/GridContainer" unique_id=1281386697 instance=ExtResource("9_lrt0v")]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="BuildingInfoContainer/BuildingProducingContainer" unique_id=1718518229]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="TicksContainer" type="HBoxContainer" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer" unique_id=932185261]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="ValueLabel" type="Label" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer/TicksContainer" unique_id=107364074]
-layout_mode = 2
-text = "0"
-
-[node name="TextureRect" type="TextureRect" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer/TicksContainer" unique_id=527727784]
-custom_minimum_size = Vector2(22, 22)
-layout_mode = 2
-texture = ExtResource("14_tp62s")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="WorkerContainer" type="HBoxContainer" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer" unique_id=1938494415]
-layout_mode = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="ValueLabel" type="Label" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer/WorkerContainer" unique_id=826250305]
-layout_mode = 2
-text = "0"
-
-[node name="TextureRect" type="TextureRect" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer/WorkerContainer" unique_id=1015868448]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-texture = ExtResource("7_lpybr")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MoneyContainer" type="HBoxContainer" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer" unique_id=1890540499]
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 6
-alignment = 1
-
-[node name="ValueLabel" type="Label" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer/MoneyContainer" unique_id=1825696214]
-layout_mode = 2
-text = "1"
-
-[node name="TextureRect" type="TextureRect" parent="BuildingInfoContainer/BuildingProducingContainer/HBoxContainer/MoneyContainer" unique_id=1839685297]
-custom_minimum_size = Vector2(18, 18)
-layout_mode = 2
-texture = ExtResource("15_tbaih")
-expand_mode = 1
-stretch_mode = 5
 
 [connection signal="pressed" from="HBoxContainer/DeleteButton" to="." method="_on_DeleteButton_pressed"]

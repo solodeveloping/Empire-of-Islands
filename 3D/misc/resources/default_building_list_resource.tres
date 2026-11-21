@@ -3,38 +3,63 @@
 [ext_resource type="Script" uid="uid://c5basxvhkxhgh" path="res://3D/misc/definitions/building_definition.gd" id="1_bfftw"]
 [ext_resource type="Script" uid="uid://cpht101lc1jh1" path="res://3D/misc/definitions/cost_definition.gd" id="2_5evuj"]
 [ext_resource type="PackedScene" uid="uid://bwcqu7lunanpr" path="res://3D/prefabs/buildings/composed/sailors/Dock_1.tscn" id="3_n8iq8"]
-[ext_resource type="PackedScene" uid="uid://ci0jby3u567pt" path="res://3D/prefabs/buildings_2D/sailors/TentDock2D.tscn" id="4_gx5by"]
+[ext_resource type="PackedScene" uid="uid://ci0jby3u567pt" path="res://3D/prefabs/buildings_2D/1_sailors/TentDock2D.tscn" id="4_gx5by"]
 [ext_resource type="PackedScene" uid="uid://c0crs07wbol7p" path="res://3D/prefabs/buildings/composed/sailors/HousingTent.tscn" id="4_jv7nq"]
 [ext_resource type="PackedScene" uid="uid://c0f7np4ixkd1x" path="res://3D/prefabs/buildings/composed/sailors/Lumberjack_1.tscn" id="5_bxw2s"]
 [ext_resource type="PackedScene" uid="uid://cdefoo0ghsb74" path="res://3D/prefabs/buildings/composed/sailors/HunterTent_1.tscn" id="6_ena2b"]
 [ext_resource type="PackedScene" uid="uid://dp3fd01pq1aha" path="res://3D/prefabs/buildings/composed/sailors_2/FarmTent_1.tscn" id="7_gx5by"]
-[ext_resource type="PackedScene" uid="uid://b2vquy7ybrytv" path="res://3D/prefabs/buildings_2D/sailors/TentHunter2D.tscn" id="8_jv7nq"]
-[ext_resource type="PackedScene" uid="uid://d3enupduhucey" path="res://3D/prefabs/buildings_2D/sailors/TentLumberjack2D.tscn" id="8_mbi3n"]
+[ext_resource type="PackedScene" uid="uid://b2vquy7ybrytv" path="res://3D/prefabs/buildings_2D/1_sailors/TentHunter2D.tscn" id="8_jv7nq"]
+[ext_resource type="PackedScene" uid="uid://d3enupduhucey" path="res://3D/prefabs/buildings_2D/1_sailors/TentLumberjack2D.tscn" id="8_mbi3n"]
 [ext_resource type="PackedScene" uid="uid://c2gwgg7qb3iuo" path="res://3D/prefabs/buildings/composed/sailors_2/PastureTent_1.tscn" id="8_o10br"]
 [ext_resource type="PackedScene" uid="uid://dgflhswvnmgx3" path="res://3D/prefabs/buildings/composed/sailors/FishermanTent_1.tscn" id="9_mbi3n"]
 [ext_resource type="PackedScene" uid="uid://bmde582hv8jwm" path="res://3D/prefabs/buildings/composed/sailors/CityCenter_1.tscn" id="10_0nvaj"]
 [ext_resource type="Script" uid="uid://dfmexpqbio71u" path="res://3D/misc/definitions/building_list_definition.gd" id="11_ml4a5"]
-[ext_resource type="PackedScene" uid="uid://b0sdpcekd2xfp" path="res://3D/prefabs/buildings_2D/sailors/TentHousing2D.tscn" id="12_jv7nq"]
-[ext_resource type="PackedScene" uid="uid://c2ra35dpj6pv0" path="res://3D/prefabs/buildings_2D/sailors/MainSquare2D.tscn" id="12_n8iq8"]
-[ext_resource type="PackedScene" uid="uid://dlswce023nbyv" path="res://3D/prefabs/buildings_2D/pioneers/Farm2D.tscn" id="12_o10br"]
-[ext_resource type="PackedScene" uid="uid://6qq3jme41cba" path="res://3D/prefabs/buildings_2D/sailors/TentFisherman2D.tscn" id="14_0nvaj"]
-[ext_resource type="PackedScene" uid="uid://44oev2b24w2e" path="res://3D/prefabs/buildings_2D/pioneers/Pasture2D.tscn" id="14_mbi3n"]
-[ext_resource type="PackedScene" uid="uid://w67s82ud7ovv" path="res://3D/prefabs/buildings_2D/settlers/Windmill2D.tscn" id="19_5yniq"]
-[ext_resource type="PackedScene" uid="uid://yorsmmvo413u" path="res://3D/prefabs/buildings_2D/pioneers/PotatoField2D.tscn" id="19_l0cm6"]
-[ext_resource type="PackedScene" uid="uid://dqtserweejky0" path="res://3D/prefabs/buildings_2D/pioneers/Pigsty2D.tscn" id="19_ml4a5"]
-[ext_resource type="PackedScene" uid="uid://cj1ndgx7cwqh1" path="res://3D/prefabs/buildings_2D/settlers/Bakery2D.tscn" id="20_7yhpi"]
-[ext_resource type="PackedScene" uid="uid://drsbsh2yl3tbf" path="res://3D/prefabs/buildings_2D/pioneers/Butchery2D.tscn" id="20_l0cm6"]
-[ext_resource type="PackedScene" uid="uid://cyaaeguiw0hv8" path="res://3D/prefabs/buildings_2D/pioneers/Hut2D.tscn" id="22_tm57f"]
-[ext_resource type="PackedScene" uid="uid://u2whwuywx2cq" path="res://3D/prefabs/buildings_2D/pioneers/ClayPit2D.tscn" id="23_0t3n4"]
-[ext_resource type="PackedScene" uid="uid://l3up5k320wjj" path="res://3D/prefabs/buildings_2D/pioneers/Brickyard2D.tscn" id="24_yktge"]
-[ext_resource type="PackedScene" uid="uid://5jmbera47v3n" path="res://3D/prefabs/buildings_2D/settlers/WheatField2D.tscn" id="25_tmaw6"]
-[ext_resource type="PackedScene" uid="uid://d35clewbnor7u" path="res://3D/prefabs/buildings_2D/settlers/Stonepit2D.tscn" id="26_olp3d"]
-[ext_resource type="PackedScene" uid="uid://d3giagib800vi" path="res://3D/prefabs/buildings_2D/settlers/Weaver2D.tscn" id="27_5ocir"]
-[ext_resource type="PackedScene" uid="uid://np63mm8ie7yn" path="res://3D/prefabs/buildings_2D/settlers/Stonemason2D.tscn" id="28_olp3d"]
-[ext_resource type="PackedScene" uid="uid://ddvh3uqcnwi6h" path="res://3D/prefabs/buildings_2D/citizens/StoneHouse2D.tscn" id="31_3fbwi"]
-[ext_resource type="PackedScene" uid="uid://dbxfdfjhk8mqc" path="res://3D/prefabs/buildings_2D/settlers/House2D.tscn" id="32_8ktvp"]
-[ext_resource type="PackedScene" uid="uid://davactodftoud" path="res://3D/prefabs/buildings_2D/pioneers/SugarcaneField2D.tscn" id="33_4p8v4"]
-[ext_resource type="PackedScene" uid="uid://c4kwus5q4rjvt" path="res://3D/prefabs/buildings_2D/pioneers/Distillery2D.tscn" id="34_4x3uw"]
+[ext_resource type="PackedScene" uid="uid://b0sdpcekd2xfp" path="res://3D/prefabs/buildings_2D/1_sailors/TentHousing2D.tscn" id="12_jv7nq"]
+[ext_resource type="PackedScene" uid="uid://c2ra35dpj6pv0" path="res://3D/prefabs/buildings_2D/1_sailors/MainSquare2D.tscn" id="12_n8iq8"]
+[ext_resource type="PackedScene" uid="uid://dlswce023nbyv" path="res://3D/prefabs/buildings_2D/2_pioneers/Farm2D.tscn" id="12_o10br"]
+[ext_resource type="PackedScene" uid="uid://6qq3jme41cba" path="res://3D/prefabs/buildings_2D/1_sailors/TentFisherman2D.tscn" id="14_0nvaj"]
+[ext_resource type="PackedScene" uid="uid://44oev2b24w2e" path="res://3D/prefabs/buildings_2D/2_pioneers/Pasture2D.tscn" id="14_mbi3n"]
+[ext_resource type="PackedScene" uid="uid://w67s82ud7ovv" path="res://3D/prefabs/buildings_2D/3_settlers/Windmill2D.tscn" id="19_5yniq"]
+[ext_resource type="PackedScene" uid="uid://yorsmmvo413u" path="res://3D/prefabs/buildings_2D/2_pioneers/PotatoField2D.tscn" id="19_l0cm6"]
+[ext_resource type="PackedScene" uid="uid://dqtserweejky0" path="res://3D/prefabs/buildings_2D/2_pioneers/Pigsty2D.tscn" id="19_ml4a5"]
+[ext_resource type="PackedScene" uid="uid://cj1ndgx7cwqh1" path="res://3D/prefabs/buildings_2D/3_settlers/Bakery2D.tscn" id="20_7yhpi"]
+[ext_resource type="PackedScene" uid="uid://drsbsh2yl3tbf" path="res://3D/prefabs/buildings_2D/2_pioneers/Butchery2D.tscn" id="20_l0cm6"]
+[ext_resource type="PackedScene" uid="uid://cyaaeguiw0hv8" path="res://3D/prefabs/buildings_2D/2_pioneers/Hut2D.tscn" id="22_tm57f"]
+[ext_resource type="PackedScene" uid="uid://u2whwuywx2cq" path="res://3D/prefabs/buildings_2D/2_pioneers/ClayPit2D.tscn" id="23_0t3n4"]
+[ext_resource type="PackedScene" uid="uid://l3up5k320wjj" path="res://3D/prefabs/buildings_2D/2_pioneers/Brickyard2D.tscn" id="24_yktge"]
+[ext_resource type="PackedScene" uid="uid://5jmbera47v3n" path="res://3D/prefabs/buildings_2D/3_settlers/WheatField2D.tscn" id="25_tmaw6"]
+[ext_resource type="PackedScene" uid="uid://d35clewbnor7u" path="res://3D/prefabs/buildings_2D/3_settlers/Stonepit2D.tscn" id="26_olp3d"]
+[ext_resource type="PackedScene" uid="uid://d3giagib800vi" path="res://3D/prefabs/buildings_2D/3_settlers/Weaver2D.tscn" id="27_5ocir"]
+[ext_resource type="PackedScene" uid="uid://np63mm8ie7yn" path="res://3D/prefabs/buildings_2D/3_settlers/Stonemason2D.tscn" id="28_olp3d"]
+[ext_resource type="PackedScene" uid="uid://ddvh3uqcnwi6h" path="res://3D/prefabs/buildings_2D/4_citizens/StoneHouse2D.tscn" id="31_3fbwi"]
+[ext_resource type="PackedScene" uid="uid://dbxfdfjhk8mqc" path="res://3D/prefabs/buildings_2D/3_settlers/House2D.tscn" id="32_8ktvp"]
+[ext_resource type="PackedScene" uid="uid://davactodftoud" path="res://3D/prefabs/buildings_2D/2_pioneers/SugarcaneField2D.tscn" id="33_4p8v4"]
+[ext_resource type="PackedScene" uid="uid://c4kwus5q4rjvt" path="res://3D/prefabs/buildings_2D/2_pioneers/Distillery2D.tscn" id="34_4x3uw"]
+[ext_resource type="PackedScene" uid="uid://k04obttukyit" path="res://3D/prefabs/buildings_2D/3_settlers/SaltPond2D.tscn" id="35_4x3uw"]
+[ext_resource type="PackedScene" uid="uid://kgwndj174co2" path="res://3D/prefabs/buildings_2D/4_citizens/Alvearies2D.tscn" id="36_1xjfw"]
+[ext_resource type="PackedScene" uid="uid://d0g0g7dgpo64q" path="res://3D/prefabs/buildings_2D/4_citizens/Vineyard2D.tscn" id="37_02tm0"]
+[ext_resource type="PackedScene" uid="uid://b57kku7qyoylf" path="res://3D/prefabs/buildings_2D/4_citizens/Winery2D.tscn" id="38_7q4xw"]
+[ext_resource type="PackedScene" uid="uid://cnrsarabk6jbe" path="res://3D/prefabs/buildings_2D/3_settlers/HopField2D.tscn" id="39_2rgy3"]
+[ext_resource type="PackedScene" uid="uid://bgywikqpox28c" path="res://3D/prefabs/buildings_2D/3_settlers/Brewery2D.tscn" id="40_0ju22"]
+[ext_resource type="PackedScene" uid="uid://bogqwmvhcxkpb" path="res://3D/prefabs/buildings_2D/4_citizens/TobaccoField2D.tscn" id="41_5w1te"]
+[ext_resource type="PackedScene" uid="uid://qibd5rjvmu8d" path="res://3D/prefabs/buildings_2D/4_citizens/Tobacconist2D.tscn" id="42_x432h"]
+[ext_resource type="PackedScene" uid="uid://d4hqhxq2xgeii" path="res://3D/prefabs/buildings_2D/4_citizens/CocaoField2D.tscn" id="43_gx66i"]
+[ext_resource type="PackedScene" uid="uid://c58uk1sv2q8am" path="res://3D/prefabs/buildings_2D/4_citizens/PastryShop2D.tscn" id="44_x432h"]
+[ext_resource type="PackedScene" uid="uid://dsu8ptbmyc8yt" path="res://3D/prefabs/buildings_2D/4_citizens/SpiceField2D.tscn" id="45_mdfb1"]
+[ext_resource type="PackedScene" uid="uid://dkcmbp0ss7qsi" path="res://3D/prefabs/buildings_2D/4_citizens/Blender2D.tscn" id="46_yjqrn"]
+[ext_resource type="PackedScene" uid="uid://bhb3ppcp7r65e" path="res://3D/prefabs/buildings_2D/4_citizens/Herbary2D.tscn" id="47_v3oiu"]
+[ext_resource type="PackedScene" uid="uid://cesfnb1m11m2y" path="res://3D/prefabs/buildings_2D/4_citizens/Doctor2D.tscn" id="48_bx0fn"]
+[ext_resource type="PackedScene" uid="uid://csuucolb6fpil" path="res://3D/prefabs/buildings_2D/5_merchants/PublicBath2D.tscn" id="49_fqmoa"]
+[ext_resource type="PackedScene" uid="uid://cydw4cidyhda3" path="res://3D/prefabs/buildings_2D/5_merchants/Estate2D.tscn" id="50_h8s0e"]
+[ext_resource type="PackedScene" uid="uid://bucq2he1hdwsy" path="res://3D/prefabs/buildings_2D/2_pioneers/FireStation2D.tscn" id="51_i30np"]
+[ext_resource type="PackedScene" uid="uid://dnenj3t7xhjrc" path="res://3D/prefabs/buildings_2D/2_pioneers/Tavern2D.tscn" id="52_kbers"]
+[ext_resource type="PackedScene" uid="uid://dh05guygm4suk" path="res://3D/prefabs/buildings_2D/3_settlers/VillageSchool2D.tscn" id="53_yqgdd"]
+[ext_resource type="PackedScene" uid="uid://bfrxjxac0bg2c" path="res://3D/prefabs/buildings_2D/3_settlers/IronMine2D.tscn" id="54_yqgdd"]
+[ext_resource type="PackedScene" uid="uid://dq3bperolwi5y" path="res://3D/prefabs/buildings_2D/3_settlers/CharcoalBurner2D.tscn" id="55_q2ks0"]
+[ext_resource type="PackedScene" uid="uid://c2miywxbm3l2d" path="res://3D/prefabs/buildings_2D/3_settlers/Smeltery2D.tscn" id="56_5c1mw"]
+[ext_resource type="PackedScene" uid="uid://dq1kmt5ayogy" path="res://3D/prefabs/buildings_2D/3_settlers/Toolmaker2D.tscn" id="57_5t5gx"]
+[ext_resource type="PackedScene" uid="uid://db720ojlrbb7a" path="res://3D/prefabs/buildings_2D/1_sailors/Lookout2D.tscn" id="58_q2ks0"]
+[ext_resource type="PackedScene" uid="uid://bnoyj8d42kmwe" path="res://3D/prefabs/buildings_2D/2_pioneers/ShipBuilder2D.tscn" id="59_5c1mw"]
 
 [sub_resource type="Resource" id="Resource_imrfu"]
 script = ExtResource("2_5evuj")
@@ -398,6 +423,312 @@ scene_2d = ExtResource("34_4x3uw")
 costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_jofae")])
 metadata/_custom_type_script = "uid://c5basxvhkxhgh"
 
+[sub_resource type="Resource" id="Resource_6y4j0"]
+script = ExtResource("2_5evuj")
+resource = 15
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_4qagb"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("35_4x3uw")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_6y4j0")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_qvtdg"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 50
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_b1rl3"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("36_1xjfw")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_qvtdg")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_pcura"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_72gh6"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("37_02tm0")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_pcura")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_85o2i"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_lwo0o"]
+script = ExtResource("2_5evuj")
+resource = 15
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_m8of2"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("38_7q4xw")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_85o2i"), SubResource("Resource_lwo0o")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_fn177"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_lb73r"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("39_2rgy3")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_fn177")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_48om0"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_tjqnp"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("40_0ju22")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_48om0")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_2rgy3"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_0ju22"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("41_5w1te")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_2rgy3")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_g4rse"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_hrdip"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("42_x432h")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_g4rse")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_k0yp7"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_4amk4"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("43_gx66i")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_k0yp7")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_0khq6"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_tsov3"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("44_x432h")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_0khq6")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_8stvb"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_ivada"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("45_mdfb1")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_8stvb")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_s06ip"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_uxsxj"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("46_yjqrn")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_s06ip")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_bso11"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_qcqm6"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("47_v3oiu")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_bso11")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_1wpr3"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_68pvm"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("48_bx0fn")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_1wpr3")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_sfkqh"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 50
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_b2v3c"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("51_i30np")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_sfkqh")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_cmqjj"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_syd0k"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("53_yqgdd")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_cmqjj")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_6dves"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 50
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_d66px"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("52_kbers")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_6dves")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_v3oiu"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_bx0fn"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("49_fqmoa")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_v3oiu")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_lpako"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_u8xak"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("50_h8s0e")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_lpako")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_xb5bk"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_5l00f"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("54_yqgdd")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_xb5bk")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_alrie"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_r4cdl"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("55_q2ks0")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_alrie")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_hfil3"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_dwtuv"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("56_5c1mw")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_hfil3")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_f2d5i"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_rlg8w"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("57_5t5gx")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_f2d5i")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_yqgdd"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 25
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_q2ks0"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("58_q2ks0")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_yqgdd")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
+[sub_resource type="Resource" id="Resource_yvkaa"]
+script = ExtResource("2_5evuj")
+resource = 3
+cost = 100
+metadata/_custom_type_script = "uid://cpht101lc1jh1"
+
+[sub_resource type="Resource" id="Resource_33c34"]
+script = ExtResource("1_bfftw")
+scene_2d = ExtResource("59_5c1mw")
+costs = Array[ExtResource("2_5evuj")]([SubResource("Resource_yvkaa")])
+metadata/_custom_type_script = "uid://c5basxvhkxhgh"
+
 [resource]
 script = ExtResource("11_ml4a5")
 builtin_buildings = Dictionary[int, ExtResource("1_bfftw")]({
@@ -424,6 +755,31 @@ builtin_buildings = Dictionary[int, ExtResource("1_bfftw")]({
 21: SubResource("Resource_qpu21"),
 22: SubResource("Resource_1eclw"),
 23: SubResource("Resource_pi4jv"),
-24: SubResource("Resource_k42wf")
+24: SubResource("Resource_k42wf"),
+25: SubResource("Resource_4qagb"),
+27: SubResource("Resource_b1rl3"),
+28: SubResource("Resource_72gh6"),
+29: SubResource("Resource_m8of2"),
+30: SubResource("Resource_lb73r"),
+31: SubResource("Resource_tjqnp"),
+32: SubResource("Resource_0ju22"),
+33: SubResource("Resource_hrdip"),
+34: SubResource("Resource_4amk4"),
+35: SubResource("Resource_tsov3"),
+36: SubResource("Resource_ivada"),
+37: SubResource("Resource_uxsxj"),
+38: SubResource("Resource_qcqm6"),
+39: SubResource("Resource_68pvm"),
+40: SubResource("Resource_b2v3c"),
+41: SubResource("Resource_syd0k"),
+42: SubResource("Resource_d66px"),
+43: SubResource("Resource_bx0fn"),
+44: SubResource("Resource_u8xak"),
+45: SubResource("Resource_5l00f"),
+46: SubResource("Resource_r4cdl"),
+47: SubResource("Resource_dwtuv"),
+48: SubResource("Resource_rlg8w"),
+49: SubResource("Resource_q2ks0"),
+50: SubResource("Resource_33c34")
 })
 metadata/_custom_type_script = "uid://dfmexpqbio71u"

@@ -61,6 +61,12 @@ static var SHIP_UNLOAD_AT_SEA_REQUESTED: StringName = &"ship_unload_at_sea_reque
 ## Used by [O_ShipTradingObserver]
 ## Emitted by [O_ShipMiscObserver]
 static var SHIP_TRADING_REQUESTED: StringName = &"ship_trading_requested"
+## Used by [O_ShipBuilderObserver]
+## Emitted by [BuildingShipContainerUI]
+static var BUILD_SHIP_REQUESTED: StringName = &"build_ship_requested"
+## Used by [O_ShipBuilderObserver]
+## Emitted by [BuildingViewShipConstructorUI]
+static var CANCEL_BUILD_SHIP_REQUESTED: StringName = &"cancel_build_ship_requested"
 
 ## Used by [O_SpawnObserver]
 ## Emitted by [Game3D]

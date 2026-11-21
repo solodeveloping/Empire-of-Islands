@@ -250,7 +250,8 @@ func render():
 	#rd.submit()
 	#rd.sync()
 	
-	update_texture_for_display()
+	# FIXME: this might take a lot of time
+	#update_texture_for_display()
 	
 
 func _clear_uniform_set():
@@ -306,8 +307,9 @@ func render2():
 	# Info: can't submit if using main rendering device
 	#rd.submit()
 	
+	# FIXME: might be bad for performance
 	# if using local device
-	update_texture_for_display()
+	#update_texture_for_display()
 
 func dispatch(compute_list: int) -> void:
 	var groups_x := int(ceil(float(output_width) / 8.0))

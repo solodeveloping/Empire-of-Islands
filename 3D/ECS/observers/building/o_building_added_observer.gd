@@ -99,15 +99,23 @@ func _on_housing_building_added(
 		
 		c_housing.current += 1
 		
-		pop_unit.add_relationship(Rels.create_lives_in(entity))
-		cmd.remove_component(pop_unit, C_LookingForHousing)
+		pop_unit.add_relationship(
+			Rels.create_lives_in(entity)
+		)
+		cmd.remove_component(
+			pop_unit,
+			C_LookingForHousing
+		)
 		
 		if c_housing.current >= c_housing.maximum:
 			break
 
 # FIXME: trash code
 # named it like this for shortness
-func find_building_needing_workers(b: ClassForLambdaFunction, c_housing: C_HousingCapacity):
+func find_building_needing_workers(
+	b: ClassForLambdaFunction,
+	c_housing: C_HousingCapacity,
+):
 	b.building_needing_workers_exist =  false
 	while true:
 		if !b.building:
@@ -179,19 +187,33 @@ func _on_production_building_added(
 		
 	# TODO: optimize by filtering by city?
 	var available_workers = ECS.world.query.with_all(
-		[C_JobLess]
+		[
+			C_JobLess,
+		]
 	).with_relationship(
 		[
 			Rels.create_is_on_island(data.island)
 		]
-	).execute()
+	).execute().duplicate()
+	
+	print("available_workers %s" % [
+		available_workers.size(),
+	])
+	
+	# FIXME: iterate for no reason
+	# once the workers are found
+	
+	# FIXME: ugly code
 	if available_workers.size() > 0:
+		
 		#print("found %s available_workers" % [
 			#available_workers.size(),
 		#])
 		for worker: Entity in available_workers:
 			#print("iterating")
-			var c_pop_unit: C_PopUnit = worker.get_component(C_PopUnit)
+			var c_pop_unit: C_PopUnit = worker.get_component(
+				C_PopUnit
+			)
 			if !c_pop_unit:
 				printerr("not a pop_unit")
 				continue
@@ -208,14 +230,15 @@ func _on_production_building_added(
 				print("too many workers")
 				continue
 			
-			cmd.add_relationship(
+			print("found worker")
+			ECSUtils.add_working_data(
+				cmd,
 				worker,
-				Rels.create_works_at(building)
+				building,
+				c_pop_unit,
+				C_Working.new(0, 5, 1, true),
 			)
-			cmd.add_component(
-				worker,
-				C_Working.new(0, 5, 1, true)
-			)
+			
 			worker_quantity.worker_count += 1
 			
 			# Info: if there is no visual, just consider he is present
@@ -234,9 +257,6 @@ func _on_production_building_added(
 				c_pop_unit.pop_type,
 				1,
 			)
-			
-			c_pop_unit.is_working = true
-			cmd.remove_component(worker, C_JobLess)
 			
 			# TODO: logger for events
 			#print("pop_unit found work")
@@ -260,7 +280,7 @@ func _on_production_building_added(
 		if current.worker_count < req.worker_count:
 			is_one_missing = true
 	if is_one_missing == true:
-		#print("not enough workers")
+		print("not enough workers")
 		cmd.add_component(
 			building,
 			C_MissingWorkers.new()
@@ -268,7 +288,11 @@ func _on_production_building_added(
 		if building.has_method("show_production_stoppped_indicator"):
 			building.show_production_stoppped_indicator()
 		else:
-			push_error("building needs method show_production_stoppped_indicator")
+			push_error("building needs method show_production_stoppped_indicator %s" % [
+				building.get_path(),
+			])
+	else:
+		print("found enough workers")
 
 func _on_generic_building_added(
 	_event: Variant,

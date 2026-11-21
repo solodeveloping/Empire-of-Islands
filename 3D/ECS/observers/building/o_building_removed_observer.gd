@@ -146,13 +146,14 @@ func _former_version_of_production_building_being_removed(
 	
 	for pop_unit in pop_units:
 		#print("remove_relationship")
-		cmd.remove_relationship(
-			pop_unit,
-			Rels.create_works_at(entity)
+		# FIXME: too many things?
+		var c_pop_unit: C_PopUnit = entity.get_component(
+			C_PopUnit
 		)
-		cmd.remove_component(
-			pop_unit,
-			C_Working,
+		ECSUtils.remove_working_data(
+			cmd,
+			entity,
+			c_pop_unit,
 		)
 		ECS.world.emit_event(
 			ECSEvents.POP_UNIT_LEFT_PRODUCTION_BUILDING, 

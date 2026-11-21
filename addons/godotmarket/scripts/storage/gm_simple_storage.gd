@@ -133,7 +133,10 @@ func take_all(item_id: int) -> GMTakeResult:
 	
 	return result
 
-func put_as_much_as_possible(item_id: int, quantity: int) -> GMPutResult:
+func put_as_much_as_possible(
+	item_id: int,
+	quantity: int
+) -> GMPutResult:
 	var result := GMPutResult.new()
 	result.successful = true
 	result.quantity_put = quantity

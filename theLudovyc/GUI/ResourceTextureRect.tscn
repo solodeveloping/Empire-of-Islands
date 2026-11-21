@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://n6f00tsqpgrm"]
+[gd_scene format=3 uid="uid://n6f00tsqpgrm"]
 
 [ext_resource type="Script" uid="uid://dvh2onjjnipp3" path="res://theLudovyc/GUI/ResourceTextureRect.gd" id="1_dd2gn"]
 
-[node name="ResourceTextureRect" type="TextureRect"]
+[node name="ResourceTextureRect" type="TextureRect" unique_id=44826864]
 custom_minimum_size = Vector2(32, 0)
 stretch_mode = 3
 script = ExtResource("1_dd2gn")

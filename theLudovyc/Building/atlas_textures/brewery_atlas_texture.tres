@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://dx8mv05pwsnuo"]
+
+[ext_resource type="Texture2D" uid="uid://cw5kjaif3b4kq" path="res://Art/Image/Buildings/Brewery/Brewery_idle.png" id="1_8vqv8"]
+
+[resource]
+atlas = ExtResource("1_8vqv8")
+region = Rect2(0, 32, 128, 96)

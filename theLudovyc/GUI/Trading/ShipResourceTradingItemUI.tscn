@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://70phmyyr8y6j"]
+
+[ext_resource type="Texture2D" uid="uid://brmfkn8sfum3n" path="res://Art/Image/Gui/Icons/Resources/32/005.png" id="1_kpgd7"]
+[ext_resource type="Script" uid="uid://ct28ebcrodlf3" path="res://theLudovyc/GUI/Trading/ship_resource_trading_item_ui.gd" id="1_oy5qm"]
+[ext_resource type="Texture2D" uid="uid://d2nrnchrsykov" path="res://Art/Image/Gui/Buttons/left_15.png" id="1_t8c2r"]
+[ext_resource type="Texture2D" uid="uid://dwv46pcnya1uq" path="res://Art/Image/Gui/Icons/Resources/32/greyscale/005.png" id="2_rrwrm"]
+[ext_resource type="Texture2D" uid="uid://c8mrs0p8usl7r" path="res://Art/Image/Gui/Buttons/right_15.png" id="4_oy5qm"]
+
+[node name="ShipResourceTradingItemUi" type="MarginContainer" unique_id=639257443]
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(500, -1)
+offset_right = 500.0
+offset_bottom = 32.0
+size_flags_horizontal = 6
+script = ExtResource("1_oy5qm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=723166217]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=1960895898]
+layout_mode = 2
+
+[node name="WarehouseQuantityLineEdit" type="LineEdit" parent="HBoxContainer/HBoxContainer" unique_id=1900354061]
+layout_mode = 2
+text = "100"
+editable = false
+
+[node name="BuyButton" type="Button" parent="HBoxContainer/HBoxContainer" unique_id=779345270]
+layout_mode = 2
+theme_override_constants/icon_max_width = 7
+text = "100"
+icon = ExtResource("1_t8c2r")
+
+[node name="ResourceIconTextureButton" type="TextureButton" parent="." unique_id=1123624441]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("1_kpgd7")
+texture_disabled = ExtResource("2_rrwrm")
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=362665984]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2" unique_id=217947365]
+layout_mode = 2
+
+[node name="SellButton" type="Button" parent="HBoxContainer2/HBoxContainer" unique_id=1286585029]
+layout_mode = 2
+theme_override_constants/icon_max_width = 7
+text = "100"
+icon = ExtResource("4_oy5qm")
+icon_alignment = 2
+
+[node name="ShipQuantityLineEdit" type="LineEdit" parent="HBoxContainer2/HBoxContainer" unique_id=2074080728]
+layout_mode = 2
+text = "100"
+editable = false
+
+[connection signal="button_up" from="HBoxContainer/HBoxContainer/BuyButton" to="." method="_on_BuyButton_button_up"]
+[connection signal="button_up" from="HBoxContainer2/HBoxContainer/SellButton" to="." method="_on_SellButton_button_up"]

@@ -22,6 +22,9 @@ func sub_systems():
 				C_Production,
 				C_CollectionBuilding
 			])
+			.with_none([
+				C_NotProducingResources,
+			])
 			.enabled()
 			.iterate([
 				C_Production,
@@ -34,6 +37,9 @@ func sub_systems():
 				C_Production,
 				C_HasResources
 			])
+			.with_none([
+				C_NotProducingResources,
+			])
 			.enabled()
 			.iterate([
 				C_Production,
@@ -44,6 +50,9 @@ func sub_systems():
 			ECS.world.query.with_all([
 				C_SlotProduction,
 				C_CollectionBuilding
+			])
+			.with_none([
+				C_NotProducingResources,
 			])
 			.enabled()
 			.iterate([
@@ -81,7 +90,9 @@ func produce_resources(
 		var efficiency: float = 1
 		# do avg of all efficiency
 		if building.has_component(C_WorkerRequirement):
-			var c_requirement: C_WorkerRequirement = building.get_component(C_WorkerRequirement)
+			var c_requirement: C_WorkerRequirement = building.get_component(
+				C_WorkerRequirement
+			)
 			if !building.has_component(C_Workers):
 				continue
 			
@@ -120,7 +131,9 @@ func produce_resources(
 			#c_production.production_type,
 			#c_production.production_per_cycle
 		#)
-		var r_faction = building.get_relationship(Rels.belongs_to_faction)
+		var r_faction = building.get_relationship(
+			Rels.belongs_to_faction
+		)
 		if !r_faction:
 			printerr("building does not have belongs_to_faction %s %s" % [
 				building.name,
@@ -129,7 +142,9 @@ func produce_resources(
 			continue
 		
 		var faction_entity: Faction_ECS = r_faction.target
-		var c_faction: C_Faction = r_faction.target.get_component(C_Faction)
+		var c_faction: C_Faction = r_faction.target.get_component(
+			C_Faction
+		)
 		
 		var put_result = faction_entity.storage_node.put_as_much_as_possible(
 			c_production.production_type,

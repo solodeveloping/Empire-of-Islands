@@ -12,6 +12,12 @@ var invalid_construction: AudioStream
 @export
 var valid_construction: AudioStream
 
+@export
+var sold_resource: AudioStream
+
+@export
+var bought_resource: AudioStream
+
 var current_music_index: int = 0
 
 # TODO : UI sounds
@@ -49,4 +55,14 @@ func play_invalid_construction():
 func play_valid_construction():
 	SoundManager.play_sound(
 		valid_construction
+	)
+
+func play_sold_resource():
+	SoundManager.play_sound(
+		sold_resource
+	)
+
+func play_bought_resource():
+	SoundManager.play_sound(
+		bought_resource
 	)

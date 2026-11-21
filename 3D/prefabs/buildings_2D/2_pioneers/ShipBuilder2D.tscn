@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bnoyj8d42kmwe"]
+
+[ext_resource type="Script" uid="uid://q22t4e1cwbn7" path="res://3D/prefabs/buildings_2D/2_pioneers/ship_builder_2d.gd" id="1_7y2my"]
+
+[node name="ShipBuilder2d" type="Node2D" unique_id=1999053479]
+script = ExtResource("1_7y2my")

@@ -4,6 +4,7 @@ class_name NaturalResources
 enum Ids { 
 	ClayDeposit,
 	StoneDeposit,
+	IronDeposit,
 }
 enum Datas {
 	Name,
@@ -23,6 +24,12 @@ const datas = {
 		Datas.Name: &"Stone deposit",
 		Datas.Description: "You can build a stone pit on it to produce stones",
 		Datas.TileType: MyMap.Minimap_Cell_Type.StoneDeposit,
+	},
+	Ids.IronDeposit:
+	{
+		Datas.Name: &"Iron deposit",
+		Datas.Description: "You can build a mine on it to produce iron ore",
+		Datas.TileType: MyMap.Minimap_Cell_Type.IronDeposit,
 	},
 }
 

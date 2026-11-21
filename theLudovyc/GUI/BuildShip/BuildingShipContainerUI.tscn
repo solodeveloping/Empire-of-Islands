@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cruk3dhjqpnww"]
+
+[ext_resource type="Script" uid="uid://cirt032c651u2" path="res://theLudovyc/GUI/BuildShip/building_ship_container_ui.gd" id="1_4w1ua"]
+[ext_resource type="PackedScene" uid="uid://c4rdts88a0dwt" path="res://theLudovyc/GUI/BuildShip/BuildingViewShipConstructorUI.tscn" id="2_k48kc"]
+[ext_resource type="PackedScene" uid="uid://b71lhg1ivs8b1" path="res://theLudovyc/GUI/BuildShip/BuildTradingShipShipConstructorUI.tscn" id="3_w8jtg"]
+
+[node name="BuildingShipContainer" type="TabContainer" unique_id=1440244046]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+tabs_visible = false
+script = ExtResource("1_4w1ua")
+
+[node name="BuildingViewShipConstructorUI" parent="." unique_id=1586110652 instance=ExtResource("2_k48kc")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="BuildTradingShipShipConstructorUI" parent="." unique_id=1053283540 instance=ExtResource("3_w8jtg")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[connection signal="clicked_on_build_ship" from="BuildTradingShipShipConstructorUI" to="." method="_on_BuildTradingShipShipConstructorUi_clicked_on_build_ship"]

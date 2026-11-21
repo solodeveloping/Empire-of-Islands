@@ -19,6 +19,9 @@ script = ExtResource("2_8of1u")
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=382701593]
 polygon = PackedVector2Array(0, -16, -32, 0, 0, 16, 32, 0)
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=144206495]
+visibility_layer = 2
+
 [node name="StarvingSprite2D" type="Sprite2D" parent="." unique_id=1906796859]
 visible = false
 modulate = Color(1, 1, 0, 1)
@@ -32,9 +35,6 @@ modulate = Color(1, 0, 0, 1)
 position = Vector2(0, -12)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("3_0atrb")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=144206495]
-visibility_layer = 2
 
 [node name="MinimapIconSprite2D" type="Sprite2D" parent="." unique_id=1243330108]
 visibility_layer = 4

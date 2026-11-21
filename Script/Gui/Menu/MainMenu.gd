@@ -6,7 +6,9 @@ extends MainMenu
 @onready var panel_menu = %PanelMenu
 
 func _ready():
-	print("MainMenu:_ready")
+	print("MainMenu:_ready %s" % [
+		get_path(),
+	])
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):

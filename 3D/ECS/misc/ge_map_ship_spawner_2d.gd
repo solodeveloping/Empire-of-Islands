@@ -20,7 +20,8 @@ var is_timer_enabled: bool = true
 
 @export var entries_containers: Array[Node2D] = []
 
-@export var ship_definitions: Array[GE_TravellingShipDefinition] = []
+@export 
+var ship_definitions: Array[GE_TravellingShipDefinition] = []
 
 # FIXME: is not used
 # Instead we are using faction_entities
@@ -30,6 +31,7 @@ var initial_factions: Array[FactionDef] = []
 @export
 var default_ship_resources_spawn: Array[TravellingShipResourceSpawnDefinition] = []
 
+## set in the top node
 @export
 var default_basic_trade_system_prices: BuiltinTradePriceList
 
@@ -86,7 +88,7 @@ func _ready() -> void:
 	)
 
 func _on_timer_timeout():
-	print("GE_MapShipSpawner:_on_timer_timeout")
+	print("GE_MapShipSpawner2D:_on_timer_timeout")
 	if is_timer_enabled == false:
 		return
 	try_spawn_ship()
@@ -104,12 +106,52 @@ func try_spawn_ship():
 		print("no docks found")
 		return
 	
-	print("spawning ship")
+	spawn_ship()
 	
+func spawn_ship(
+	change: ShipProductionChangeDef = null,
+):
+	print("spawn_ship")
 	var def = ship_definitions.pick_random()
 	
 	# TODO: make it an option
-	var faction: Entity = neutral_faction_entities.pick_random()
+	var faction: Entity
+	var gold_count: int = 0
+	var resources_count: int = 0
+	var docks_to_visit: int = 0
+	var spawn_population: bool = false
+	var spawn_node: Node2D = null
+	if change:
+		var r_belongs_to = change.production_building.get_relationship(
+			Rels.belongs_to_faction
+		)
+		faction = r_belongs_to.target
+		
+		# TODO: system to cache it
+		var docks = ECS.world.query.with_all([C_ShipBuilderBuoy])\
+			.with_relationship([
+				Rels.create_belongs_to(change.production_building)
+			])\
+			.execute()
+		
+		assert(docks.size() == 1)
+		
+		spawn_node = docks[0]
+		
+	else:
+		faction = neutral_faction_entities.pick_random()
+		gold_count = randi_range(50, 100)
+		resources_count = randi_range(
+			3, 10
+		)
+		docks_to_visit = randi_range(
+			visited_docks_per_ship_min_count,
+			visited_docks_per_ship_max_count,
+		)
+		spawn_population = true
+		spawn_node = entries.pick_random()
+		
+	
 	var c_faction: C_Faction = faction.get_component(
 		C_Faction
 	)
@@ -134,22 +176,15 @@ func try_spawn_ship():
 			def.population_max_capacity,
 		)
 	
-	var docks_to_visit: int = randi_range(
-		visited_docks_per_ship_min_count,
-		visited_docks_per_ship_max_count,
-	)
-	
 	# TODO: implement max storage
 	var c_storage: C_CargoStorage = C_CargoStorage.new(
-		randi_range(50, 100),
+		gold_count,
 		50,
 		50,
 	)
 	if c_storage.max_space <= 0 or c_storage.max_weight <= 0:
 		print("c_storage weight or space is <= 0")
-	var resources_count: int = randi_range(
-		3, 10
-	)
+	
 	# FIXME: fix the rng
 	# Everything should depend on one seed
 	# Be reproducible
@@ -244,12 +279,18 @@ func try_spawn_ship():
 	ship.add_components(
 		[
 			C_ShipPopulation.new(population, def.population_max_capacity),
-			C_DocksVisited.new(docks_to_visit),
-			C_ShipLookingForDock.new(),
 			C_Nationality.new(nationality),
 			c_storage
 		]
 	)
+	
+	if docks_to_visit > 0:
+		ship.add_components(
+			[
+				C_DocksVisited.new(docks_to_visit),
+				C_ShipLookingForDock.new(),
+			]
+		)
 	
 	ship.add_relationship(
 		Rels.create_belongs_to_faction(
@@ -257,6 +298,7 @@ func try_spawn_ship():
 		)
 	)
 	if c_faction.faction_id == StaticFactions.local_player_faction_id:
+		# TODO: mutualize somewhat
 		ship.set_meta(
 			StaticFactions.BELONGS_TO_LOCAL_PLAYER_META,
 			true
@@ -264,6 +306,9 @@ func try_spawn_ship():
 		ship.set_meta(
 			"is_visible",
 			true
+		)
+		ship.add_component(
+			C_LocalFaction.new()
 		)
 	else:
 		ship.set_meta(
@@ -280,37 +325,36 @@ func try_spawn_ship():
 		nationality.female_first_names.pick_random(),
 	]
 	
-	var entry = entries.pick_random()
+	ship.global_position = spawn_node.global_position
 	
-	ship.global_position = entry.global_position
-	
-	var sailor_count = max(0, def.population_min_capacity - 1)
-	var not_sailor_count = population - sailor_count
-	
-	print("populating ship with %s sailors %s not sailors out of %s" % [
-		sailor_count,
-		not_sailor_count,
-		population,
-	])
-	
-	# TODO: curves or shares instead?
-	for i in sailor_count:
-		pop_unit_spawner.spawn_pop_unit_with_ship_2D(
-			ship,
-			0,
-			faction,
-			c_faction,
-			nationality,
-		)
-	
-	for i in not_sailor_count:
-		pop_unit_spawner.spawn_pop_unit_with_ship_2D(
-			ship,
-			randi_range(1, 3),
-			faction,
-			c_faction,
-			nationality,
-		)
+	if spawn_population:
+		var sailor_count = max(0, def.population_min_capacity - 1)
+		var not_sailor_count = population - sailor_count
+		
+		print("populating ship with %s sailors %s not sailors out of %s" % [
+			sailor_count,
+			not_sailor_count,
+			population,
+		])
+		
+		# TODO: curves or shares instead?
+		for i in sailor_count:
+			pop_unit_spawner.spawn_pop_unit_with_ship_2D(
+				ship,
+				0,
+				faction,
+				c_faction,
+				nationality,
+			)
+		
+		for i in not_sailor_count:
+			pop_unit_spawner.spawn_pop_unit_with_ship_2D(
+				ship,
+				randi_range(1, 3),
+				faction,
+				c_faction,
+				nationality,
+			)
 	
 	event_bus.send_ecs_ship_spawned.emit(
 		ship

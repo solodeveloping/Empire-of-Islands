@@ -16,7 +16,9 @@ func _show_scene_switching_error_message():
 	%ErrorMessage.popup_centered()
 
 func _ready():
-	print("LoadingScreen:_ready")
+	print("LoadingScreen:_ready %s" % [
+		get_path(),
+	])
 	if SceneLoader._scene_loading_complete:
 		progress_bar.value = progress_bar.max_value
 		status_label.text = LOADING_COMPLETE_TEXT

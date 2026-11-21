@@ -1,6 +1,9 @@
 extends Node
 # FIXME: comments
 
+# FIXME:
+# should we have a SceneGlobal?
+
 #
 #enum WindowMode {
 	#WINDOWED,
@@ -287,6 +290,14 @@ extends Node
 #var game_type := "FreePlay"
 #var faction := 1
 var map: PackedScene
+var use_ecs: bool = true
+var local_player_faction: Faction_ECS
+var local_player_c_faction: C_Faction
+var local_player_storage: GMSimpleStorage
+var ship_definitions: Array[GE_TravellingShipDefinition] = []
+
+var is_gameplay_paused: bool = false
+
 #var ai_players := 0 # default should be 3 once AI is functional
 #var resource_density := 1.0
 #var has_traders := false

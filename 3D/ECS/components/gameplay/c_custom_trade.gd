@@ -1,6 +1,7 @@
 extends Component
 class_name C_CustomTrade
 
+# FIXME: this is not "global" actually
 # FIXME: should it be here?
 @export
 var global_trades: Array[BuiltinDefaultResourceTradePrice] = []

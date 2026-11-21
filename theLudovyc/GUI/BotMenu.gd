@@ -1,4 +1,5 @@
 extends VBoxContainer
+class_name BottomContainer
 
 @onready var panel_container = %PanelContainer
 

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bj1b7tpv7r7f2"]
+
+[ext_resource type="Texture2D" uid="uid://b20x8ulvxiwqi" path="res://Art/Image/Gui/book.png" id="1_kjtkc"]
+[ext_resource type="Script" uid="uid://ib36bfx62g6v" path="res://theLudovyc/GUI/MainSquare/main_square_ui.gd" id="2_qfw81"]
+[ext_resource type="PackedScene" uid="uid://dem7bksr860yi" path="res://theLudovyc/GUI/MainSquare/MainSquareMarketUI.tscn" id="3_8ovh7"]
+[ext_resource type="Texture2D" uid="uid://b404vwuucqd87" path="res://Art/Image/Gui/Buttons/close.png" id="5_u56nb"]
+[ext_resource type="Texture2D" uid="uid://cje33ynj0lnqi" path="res://Art/Image/Gui/Buttons/close_h.png" id="6_blg38"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sfkqh"]
+texture = ExtResource("1_kjtkc")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 3.0
+
+[node name="MainSquareUI" type="PanelContainer" unique_id=281317628]
+custom_maximum_size = Vector2(-1, 800)
+offset_right = 1010.0
+offset_bottom = 900.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sfkqh")
+script = ExtResource("2_qfw81")
+metadata/_tab_index = 0
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=1076479992]
+layout_mode = 2
+theme_override_constants/tab_separation = 4
+current_tab = 0
+
+[node name="Market" parent="TabContainer" unique_id=1121119926 instance=ExtResource("3_8ovh7")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="CloseTextureButton" type="TextureButton" parent="." unique_id=1242126831]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("5_u56nb")
+texture_pressed = ExtResource("6_blg38")
+
+[connection signal="button_up" from="CloseTextureButton" to="." method="_on_CloseTextureButton_button_up"]

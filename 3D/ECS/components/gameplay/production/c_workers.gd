@@ -1,5 +1,6 @@
-class_name C_Workers
 extends Component
+class_name C_Workers
+## This indicates the workers working in the building
 
 # TODO: rename to worker by pop type
 

@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bs67oj1olr4c2"]
+
+[ext_resource type="Texture2D" uid="uid://dlwi4tqas1vl0" path="res://Art/Image/Gui/ResbarStats/buy.png" id="1_aprpl"]
+[ext_resource type="Script" uid="uid://bs141dk1e14e8" path="res://theLudovyc/GUI/Trading/auto_sell_buy_market_ui.gd" id="1_iyic1"]
+[ext_resource type="Texture2D" uid="uid://c354d2kmuckka" path="res://Art/Image/Gui/ResbarStats/sell.png" id="2_iyic1"]
+[ext_resource type="PackedScene" uid="uid://caesee1t2e4as" path="res://theLudovyc/GUI/Trading/ResourceTradingItemUI.tscn" id="3_cm848"]
+
+[node name="AutoSellBuyMarketUI" type="MarginContainer" unique_id=1121119926]
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 15
+script = ExtResource("1_iyic1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=213866588]
+layout_mode = 2
+
+[node name="Title" type="HBoxContainer" parent="VBoxContainer" unique_id=416378803]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Title" unique_id=1083028735]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/Title/HBoxContainer" unique_id=291531047]
+layout_mode = 2
+text = "Sell"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/Title/HBoxContainer" unique_id=173708192]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+tooltip_text = "Sell resource if price is below value"
+texture = ExtResource("1_aprpl")
+stretch_mode = 5
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Title" unique_id=1192471660]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Title" unique_id=827263718]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/Title/HBoxContainer2" unique_id=526118090]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+tooltip_text = "Buy resource if price price is below value"
+texture = ExtResource("2_iyic1")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/Title/HBoxContainer2" unique_id=197695115]
+layout_mode = 2
+text = "Buy"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1146709955]
+custom_minimum_size = Vector2(1000, 700)
+layout_mode = 2
+
+[node name="TradeListContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=253424038]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="ResourceTradingItemUi" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1786308434 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi2" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1679252107 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi3" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1160874474 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi4" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=761362022 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi5" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=224276386 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi6" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1260945083 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi7" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=278000319 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi8" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1460234195 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi9" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1980703443 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi10" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=1548065963 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi11" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=2016081371 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi12" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=649217061 instance=ExtResource("3_cm848")]
+layout_mode = 2
+
+[node name="ResourceTradingItemUi13" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=730899143 instance=ExtResource("3_cm848")]
+layout_mode = 2

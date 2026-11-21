@@ -75,17 +75,17 @@ script/source = "extends HBoxContainer
 [node name="FreePlay" unique_id=1637861569 instance=ExtResource("1")]
 size_flags_horizontal = 4
 
-[node name="MarginContainer" parent="TextureRect" index="0"]
+[node name="MarginContainer" parent="TextureRect" parent_id_path=PackedInt32Array(1911615716) index="0" unique_id=1770150556]
 layout_mode = 1
 anchors_preset = 8
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Title" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="0" unique_id=1019195466 instance=ExtResource("10")]
+[node name="Title" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="0" unique_id=1019195466 instance=ExtResource("10")]
 layout_mode = 2
 text = "New Game - Single player"
 
-[node name="MarginContainer" type="MarginContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="1" unique_id=560791772]
+[node name="MarginContainer" type="MarginContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="1" unique_id=560791772]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage/MarginContainer" index="0" unique_id=622927142]
@@ -110,10 +110,10 @@ button_group = SubResource("ButtonGroup_jwci2")
 text = "Free play"
 script = ExtResource("3_8y2qy")
 
-[node name="Separator" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="2" unique_id=1403869808 instance=ExtResource("9")]
+[node name="Separator" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="2" unique_id=1403869808 instance=ExtResource("9")]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="3" unique_id=449425018]
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="3" unique_id=449425018]
 layout_mode = 2
 
 [node name="PlayerName" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage/VBoxContainer" index="0" unique_id=2055572052 instance=ExtResource("6")]
@@ -257,16 +257,16 @@ color = Color(0, 0, 0, 1)
 script = SubResource("2")
 color_to_faction = 14
 
-[node name="Separator2" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="4" unique_id=2006602107 instance=ExtResource("9")]
+[node name="Separator2" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="4" unique_id=2006602107 instance=ExtResource("9")]
 layout_mode = 2
 
-[node name="HSliderEx" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="5" unique_id=1634979831 instance=ExtResource("8")]
+[node name="HSliderEx" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="5" unique_id=1634979831 instance=ExtResource("8")]
 visible = false
 layout_mode = 2
 description = "AI players:"
 max_value = 7.0
 
-[node name="AIPlayerSelection" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" index="6" unique_id=1849211720]
+[node name="AIPlayerSelection" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/LeftPage" parent_id_path=PackedInt32Array(725965892) index="6" unique_id=1849211720]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
@@ -299,14 +299,14 @@ size_flags_horizontal = 0
 text = "01234567"
 label_settings = SubResource("LabelSettings_ej3cp")
 
-[node name="LabelEx" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="0" unique_id=652363239 instance=ExtResource("7")]
+[node name="LabelEx" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="0" unique_id=652363239 instance=ExtResource("7")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("10_ykia5")
 theme_override_font_sizes/font_size = 16
 text = "Choose map to play:"
 font_style = 0
 
-[node name="MapList" type="ItemList" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="1" unique_id=782853201]
+[node name="MapList" type="ItemList" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="1" unique_id=782853201]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 155)
 layout_mode = 2
@@ -315,7 +315,7 @@ size_flags_vertical = 3
 theme = ExtResource("11_wtm0q")
 script = ExtResource("12_ujho3")
 
-[node name="RecommendedNumberOfPlayers" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="2" unique_id=166331195]
+[node name="RecommendedNumberOfPlayers" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="2" unique_id=166331195]
 layout_mode = 2
 
 [node name="Caption" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage/RecommendedNumberOfPlayers" index="0" unique_id=1860001873 instance=ExtResource("7")]
@@ -334,21 +334,21 @@ theme_override_font_sizes/font_size = 16
 text = "4"
 font_style = 9
 
-[node name="MapPreview" type="TextureRect" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="3" unique_id=1116349989]
+[node name="MapPreview" type="TextureRect" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="3" unique_id=1116349989]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 texture = ExtResource("14")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelEx2" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="4" unique_id=606882948 instance=ExtResource("7")]
+[node name="LabelEx2" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="4" unique_id=606882948 instance=ExtResource("7")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("10_ykia5")
 theme_override_font_sizes/font_size = 16
 text = "Game settings:"
 font_style = 0
 
-[node name="ResourceDensity" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="5" unique_id=662741971]
+[node name="ResourceDensity" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="5" unique_id=662741971]
 layout_mode = 2
 script = SubResource("7")
 
@@ -371,7 +371,7 @@ step = 0.5
 value = 1.0
 ticks_on_borders = true
 
-[node name="AdditionalOccurences" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" index="6" unique_id=1901580661]
+[node name="AdditionalOccurences" type="HBoxContainer" parent="TextureRect/MarginContainer/VBoxContainer/HBoxContainer/RightPage" parent_id_path=PackedInt32Array(1961263227) index="6" unique_id=1901580661]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_vertical = 2

@@ -194,8 +194,8 @@ func render():
 	
 	await RenderingServer.frame_post_draw
 	
-	var image = sub_viewport.get_texture().get_image()
-	var texture = ImageTexture.create_from_image(image)
+	#var image = sub_viewport.get_texture().get_image()
+	#var texture = ImageTexture.create_from_image(image)
 	
 	#var filename = "user://minimap_%s_2d.png" % [
 		#save_count,
@@ -209,7 +209,7 @@ func render():
 	#])
 	#print("minimap image saved")
 	
-	minimap_with_shader_texture_rect.texture = texture
+	minimap_with_shader_texture_rect.texture = sub_viewport.get_texture()
 	
 
 func _on_event_bus_send_minimap_data_changed():

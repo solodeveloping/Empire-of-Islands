@@ -1,5 +1,6 @@
 class_name C_WorkerRequirement
 extends Component
+## This indicates the workers needed for the production to work
 
 @export 
 var requirements: Dictionary[int, Worker_Requirement] = {}

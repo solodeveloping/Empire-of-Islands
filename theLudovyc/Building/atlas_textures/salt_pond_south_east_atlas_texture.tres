@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://b1dlcxlioors3"]
+
+[ext_resource type="Texture2D" uid="uid://cn5a1mkitr5fw" path="res://Art/Image/Buildings/SaltPonds/SaltPond_idle.png" id="1_3dhb7"]
+
+[resource]
+atlas = ExtResource("1_3dhb7")
+region = Rect2(0, 128, 192, 128)

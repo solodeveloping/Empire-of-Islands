@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://3py855birmjk"]
+
+[ext_resource type="Script" uid="uid://c48ywuqxm6wgf" path="res://theLudovyc/GUI/Trading/ship_trading_ui.gd" id="1_1uycq"]
+[ext_resource type="Texture2D" uid="uid://dlwi4tqas1vl0" path="res://Art/Image/Gui/ResbarStats/buy.png" id="1_8r6ts"]
+[ext_resource type="Texture2D" uid="uid://c354d2kmuckka" path="res://Art/Image/Gui/ResbarStats/sell.png" id="2_2gb31"]
+[ext_resource type="Texture2D" uid="uid://bpf2l43lfitm3" path="res://theLudovyc/Building/atlas_textures/warehouse_south_east_atlas_texture.tres" id="2_22nry"]
+[ext_resource type="PackedScene" uid="uid://70phmyyr8y6j" path="res://theLudovyc/GUI/Trading/ShipResourceTradingItemUI.tscn" id="3_2gb31"]
+[ext_resource type="FontFile" uid="uid://c7mf5eos0ogry" path="res://Art/Fonts/LinLibertineB.ttf" id="3_30rea"]
+[ext_resource type="Texture2D" uid="uid://c0soxg3l4xeqj" path="res://Art/Image/Units/Frigate/directions/Frigate_SouthEast_atlas_texture.tres" id="4_xrcfs"]
+[ext_resource type="Texture2D" uid="uid://toeqa364p2tp" path="res://Art/Image/Gui/Icons/Resources/32/001.png" id="5_18fox"]
+[ext_resource type="Texture2D" uid="uid://3mmetdaeiip0" path="res://Art/Image/Gui/Icons/Resources/32/002.png" id="6_wbahn"]
+[ext_resource type="Texture2D" uid="uid://gneqqefwknih" path="res://Assets/Openclipart/weight_1.svg" id="7_30rea"]
+
+[node name="ShipTradingUi" type="MarginContainer" unique_id=1360284634]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1uycq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1783407004]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1599558061]
+layout_mode = 2
+
+[node name="VBoxContainer" type="MarginContainer" parent="VBoxContainer/VBoxContainer" unique_id=95086588]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=905566713]
+layout_mode = 2
+size_flags_horizontal = 0
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1243389566]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+texture = ExtResource("2_22nry")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1387726364]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_30rea")
+text = "Warehouse"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1720589914]
+layout_mode = 2
+size_flags_horizontal = 8
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=317474885]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+texture = ExtResource("4_xrcfs")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1982640891]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1111999139]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_30rea")
+text = "Ship"
+
+[node name="ShipGoldLabel" type="Label" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1804349938]
+layout_mode = 2
+tooltip_text = "Gold"
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("3_30rea")
+theme_override_font_sizes/font_size = 20
+text = " 20"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1844290260]
+layout_mode = 2
+tooltip_text = "Gold"
+texture = ExtResource("5_18fox")
+expand_mode = 3
+
+[node name="CurrentStorageSpaceLabel" type="Label" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1562237544]
+layout_mode = 2
+tooltip_text = "Cargo"
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("3_30rea")
+theme_override_font_sizes/font_size = 20
+text = "20/20"
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1621525852]
+layout_mode = 2
+tooltip_text = "Cargo"
+texture = ExtResource("6_wbahn")
+expand_mode = 3
+
+[node name="CurrentStorageWeightLabel" type="Label" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1500000470]
+layout_mode = 2
+tooltip_text = "Cargo"
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("3_30rea")
+theme_override_font_sizes/font_size = 20
+text = "20/20"
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/VBoxContainer/VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=600749367]
+modulate = Color(0.19841263, 0.12962171, 0.009159896, 1)
+layout_mode = 2
+tooltip_text = "Cargo"
+texture = ExtResource("7_30rea")
+expand_mode = 3
+
+[node name="Title" type="HBoxContainer" parent="VBoxContainer/VBoxContainer" unique_id=1776046016]
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/Title" unique_id=1242082703]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/VBoxContainer/Title/HBoxContainer2" unique_id=1368992956]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+tooltip_text = "Buy resource if price price is below value"
+texture = ExtResource("2_2gb31")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/Title/HBoxContainer2" unique_id=500311795]
+layout_mode = 2
+text = "Buy"
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/VBoxContainer/Title" unique_id=756895093]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer/Title" unique_id=887869722]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer/Title/HBoxContainer" unique_id=1842506064]
+layout_mode = 2
+text = "Sell"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/VBoxContainer/Title/HBoxContainer" unique_id=2071891158]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+tooltip_text = "Sell resource if price is below value"
+texture = ExtResource("1_8r6ts")
+stretch_mode = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=46005833]
+custom_minimum_size = Vector2(1000, 700)
+layout_mode = 2
+
+[node name="TradeListContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1186252124]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShipResourceTradingItemUi" parent="VBoxContainer/ScrollContainer/TradeListContainer" unique_id=639257443 instance=ExtResource("3_2gb31")]
+layout_mode = 2
