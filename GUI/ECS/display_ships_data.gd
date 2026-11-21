@@ -152,11 +152,11 @@ func process_3D():
 			#is_behind,
 		#])
 		
-		simple_ui.set_content(
+		simple_ui.set_ship_content(
 			ship,
 			StaticFactions.local_player_faction_id,
 		)
-		ui.set_content(
+		ui.set_ship_content(
 			ship,
 			StaticFactions.local_player_faction_id,
 		)
@@ -259,11 +259,11 @@ func process_2D():
 			#get_viewport().get_canvas_transform(),
 		#])
 		
-		simple_ui.set_content(
+		simple_ui.set_ship_content(
 			ship,
 			StaticFactions.local_player_faction_id,
 		)
-		ui.set_content(
+		ui.set_ship_content(
 			ship,
 			StaticFactions.local_player_faction_id,
 		)
@@ -306,7 +306,7 @@ func _on_event_bus_send_all_ecs_ships_updated(
 		simple_ui.hide()
 		add_child(simple_ui)
 		
-		simple_ui.set_content(
+		simple_ui.set_ship_content(
 			ship,
 			StaticFactions.local_player_faction_id
 		)
@@ -319,7 +319,7 @@ func _on_event_bus_send_all_ecs_ships_updated(
 		ui.hide()
 		add_child(ui)
 		
-		ui.set_content(
+		ui.set_ship_content(
 			ship,
 			StaticFactions.local_player_faction_id
 		)
@@ -382,7 +382,7 @@ func _on_event_bus_send_ecs_ship_appeared(
 	simple_ui.hide()
 	add_child(simple_ui)
 	
-	simple_ui.set_content(
+	simple_ui.set_ship_content(
 		ship,
 		StaticFactions.local_player_faction_id
 	)
@@ -395,7 +395,7 @@ func _on_event_bus_send_ecs_ship_appeared(
 	ui.hide()
 	add_child(ui)
 	
-	ui.set_content(
+	ui.set_ship_content(
 		ship,
 		StaticFactions.local_player_faction_id
 	)

@@ -30,7 +30,10 @@ var texture_rect: TextureRect
 var tile_map_layer: TileMapLayer
 
 @export
-var extra_padding := Vector2(0, 0)
+var extra_padding: Vector2 = Vector2.ZERO
+
+@export
+var update_shader_time: float = 0.1
 
 var target_world_position := Vector2(500, 300)
 
@@ -63,6 +66,13 @@ var current_texture_rid: RID
 var uniform_sets: Array[RID] = []
 var buffer_state: int = 0
 
+var time: float = 0
+var previous_object_count: int = 0
+
+var viewport: Viewport
+var viewport_size: Vector2
+var camera: Camera2D
+
 func _ready() -> void:
 	var current_scene = get_tree().current_scene
 	if current_scene.has_node("EventBus"):
@@ -79,7 +89,12 @@ func _ready() -> void:
 		event_bus.send_local_player_faction_id_changed.connect(
 			_on_event_bus_send_local_player_faction_id_changed
 		)
-		
+	
+	# TODO: react to changes
+	viewport = get_viewport()
+	viewport_size = viewport.get_visible_rect().size
+	camera = get_viewport().get_camera_2d()
+	
 	# Info: get_sceen_aabb was not good
 	var rect = get_scene_aabb(current_scene)
 	print("FOWTextureRect2D rect", rect)
@@ -96,6 +111,10 @@ func _ready() -> void:
 	material.set_shader_parameter(
 		"world_origin",
 		rect.position,
+	)
+	material.set_shader_parameter(
+		"viewport_size",
+		viewport.get_visible_rect().size
 	)
 	_initialize_compute_shader()
 	
@@ -155,16 +174,7 @@ func _exit_tree() -> void:
 	rd.free_rid(pipeline_rid)
 	rd.free_rid(shader_rid)
 
-func _process(_delta: float) -> void:
-	# TODO: could cache it
-	var viewport: Viewport = get_viewport()
-
-	self.material.set_shader_parameter(
-		"viewport_size",
-		viewport.get_visible_rect().size
-	)
-	#print("viewport_size", viewport.get_visible_rect().size)
-
+func _process(delta: float) -> void:
 	# Info:
 	# https://docs.godotengine.org/en/stable/tutorials/2d/2d_transforms.html
 	# Left: more global, right: more precise
@@ -173,8 +183,10 @@ func _process(_delta: float) -> void:
 	# local_pos = get_global_transform().affine_inverse() * canvas_pos
 	# var screen_coord = get_viewport().get_screen_transform() * get_global_transform_with_canvas() * local_pos
 	
-	# TODO: could cache it
-	var camera = get_viewport().get_camera_2d()
+	# FIXME: this can be frame limited
+	# it becomes really weird
+	
+	# TODO: react to changes
 	material.set_shader_parameter(
 		"camera_position",
 		camera.get_screen_center_position()
@@ -184,13 +196,31 @@ func _process(_delta: float) -> void:
 		camera.zoom
 	)
 	
-	var screen_to_world: Transform2D = camera.get_canvas_transform().affine_inverse()
-	material.set_shader_parameter("screen_to_world_origin", screen_to_world.origin)
-	material.set_shader_parameter("screen_to_world_x", screen_to_world.x)
-	material.set_shader_parameter("screen_to_world_y", screen_to_world.y)
+	var screen_to_world: Transform2D = camera\
+		.get_canvas_transform()\
+		.affine_inverse()
+	
+	material.set_shader_parameter(
+		"screen_to_world_origin",
+		screen_to_world.origin
+	)
+	material.set_shader_parameter(
+		"screen_to_world_x",
+		screen_to_world.x
+	)
+	material.set_shader_parameter(
+		"screen_to_world_y",
+		screen_to_world.y
+	)
+	
+	time += delta
+	if time < update_shader_time:
+		return
+	time = 0
 	
 	_refresh_objects_positions()
 	
+	# TOOD: maybe another timer for this
 	#render()
 	render2()
 	
@@ -208,7 +238,7 @@ func render():
 	var groups_x := int(ceil(float(output_width) / 8.0))
 	var groups_y := int(ceil(float(output_height) / 8.0))
 
-	var parameters := make_parameters_bytes()
+	var parameters := create_parameters_bytes()
 
 	rd.compute_list_bind_compute_pipeline(
 		compute_list,
@@ -312,10 +342,10 @@ func render2():
 	#update_texture_for_display()
 
 func dispatch(compute_list: int) -> void:
-	var groups_x := int(ceil(float(output_width) / 8.0))
-	var groups_y := int(ceil(float(output_height) / 8.0))
+	var groups_x: int = int(ceil(float(output_width) / 8.0))
+	var groups_y: int = int(ceil(float(output_height) / 8.0))
 
-	var parameters := make_parameters_bytes()
+	var parameters := create_parameters_bytes()
 	
 	#print("rect %s" % [
 		#map_rect,
@@ -402,6 +432,7 @@ func update_texture_for_display():
 func is_position_explored(world_position: Vector2):
 	# TODO: we could implement this
 	# We're using the physics for now
+	# It's probably a bad idea
 	pass
 
 # Info: there is a fast bit method but: too complicated
@@ -576,6 +607,7 @@ func _refresh_objects_positions():
 		)
 		if c_circular:
 			radius = c_circular.radius
+		
 		objects[i] = Vector4(
 			entity.global_position.x,
 			entity.global_position.y,
@@ -583,16 +615,24 @@ func _refresh_objects_positions():
 			radius,
 		)
 	
-	material.set_shader_parameter("objects", objects)
-	material.set_shader_parameter("object_count", count)
+	material.set_shader_parameter(
+		"objects",
+		objects
+	)
+	if previous_object_count != count:
+		material.set_shader_parameter(
+			"object_count",
+			count
+		)
+		minimap_with_shader_texture_rect.material.set_shader_parameter(
+			"object_count",
+			count
+		)
+		previous_object_count = count
 	
 	minimap_with_shader_texture_rect.material.set_shader_parameter(
 		"objects",
 		objects
-	)
-	minimap_with_shader_texture_rect.material.set_shader_parameter(
-		"object_count",
-		count
 	)
 	
 
@@ -760,7 +800,7 @@ func create_float_texture_data_2(
 		bytes.encode_float(i * 4, initial_value)
 	return bytes
 
-func make_parameters_bytes() -> PackedByteArray:
+func create_parameters_bytes() -> PackedByteArray:
 	var bytes := PackedByteArray()
 
 	bytes.resize(28)

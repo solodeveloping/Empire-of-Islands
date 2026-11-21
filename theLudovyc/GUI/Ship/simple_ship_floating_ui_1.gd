@@ -7,7 +7,9 @@ class_name SimpleShipFloatingUI_1
 
 @onready var health_progress_bar: ProgressBar = $VBoxContainer/HealthProgressBar
 
-func set_content(
+var existing_rel_type: FactionRelationDef.RelationType = FactionRelationDef.RelationType.Undefined
+
+func set_ship_content(
 	entity: Entity,
 	local_player_faction_id: int,
 ):
@@ -46,15 +48,32 @@ func set_content(
 		faction_flag_texture_rect.texture = c_faction.def.nationalities[0].flag_texture
 		faction_flag_texture_rect.tooltip_text = c_faction.def.nationalities[0].name
 	
+	_set_colors(
+		c_faction,
+		local_player_faction_id,
+	)
+	
+	_display_health(entity)
+
+func _set_colors(
+	c_faction: C_Faction,
+	local_player_faction_id: int,
+):
 	var rel = c_faction.get_relationship(
 		local_player_faction_id
 	)
-	
 	# TODO: handle own ships
 	
+	# TODO: move this elsehere (the colors ref)
 	#relationship_label.text = rel.get_relation_type_as_string()
 	var color: Color = Color.WHITE
 	var rel_type = rel.get_relation_type()
+	
+	if existing_rel_type == rel_type:
+		return
+	
+	existing_rel_type = rel_type
+	
 	match rel_type:
 		FactionRelationDef.RelationType.Hostile:
 			color = Color.RED
@@ -67,6 +86,11 @@ func set_content(
 		FactionRelationDef.RelationType.Honored:
 			color = Color.PURPLE
 	
+	# FIXME: there was an issue here
+	# Is it still present?
+	
+	# FIXME: this is destroying the performances
+	
 	name_label.add_theme_color_override(
 		"font_color",
 		color
@@ -75,7 +99,11 @@ func set_content(
 		#"font_color",
 		#color
 	#)
-	
+
+# FIXME: this is duplicated
+func _display_health(
+	entity: Entity,
+):
 	var c_health: C_Health = entity.get_component(
 		C_Health
 	)
@@ -83,5 +111,15 @@ func set_content(
 		# TODO: coult precompute this in C_Health
 		var progress = c_health.current / c_health.maximum * 100
 		health_progress_bar.value = progress
+		
+		health_progress_bar.tooltip_text = "Health: %s/%s" % [
+			c_health.current,
+			c_health.maximum,
+		]
 	else:
+		# TODO: how to handle this? should not be happening
 		health_progress_bar.value = 100
+		health_progress_bar.tooltip_text = "Health: %s/%s" % [
+			"unknown",
+			"unknown",
+		]

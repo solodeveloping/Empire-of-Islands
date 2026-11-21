@@ -26,14 +26,17 @@ var text_font_size: int = 250
 
 @onready var cannon_count_label: Label = $MarginContainer/VBoxContainer/HBoxContainer/CannonCountLabel
 
+var existing_rel_type: FactionRelationDef.RelationType = FactionRelationDef.RelationType.Undefined
+
 func _ready() -> void:
 	print("ShipFloatingUI_1:_ready %s %s" % [
 		name_label.get_theme_font_size("font_size"),
 		get_path(),
 	])
 
-func set_content(
+func set_ship_content(
 	entity: Entity,
+	# FIXME: this is in globals now
 	local_player_faction_id: int,
 ):
 	var c_name: C_Name = entity.get_component(
@@ -55,6 +58,31 @@ func set_content(
 		C_Faction
 	)
 	
+	_display_faction(
+		c_faction,
+	)
+	
+	_set_colors(
+		c_faction,
+		local_player_faction_id,
+	)
+	
+	_display_health(entity)
+	
+	_display_pop(entity)
+	
+	# TODO: handle space and weight
+	
+	_display_storage(entity)
+	
+	_display_movement(entity)
+	
+	# TODO: cannons
+	cannon_count_label.text = "0"
+
+func _display_faction(
+	c_faction: C_Faction
+):
 	# TODO: handle no name?
 	faction_name_label.text = c_faction.def.faction_name
 	
@@ -69,16 +97,26 @@ func set_content(
 		faction_flag_texture_rect.texture = c_faction.def.nationalities[0].flag_texture
 		faction_flag_texture_rect.tooltip_text = c_faction.def.nationalities[0].name
 	
+
+func _set_colors(
+	c_faction: C_Faction,
+	local_player_faction_id: int,
+):
 	var rel = c_faction.get_relationship(
 		local_player_faction_id
 	)
-	
 	# TODO: handle own ships
 	
 	# TODO: move this elsehere (the colors ref)
 	#relationship_label.text = rel.get_relation_type_as_string()
 	var color: Color = Color.WHITE
 	var rel_type = rel.get_relation_type()
+	
+	if existing_rel_type == rel_type:
+		return
+	
+	existing_rel_type = rel_type
+	
 	match rel_type:
 		FactionRelationDef.RelationType.Hostile:
 			color = Color.RED
@@ -93,6 +131,10 @@ func set_content(
 	
 	# FIXME: there was an issue here
 	# Is it still present?
+	
+	# FIXME: this is destroying the performances
+	# open issue
+	
 	name_label.add_theme_color_override(
 		"font_color",
 		color
@@ -101,7 +143,10 @@ func set_content(
 		"font_color",
 		color
 	)
-	
+
+func _display_health(
+	entity: Entity,
+):
 	var c_health: C_Health = entity.get_component(
 		C_Health
 	)
@@ -121,7 +166,10 @@ func set_content(
 			"unknown",
 			"unknown",
 		]
-	
+
+func _display_pop(
+	entity: Entity,
+):
 	var c_pop: C_ShipPopulation = entity.get_component(
 		C_ShipPopulation
 	)
@@ -131,9 +179,10 @@ func set_content(
 		]
 	else:
 		passenger_label.text = "0"
-	
-	# TODO: handle space and weight
-	
+
+func _display_storage(
+	entity: Entity,
+):
 	var c_storage: C_CargoStorage = entity.get_component(
 		C_CargoStorage
 	)
@@ -148,7 +197,10 @@ func set_content(
 	else:
 		current_storage_label.text = "0"
 		gold_label.text = "0"
-	
+
+func _display_movement(
+	entity: Entity,
+):
 	var c_movement: C_Movement = entity.get_component(
 		C_Movement
 	)
@@ -158,10 +210,6 @@ func set_content(
 		]
 	else:
 		speed_label.text = "1"
-	
-	# TODO: cannons
-	cannon_count_label.text = "0"
-	
 
 func _change_text_font_sizes():
 	name_label.add_theme_font_size_override(

@@ -489,7 +489,7 @@ func initialize_ecs():
 			trade
 		)
 	if main_square_trades.is_empty() \
-		or main_square_trades.size() != resource_list_definition.list.size():
+		or main_square_trades.size() != resource_list_definition.list.size() - 1:
 			printerr("main_square_trades.size() is bad %s %s" % [
 				main_square_trades.size(),
 				resource_list_definition.list.size(),

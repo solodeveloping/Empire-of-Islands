@@ -1153,6 +1153,7 @@ metadata/_custom_type_script = "uid://db6vw0iasnipd"
 
 [node name="ShipProductionSystem" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1732502028]
 script = ExtResource("43_if4nj")
+group = &"gameplay"
 metadata/_custom_type_script = "uid://cu1070lg1oph8"
 
 [node name="PaySystem" type="Node" parent="ECS/World/Systems/gameplay" unique_id=1628573881]
@@ -1270,6 +1271,7 @@ metadata/_custom_type_script = "uid://cr8q6muvwhowx"
 
 [node name="CharacterBody2DMovementSystem" type="Node" parent="ECS/World/Systems/physics" unique_id=997590905]
 script = ExtResource("64_xj5m0")
+group = &"physics"
 metadata/_custom_type_script = "uid://dmngn2gni6b6"
 
 [node name="SpatialBinningSystem" type="Node" parent="ECS/World/Systems/physics" unique_id=308076098]
@@ -1506,6 +1508,7 @@ texture = SubResource("GradientTexture2D_sfkqh")
 script = ExtResource("102_x4ui3")
 texture_rect = NodePath("../ComputeShaderPreviewTextureRect")
 tile_map_layer = NodePath("../../ZSorter/TileMap/Ocean")
+update_shader_time = 0.01
 
 [node name="ComputeShaderPreviewTextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1959747018]
 visible = false
