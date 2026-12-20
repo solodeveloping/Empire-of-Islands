@@ -4,6 +4,8 @@ class_name AutoSellBuyMarketUI
 # TODO: find a way to actually hide consistently
 # when clicking elsewhere
 
+# TODO: save for next game
+
 const RESOURCE_TRADING_ITEM_UI = preload("uid://caesee1t2e4as")
 
 @onready var trade_list_container: VBoxContainer = $VBoxContainer/ScrollContainer/TradeListContainer

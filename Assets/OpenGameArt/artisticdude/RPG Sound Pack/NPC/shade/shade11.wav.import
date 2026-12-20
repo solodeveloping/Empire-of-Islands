@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ca2nal55gnmrk"
+path="res://.godot/imported/shade11.wav-d36a93bd064bc449a4f652760cf3dff8.sample"
+
+[deps]
+
+source_file="res://Assets/OpenGameArt/artisticdude/RPG Sound Pack/NPC/shade/shade11.wav"
+dest_files=["res://.godot/imported/shade11.wav-d36a93bd064bc449a4f652760cf3dff8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

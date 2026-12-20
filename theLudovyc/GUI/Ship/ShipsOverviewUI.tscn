@@ -89,6 +89,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 texture_normal = ExtResource("4_3p6r7")
 texture_pressed = ExtResource("5_t0qkq")
+texture_hover = ExtResource("5_t0qkq")
 
 [connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/AllCheckButton" to="." method="_on_AllCheckButton_button_up"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer2/HBoxContainer/SailorsCheckButton" to="." method="_on_SailorsCheckButton_button_up"]

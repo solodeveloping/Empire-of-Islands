@@ -18,6 +18,7 @@ enum WidgetMenus {
 	Ship3D,
 	Animal3D,
 	BuildingShip,
+	Unit2D,
 }
 
 @onready var widget := %Widget
@@ -57,9 +58,13 @@ var animal_container_ui_3d: AnimalContainerUI3D = $AnimalContainer_UI_3D
 @onready
 var building_ship_container: BuildingShipContainerUI = $BuildingShipContainer
 
+@onready var unit_detail_container_2d_ui: UnitDetailContainer2D_UI = $UnitDetailContainer2D_UI
+
 @onready var build_position_rotation_ui: BuildPositionRotationUI = $"../../../../BuildPositionRotationUi"
 
 @onready var plant_bed_ui: PlantBedUI = $"../../../../PlantBedUi"
+
+@onready var skill_bar_ui_1: SkillBarUI_1 = $"../../../../SkillBarUi1"
 
 @onready var market_ui: MarketUI = %MarketUI
 
@@ -71,8 +76,14 @@ var building_ship_container: BuildingShipContainerUI = $BuildingShipContainer
 
 @onready var ships_overview_ui: ShipsOverviewUI = $"../../../../ShipsOverviewUi"
 
+@onready var diplomacy_overview_ui: DiplomacyOverviewUI = $"../../../../DiplomacyOverviewUi"
+
+@onready var unit_inventory_ui: MarginContainer = $"../../../../UnitInventoryUi"
+
 @onready var zoom_in_menu_button: TextureButton = $"../../../ZoomInMenuButton"
 @onready var zoom_out_menu_button: TextureButton = $"../../../ZoomOutMenuButton"
+
+# TODO: open issue: auto-complete with own properties first
 
 @onready
 var middle_screen_uis: Array[Control] = [
@@ -81,12 +92,19 @@ var middle_screen_uis: Array[Control] = [
 	population_overview_ui,
 	buildings_overview_ui,
 	ships_overview_ui,
+	diplomacy_overview_ui,
+	unit_inventory_ui,
 ]
 @onready
 var below_map_uis: Array[Control] = [
 	tooltip,
 	building_tier_button_container,
 	building_ship_button_container,
+]
+@onready
+var bottom_uis: Array[Control] = [
+	plant_bed_ui,
+	skill_bar_ui_1,
 ]
 
 var event_bus: EventBus
@@ -139,6 +157,13 @@ func _ready():
 		)
 		event_bus.send_unit_3D_deselected.connect(
 			_on_receive_unit_3D_deselected
+		)
+		
+		event_bus.send_unit_2D_selected.connect(
+			_on_receive_unit_2D_selected
+		)
+		event_bus.send_unit_2D_deselected.connect(
+			_on_receive_unit_2D_deselected
 		)
 		
 		# TODO: replace properly?
@@ -297,9 +322,6 @@ func _on_MarketMenuButton_pressed():
 		on_MenuButton_pressed(WidgetMenus.Market)
 
 		if bottom_container.visible:
-			if event_bus != null:
-				event_bus.ask_select_warehouse.emit()
-
 			tooltip.visible = true
 
 			tooltip.set_money_production_rate_info()
@@ -521,7 +543,7 @@ func _on_receive_building_3D_deselected(building: Entity):
 
 # Info: this is called when the user select an unit on the map
 func _on_receive_unit_3D_selected(unit: Entity):
-	print("_on_receive_building_3D_selected")
+	print("_on_receive_unit_3D_selected")
 	bottom_container.set_menu_visibility(true)
 
 	if current_tab != WidgetMenus.Unit3D:
@@ -538,16 +560,43 @@ func _on_receive_unit_3D_selected(unit: Entity):
 func _on_receive_unit_3D_deselected(_unit: Entity):
 	print("_on_receive_unit_3D_deselected")
 	bottom_container.set_menu_visibility(false)
+	hide_controls_below_map_except(
+		null
+	)
+
+# Info: this is called when the user select an unit on the map
+func _on_receive_unit_2D_selected(unit: Entity):
+	print("_on_receive_unit_2D_selected")
+	bottom_container.set_menu_visibility(true)
 	
-	if tooltip.visible:
-		tooltip.visible = false
-		
-	if building_tier_button_container.visible:
-		building_tier_button_container.hide()
+	hide_controls_below_map_except(
+		null
+	)
+	hide_bottom_controls_except(
+		null
+	)
+
+	if current_tab != WidgetMenus.Unit2D:
+		current_tab = WidgetMenus.Unit2D
+
+	unit_detail_container_2d_ui.update_infos(unit)
+	
+	skill_bar_ui_1.show()
+	
+
+func _on_receive_unit_2D_deselected(_unit: Entity):
+	print("_on_receive_unit_3D_deselected")
+	bottom_container.set_menu_visibility(false)
+	hide_controls_below_map_except(
+		null
+	)
+	hide_bottom_controls_except(
+		null
+	)
 
 # Info: this is called when the user select an ship on the map
 func _on_receive_ship_3D_selected(unit: Entity):
-	print("_on_receive_building_3D_selected")
+	print("_on_receive_ship_3D_selected")
 	bottom_container.set_menu_visibility(true)
 
 	if current_tab != WidgetMenus.Ship3D:
@@ -637,19 +686,9 @@ func _on_mouse_entered_building(building_id: Buildings.Ids):
 		# FIX%E: we are modifying the array
 		# It's duplicated in the method
 		# what would be the best?
-		var costs = the_buildings_cost.get_building_costs(building_id)
-		for cost: Array in costs:
-			var has_resource: bool = false
-			if cost[0] == Resources.Types.Gold:
-				has_resource = cost[1] <= c_faction.gold_count
-			else:
-				has_resource = the_storage.has_at_least(
-					cost[0],
-					cost[1]
-				)
-			cost.push_back(
-				has_resource
-			)
+		var costs = the_buildings_cost.get_building_costs_with_availability(
+			building_id
+		)
 		
 		# TODO: hard coding the names and all that is not good
 		var building_name = Buildings.get_building_name(building_id)
@@ -856,6 +895,23 @@ func _on_ShipsOverviewMenuButton_button_up() -> void:
 	ships_overview_ui.generate_table()
 	ships_overview_ui.show()
 
+func _on_DiplomacyButton_button_up() -> void:
+	if diplomacy_overview_ui.visible:
+		diplomacy_overview_ui.hide()
+		return
+	
+	# hide controls below map
+	hide_controls_below_map_except(null)
+	
+	# hide middle screen uis
+	hide_middle_screen_uis_except(
+		ships_overview_ui
+	)
+	
+	diplomacy_overview_ui.show_tab(0)
+	diplomacy_overview_ui.show()
+	
+
 func hide_middle_screen_uis_except(
 	exception: Control,
 ):
@@ -868,6 +924,14 @@ func hide_controls_below_map_except(
 	exception: Control,
 ):
 	for node: Control in below_map_uis:
+		if node == exception:
+			continue
+		node.hide()
+		
+func hide_bottom_controls_except(
+	exception: Control,
+):
+	for node: Control in bottom_uis:
 		if node == exception:
 			continue
 		node.hide()

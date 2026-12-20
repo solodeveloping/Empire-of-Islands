@@ -45,6 +45,7 @@ var is_zoom_out_enabled: bool = true
 
 var minimap_center: Vector2 = Vector2.ZERO
 
+var is_enabled: bool = true
 var time: float = 0
 var refresh_time: float = 0.25
 
@@ -69,6 +70,7 @@ func _ready() -> void:
 			_on_event_bus_ask_minimap_zoom_out
 		)
 	
+func initialize():
 	# This is the used rect of the tile_map_layer
 	var used_rect: Rect2i = tile_map_layer.get_used_rect()
 	if used_rect.size == Vector2i.ZERO:
@@ -292,11 +294,16 @@ func _on_event_bus_ask_minimap_zoom_out_for_shader():
 	reposition()
 
 func _physics_process(delta: float) -> void:
-	#return
+	if !is_enabled:
+		return
 	time += delta
 	if time < refresh_time:
 		return
 	time = 0
+	
+	print("StaticMinimapSystem2D:_physics_process %s" % [
+		Engine.get_frames_drawn(),
+	])
 	
 	reposition()
 

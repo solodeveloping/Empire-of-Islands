@@ -1,15 +1,9 @@
 extends Node
+class_name TheBuilder
 
 const Building_2D_Scene = preload("res://theLudovyc/Building/Building2D.tscn")
 
 var warehouse: Building2D
-
-@onready var node_buildings:Node = %Buildings
-@onready var node_buildings_preview:Node = %BuildingsPreview
-
-@onready var tilemap:TileMap = %TileMap
-# TODO: find a way to make it not relative
-@onready var ground_layer: TileMapLayer = $"../../ZSorter/TileMap/GroundLayer"
 
 @onready var event_bus: EventBus = %EventBus
 @onready var the_storage: TheStorage = %TheStorage
@@ -17,6 +11,10 @@ var warehouse: Building2D
 @onready var the_bank: TheBank = %TheBank
 @onready var the_factory: TheFactory = %TheFactory
 
+var node_buildings: Node2D
+var node_buildings_preview: Node2D
+var tilemap: MyTileMap
+var ground_layer: TileMapLayer
 
 var buildings_count = {
 	Buildings.Ids.Lumberjack: 0,
@@ -36,6 +34,12 @@ func instantiate_building(building_id: Buildings.Ids) -> Building2D:
 	
 	instance.building_id = building_id
 	
+	if node_buildings_preview.get_child_count() > 0:
+		push_warning("node_buildings.get_child_count() > 0%s" % [
+			node_buildings_preview.get_child_count(),
+		])
+		NodeUtils.remove_all_children(node_buildings_preview)
+	
 	node_buildings_preview.add_child(instance)
 	
 	# Info: we do this here because it triggers something
@@ -44,7 +48,10 @@ func instantiate_building(building_id: Buildings.Ids) -> Building2D:
 	
 	return instance
 	
-func build(building_id: Buildings.Ids, pos: Vector2) -> Building2D:
+func build(
+	building_id: Buildings.Ids,
+	pos: Vector2
+) -> Building2D:
 	var building = instantiate_building(building_id)
 	
 	if building == null:
@@ -79,10 +86,14 @@ func conclude_building_construction(
 	else:
 		buildings_count[building.building_id] += 1
 	
-	var limit = Buildings.get_max_count(building.building_id)
-	if limit != -1:
-		if buildings_count[building.building_id] >= limit:
-			event_bus.send_building_limit_updated.emit(building.building_id, true)
+	if Global.use_building_limits:
+		var limit = Buildings.get_max_count(building.building_id)
+		if limit != -1:
+			if buildings_count[building.building_id] >= limit:
+				event_bus.send_building_limit_updated.emit(
+					building.building_id,
+					true
+				)
 	
 	# FIXME: something better
 	# Info: we are calling the same method for ECS
@@ -92,29 +103,44 @@ func conclude_building_construction(
 			building.building_id
 		)
 	
-	var range_ = Buildings.get_dependency_max_range(building.building_id)
-	if range_ != -1:
-		var deps = Buildings.get_building_dependencies(building.building_id)
-		var dependencies = get_building_dependencies(
-			building,
-			range_,
-			deps
+	if !Global.use_ecs:
+		var range_: int = Buildings.get_dependency_max_range(
+			building.building_id
 		)
-		for dep in dependencies:
-			if dep.is_active == false:
-				var tile_center = tilemap.ground_layer.local_to_map(tilemap.ground_layer.to_local(dep.global_position))
-				var top_left_tile = tilemap.entityStatic_get_top_left_tile(dep, tile_center)
-				var polygon = tilemap.get_polygon_range_of_building(building, range_)
-				var is_in_range = tilemap.is_in_range_of_polygon(
-					dep, polygon, top_left_tile
-				)
-				if is_in_range:
-					dep.hide_production_stoppped_indicator()
-					the_factory.add_workers(
-						Buildings.get_population_type(dep.building_id),
-						Buildings.get_produce_resource(dep.building_id),
-						Buildings.get_max_workers(dep.building_id)
+		if range_ != -1:
+			var deps = Buildings.get_building_dependencies(
+				building.building_id
+			)
+			var dependencies: Array[Building2D] = get_building_dependencies(
+				building,
+				range_,
+				deps
+			)
+			for dep in dependencies:
+				if dep.is_active == false:
+					var tile_center = tilemap.ground_layer.local_to_map(
+						tilemap.ground_layer.to_local(dep.global_position)
 					)
+					var top_left_tile = tilemap.entityStatic_get_top_left_tile(
+						dep,
+						tile_center
+					)
+					var polygon: Array[Vector2i] = tilemap.get_polygon_range_of_building(
+						building,
+						range_
+					)
+					var is_in_range = tilemap.is_in_range_of_polygon(
+						dep,
+						polygon,
+						top_left_tile
+					)
+					if is_in_range:
+						dep.hide_production_stoppped_indicator()
+						the_factory.add_workers(
+							Buildings.get_population_type(dep.building_id),
+							Buildings.get_produce_resource(dep.building_id),
+							Buildings.get_max_workers(dep.building_id)
+						)
 					
 	if building.building_id == Buildings.Ids.Warehouse:
 		warehouse = building

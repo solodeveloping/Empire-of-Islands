@@ -31,3 +31,11 @@ func _init(
 			)
 	else:
 		present_workers = present_workers_
+
+func get_total_worker_count() -> int:
+	var result = 0
+	
+	for worker_quantity: WorkerQuantity in workers.values():
+		result += worker_quantity.worker_count
+	
+	return result

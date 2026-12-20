@@ -42,16 +42,18 @@ func verify_aggro(
 		return
 	update_aggros_time = update_aggros_time_limit
 	
+	#print("verify_aggro")
+	
 	for i in entities.size():
 		var entity: Entity = entities[i]
 		if !("entities_in_aggro_range" in entity):
 			printerr("!entities_in_aggro_range in entity")
 			continue
 		
-		var entities_in_aggro_range: Dictionary[String, Entity] = entity.entities_in_aggro_range
+		var entities_in_aggro_range: Dictionary[int, Entity] = entity.entities_in_aggro_range
 		
 		if entities_in_aggro_range.is_empty():
-			print("no entities in aggro range")
+			#print("no entities in aggro range")
 			continue
 		
 		# FIXME: should we do the checks here?
@@ -94,6 +96,7 @@ func verify_aggro(
 				# could be at beginning
 				continue
 			
+			# FIXME: could cache all of this with a component maybe
 			var target_c_faction: C_Faction = target_r_faction.target.get_component(
 				C_Faction
 			)
@@ -107,6 +110,7 @@ func verify_aggro(
 				#])
 				continue
 			
+			# TODO: option to require official war
 			# TODO: aggressive units could have different stuff
 			var relation: FactionRelationDef = c_faction.relationships[target_c_faction.faction_id]
 			if relation.get_relation_type() != FactionRelationDef.RelationType.Hostile:
@@ -165,16 +169,28 @@ func verify_aggro(
 		# Info: this does not refresh
 		# And it will continue to next path
 		
+		# FIXME: not good? 2D/3D
 		if entity.has_component(C_NavigationDestination):
 			var c_dest: C_NavigationDestination = entity.get_component(
 				C_NavigationDestination
 			)
 			c_dest.target = closest.global_position
-		else:
-			cmd.add_component(
-				entity,
-				C_NavigationDestination.new(closest.global_position)
+		elif entity.has_component(C_NavigationDestination2D):
+			var c_dest: C_NavigationDestination2D = entity.get_component(
+				C_NavigationDestination2D
 			)
+			c_dest.target = closest.global_position
+		else:
+			if entity.has_component(C_Transform):
+				cmd.add_component(
+					entity,
+					C_NavigationDestination.new(closest.global_position)
+				)
+			elif entity.has_component(C_Transform2D):
+				cmd.add_component(
+					entity,
+					C_NavigationDestination2D.new(closest.global_position)
+				)
 		
 		if entity.has_component(C_CanDeAggro):
 			#print("entity has C_CanDeAggro")
@@ -189,11 +205,24 @@ func verify_aggro(
 				c_compute.distance_travelled = 0
 				c_compute.time_travelled = 0
 				c_compute.original_position = entity.global_position
-			else:
-				cmd.add_component(
-					entity,
-					C_ComputeDeAggro.new(entity.global_position)
+			elif entity.has_component(C_ComputeDeAggro2D):
+				var c_compute: C_ComputeDeAggro2D = entity.get_component(
+					C_ComputeDeAggro2D
 				)
+				c_compute.distance_travelled = 0
+				c_compute.time_travelled = 0
+				c_compute.original_position = entity.global_position
+			else:
+				if entity.has_component(C_Transform):
+					cmd.add_component(
+						entity,
+						C_ComputeDeAggro.new(entity.global_position)
+					)
+				elif entity.has_component(C_Transform2D):
+					cmd.add_component(
+						entity,
+						C_ComputeDeAggro2D.new(entity.global_position)
+					)
 		else:
 			print("entity does not have deaggro")
 		

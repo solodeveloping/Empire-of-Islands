@@ -103,6 +103,10 @@ const datas = {
 		Datas.Name: &"Gold", 
 		Datas.Type: Types.Gold,
 	},
+	Types.Tools: {
+		Datas.Name: &"Tools", 
+		Datas.Type: Types.Tools,
+	},
 	Types.GameMeat:
 	{
 		Datas.Name: &"Game meat",
@@ -337,6 +341,7 @@ static func add_cost_to_rich_text_label(
 	rtl: RichTextLabel,
 	# type, cost, has_it
 	building_cost: Array,
+	use_green_orange: bool = false
 ):
 	for i in range(building_cost.size()):
 		var cost = building_cost[i]
@@ -344,10 +349,49 @@ static func add_cost_to_rich_text_label(
 		if i > 0:
 			rtl.add_text(" / ")
 		
+		var color_str = ""
+		if use_green_orange:
+			color_str = "green"
+			if cost[1] < 0:
+				color_str = "Peru"
+		
 		if cost[2] == false:
 			rtl.append_text("[color=red]" + \
 				str(cost[1]) + "[/color] ")
 		else:
-			rtl.add_text(str(cost[1]) + " ")
+			if color_str.is_empty():
+				rtl.add_text(str(cost[1]) + " ")
+			else:
+				rtl.append_text("[color=" + color_str + "]" + \
+					Helper.get_string_from_signed_int(cost[1]) + "[/color] ")
 		rtl.add_image(Resources.Icons[cost[0]], 20)
+	
+static func add_cost_to_rich_text_label2(
+	rtl: RichTextLabel,
+	# type, cost, has_it
+	building_cost: Array[CostAndAvailability],
+	use_green_orange: bool = false
+):
+	for i in range(building_cost.size()):
+		var cost: CostAndAvailability = building_cost[i]
+
+		if i > 0:
+			rtl.add_text(" / ")
+		
+		var color_str = ""
+		if use_green_orange:
+			color_str = "green"
+			if cost.cost < 0:
+				color_str = "Peru"
+		
+		if cost.has_enough == false:
+			rtl.append_text("[color=red]" + \
+				str(cost.cost) + "[/color] ")
+		else:
+			if color_str.is_empty():
+				rtl.add_text(str(cost.cost) + " ")
+			else:
+				rtl.append_text("[color=" + color_str + "]" + \
+					Helper.get_string_from_signed_int(cost.cost) + "[/color] ")
+		rtl.add_image(Resources.Icons[cost.resource_id], 20)
 	

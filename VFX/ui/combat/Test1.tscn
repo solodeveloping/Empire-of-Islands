@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnan3j1rfctfu"]
+
+[ext_resource type="PackedScene" uid="uid://3u0ylcoiu1r7" path="res://VFX/ui/combat/SkillWithCooldown1.tscn" id="1_5phe4"]
+
+[node name="Test1" type="Control" unique_id=180511684]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SkillWithCooldown1" parent="." unique_id=416721817 instance=ExtResource("1_5phe4")]
+layout_mode = 0
+
+[node name="SkillWithCooldown2" parent="." unique_id=1260738026 instance=ExtResource("1_5phe4")]
+instance_shader_parameters/progress = 0.6800000323
+layout_mode = 0
+offset_left = 38.0
+offset_right = 70.0
+offset_bottom = 32.0

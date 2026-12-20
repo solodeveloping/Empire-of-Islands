@@ -1,6 +1,8 @@
 extends Component
 class_name C_Nationality
 
+# FIXME: are we still using this?
+
 @export
 var nationality: Nationality
 

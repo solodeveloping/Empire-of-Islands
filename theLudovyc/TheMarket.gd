@@ -1,4 +1,5 @@
 extends Node
+class_name TheMarket
 
 @onready var the_storage: TheStorage = %TheStorage
 @onready var the_bank: TheBank = %TheBank

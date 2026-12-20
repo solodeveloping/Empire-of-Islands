@@ -291,12 +291,18 @@ extends Node
 #var faction := 1
 var map: PackedScene
 var use_ecs: bool = true
+var use_building_limits: bool = false
 var local_player_faction: Faction_ECS
 var local_player_c_faction: C_Faction
 var local_player_storage: GMSimpleStorage
+var faction_entities: Array[Entity] = []
 var ship_definitions: Array[GE_TravellingShipDefinition] = []
+var building_list_definition: BuildingListDefinition
 
 var is_gameplay_paused: bool = false
+
+var score_victory_enabled: bool = true
+var score_victory_threshold: int = 10_000
 
 #var ai_players := 0 # default should be 3 once AI is functional
 #var resource_density := 1.0
@@ -308,6 +314,9 @@ var is_gameplay_paused: bool = false
 #var PlayerStart: Node3D = null
 
 var physics_visible_entity_layers_2d: int = 0
+var physics_units_layers_2d: int = 0
+
+var selected_entity: Entity
 
 #@warning_ignore("unused_private_class_variable")
 #var _warning := false # DEBUG

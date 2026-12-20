@@ -5,6 +5,16 @@ class_name EventBus
 # notify UI -> MODEL
 # send MODEL -> UI
 
+static var EVENT_BUS_ID: String = "%EventBus"
+
+## Use it like this:
+## EventBus.get_event_bus_from_current_scene(
+##   self
+## )
+static func get_event_bus_from_current_scene(node: Node) -> EventBus:
+	var current_scene = node.get_tree().current_scene
+	return current_scene.get_node_or_null(EVENT_BUS_ID)
+
 ## SETTINGS
 @warning_ignore_start("unused_signal")
 signal send_use_ecs_changed(use_ecs: bool)
@@ -39,7 +49,6 @@ signal ask_change_ground_bed_resource_id(
 )
 
 signal ask_deselect_building
-signal ask_select_warehouse
 
 signal ask_demolish_current_building
 signal send_current_building_demolished
@@ -52,6 +61,8 @@ signal ask_rotate_building_right(new_value: float, change: float)
 signal ask_rotate_building(new_value: float)
 signal ask_enable_snap_to_objects()
 signal ask_disable_snap_to_objects()
+
+signal ask_plant_trees_around_selected_building()
 
 ## NATURAL RESOURCE
 signal send_natural_resource_selected(natural_resource)
@@ -66,6 +77,9 @@ signal worker_capacities_updated(available_worker_capacities_amount)
 
 signal send_unit_3D_selected(unit: Entity)
 signal send_unit_3D_deselected(unit: Entity)
+
+signal send_unit_2D_selected(unit: Entity)
+signal send_unit_2D_deselected(unit: Entity)
 
 # FIXME: should it be the same as unit?
 signal send_ship_3D_selected(unit: Entity)
@@ -124,7 +138,7 @@ signal notify_bought_resource(
 ## CITY
 signal send_city_name_changed(new_city_name)
 
-# FACTION
+## FACTION
 signal send_local_player_faction_id_changed(
 	local_player_faction_id: int,
 )
@@ -197,6 +211,11 @@ signal send_visible_entity_removed(entity: Entity)
 
 ## SELECTION
 signal send_selection_changed(node)
+signal send_selected_entity_data_changed(entity: Entity)
+signal send_selected_entity_auto_attack_in_cooldown(
+	entity: Entity,
+	c_attack: C_Attack,
+)
 
 ## MISC
 signal send_mouse_over_object_changed(

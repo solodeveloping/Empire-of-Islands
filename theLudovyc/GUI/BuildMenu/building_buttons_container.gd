@@ -80,8 +80,8 @@ func update_ui():
 	pass
 
 func _on_event_bus_send_resource_updated(
-	resource_type: int,
-	resource_amount: int,
+	_resource_type: int,
+	_resource_amount: int,
 ):
 	tier_1_building_buttons_container.update_buttons()
 	tier_2_building_buttons_container.update_buttons()

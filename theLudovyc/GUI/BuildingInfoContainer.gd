@@ -1,6 +1,9 @@
 extends TabContainer
 class_name BuildingInfoContainer
 
+# Info: this does not have an UI currently
+# It's inside the UI of [BuildingContainer]
+
 @onready var building_residential_container: BuildingResidentialContainer = $BuildingResidentialContainer
 
 @onready var building_producing_container: BuildingProducingContainer = $BuildingProducingContainer

@@ -38,5 +38,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 texture_normal = ExtResource("5_u56nb")
 texture_pressed = ExtResource("6_blg38")
+texture_hover = ExtResource("6_blg38")
 
 [connection signal="button_up" from="CloseTextureButton" to="." method="_on_CloseTextureButton_button_up"]

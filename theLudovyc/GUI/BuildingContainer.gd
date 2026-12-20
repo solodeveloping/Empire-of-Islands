@@ -1,15 +1,15 @@
 extends VBoxContainer
+class_name BuildingContainer
 
 @onready var name_label = $HBoxContainer/NameLabel
 
 @onready var building_info_container: BuildingInfoContainer = $BuildingInfoContainer
 
-@onready var event_bus: EventBus
-
 @onready var confirmation_dialog := %ConfirmationDialog
 
 const confirmation_text = "Are you sure you want to demolish this building?"
 
+var event_bus: EventBus
 
 func _ready():
 	event_bus = get_tree().current_scene.get_node_or_null("EventBus")

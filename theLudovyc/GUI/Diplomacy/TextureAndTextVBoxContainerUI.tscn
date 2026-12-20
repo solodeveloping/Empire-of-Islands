@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bde6kd2wpyg0h"]
+
+[ext_resource type="Texture2D" uid="uid://bvj1vmbiadc85" path="res://Assets/Openclipart/SpainFlag.svg" id="1_2ng1q"]
+[ext_resource type="Script" uid="uid://cn7s00lrqi86f" path="res://theLudovyc/GUI/Diplomacy/texture_and_text_v_box_container_ui.gd" id="1_lvyl0"]
+[ext_resource type="FontFile" uid="uid://c7mf5eos0ogry" path="res://Art/Fonts/LinLibertineB.ttf" id="2_lvyl0"]
+
+[node name="TextureAndTextVBoxContainerUi" type="VBoxContainer" unique_id=2101368850]
+script = ExtResource("1_lvyl0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=784494391]
+custom_minimum_size = Vector2(0, 20)
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_2ng1q")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="." unique_id=1689103949]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_lvyl0")
+text = "United Kingdom"
+horizontal_alignment = 1

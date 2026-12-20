@@ -16,6 +16,8 @@ var ships_dict: Dictionary[int, Entity] = {}
 var simple_uis: Dictionary[int, SimpleShipFloatingUI_1] = {}
 var uis: Dictionary[int, ShipFloatingUI_1] = {}
 
+var tick_update_time_ms_ui: int = 5000
+
 # TODO: handle faction != local faction
 
 func _ready() -> void:
@@ -259,14 +261,25 @@ func process_2D():
 			#get_viewport().get_canvas_transform(),
 		#])
 		
-		simple_ui.set_ship_content(
-			ship,
-			StaticFactions.local_player_faction_id,
-		)
-		ui.set_ship_content(
-			ship,
-			StaticFactions.local_player_faction_id,
-		)
+		var must_update_ui: bool = false
+		if ship.last_ui_refresh_tick_ms == 0:
+			must_update_ui = true
+			ship.last_ui_refresh_tick_ms = Time.get_ticks_msec()
+		if ship.last_ui_refresh_tick_ms + tick_update_time_ms_ui < Time.get_ticks_msec():
+			must_update_ui = true
+			ship.last_ui_refresh_tick_ms = Time.get_ticks_msec()
+		
+		if ship.data_changed_for_ui_overview or must_update_ui:
+			ship.data_changed_for_ui_overview = false
+			# TODO: something in there slow down the process
+			simple_ui.set_ship_content(
+				ship,
+				StaticFactions.local_player_faction_id,
+			)
+			ui.set_ship_content(
+				ship,
+				StaticFactions.local_player_faction_id,
+			)
 		
 		#var size_ = ui.size
 		

@@ -70,6 +70,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="BuildingProducingContainer" parent="BuildingInfoContainer" unique_id=1330785346 instance=ExtResource("8_dxrau")]
+visible = false
 layout_mode = 2
 
 [connection signal="pressed" from="HBoxContainer/DeleteButton" to="." method="_on_DeleteButton_pressed"]

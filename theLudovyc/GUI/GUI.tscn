@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://b8ks32vn2erej" path="res://Art/Image/Gui/Background/Widgets/tooltip_bg_top.png" id="17_lxyjn"]
 [ext_resource type="Script" uid="uid://dsx3fu508btra" path="res://theLudovyc/GUI/LabelPopulation.gd" id="17_v0ai2"]
 [ext_resource type="Script" uid="uid://vsr4im15elfs" path="res://theLudovyc/GUI/Tooltip.gd" id="18_divjp"]
+[ext_resource type="PackedScene" uid="uid://cukg56r8cuun3" path="res://theLudovyc/GUI/Unit/UnitDetailContainer2D_UI.tscn" id="18_imktq"]
 [ext_resource type="Script" uid="uid://bnsoappa76p8w" path="res://theLudovyc/GUI/LabelWorkers.gd" id="18_xklsp"]
 [ext_resource type="Texture2D" uid="uid://dx6qmely0bq45" path="res://Art/Image/Gui/Background/Widgets/tooltip_bg.png" id="18_yoese"]
 [ext_resource type="Texture2D" uid="uid://8immr7brv8eb" path="res://Art/Image/Gui/Background/Widgets/tooltip_bg_middle.png" id="19_28qxy"]
@@ -45,6 +46,8 @@
 [ext_resource type="Texture2D" uid="uid://dlvx1pi4iukkc" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/zoom_out_d.png" id="27_3ect8"]
 [ext_resource type="Texture2D" uid="uid://bwlmyx56rckm8" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/zoom_out_h.png" id="28_crdmi"]
 [ext_resource type="Texture2D" uid="uid://cxar5qi2inm5g" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/zoom_out_bw.png" id="29_d771v"]
+[ext_resource type="Texture2D" uid="uid://d2y0jjeqt7ojp" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/diplomacy_d.png" id="30_cdkfo"]
+[ext_resource type="Texture2D" uid="uid://bkrygo8s8bmyi" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/diplomacy_h.png" id="31_hhp4q"]
 [ext_resource type="Script" uid="uid://bnuac7m47joom" path="res://theLudovyc/GUI/RichTextLabelInfo.gd" id="33_hbac4"]
 [ext_resource type="Texture2D" uid="uid://bobnmxfesqmso" path="res://Assets/Kenney/kenney_game-icons/PNG/White/1x/pause.png" id="34_8can7"]
 [ext_resource type="Texture2D" uid="uid://doygjtphv8h2l" path="res://Art/Image/Gui/Icons/TabWidget/BuildMenu/Tier/tier1_d.png" id="37_ktgkj"]
@@ -90,6 +93,9 @@
 [ext_resource type="PackedScene" uid="uid://b44qh47ywu7t4" path="res://theLudovyc/GUI/Buildings/BuildingsOverviewUI.tscn" id="69_0dio3"]
 [ext_resource type="PackedScene" uid="uid://3m1yroforvs8" path="res://theLudovyc/GUI/Ship/ShipsOverviewUI.tscn" id="72_ye3a4"]
 [ext_resource type="PackedScene" uid="uid://bj1b7tpv7r7f2" path="res://theLudovyc/GUI/MainSquare/MainSquareUI.tscn" id="81_yx2ag"]
+[ext_resource type="PackedScene" uid="uid://jyjd7windnt6" path="res://theLudovyc/GUI/Diplomacy/DiplomacyOverviewUI.tscn" id="87_hhp4q"]
+[ext_resource type="PackedScene" uid="uid://37ku62i44gra" path="res://GUI/Unit/UnitInventoryUI.tscn" id="89_dv8w6"]
+[ext_resource type="PackedScene" uid="uid://c1afbk4fhquiw" path="res://GUI/Combat/SkillBarUI_1.tscn" id="95_hvwmq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q0br5"]
 content_margin_left = 20.0
@@ -129,7 +135,7 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.718, 0.647, 0.553, 0.8)
+bg_color = Color(0.4, 0.35666665, 0.3, 0.89411765)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -273,6 +279,11 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 8
 
+[node name="UnitDetailContainer2D_UI" parent="Widget/BottomContainer/PanelContainer/MenuContainer" unique_id=2130819566 instance=ExtResource("18_imktq")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 9
+
 [node name="Bot" type="TextureRect" parent="Widget/BottomContainer" unique_id=1760140408]
 layout_mode = 2
 texture = ExtResource("8_2h6rg")
@@ -346,6 +357,19 @@ tooltip_text = "Market"
 texture_normal = ExtResource("15_t1pbn")
 texture_pressed = ExtResource("16_ebb3u")
 texture_hover = ExtResource("17_kjgte")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="DiplomacyButton" parent="Widget" unique_id=909023371 instance=ExtResource("14_iofba")]
+layout_mode = 1
+offset_left = -72.0
+offset_top = 66.0
+offset_right = -44.0
+offset_bottom = 105.0
+tooltip_text = "Market"
+texture_normal = ExtResource("30_cdkfo")
+texture_pressed = ExtResource("30_cdkfo")
+texture_hover = ExtResource("31_hhp4q")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -750,7 +774,6 @@ texture = ExtResource("14_flxif")
 [node name="MoneyAndResourcesContainer" parent="." unique_id=2106549093 instance=ExtResource("53_rv8fv")]
 
 [node name="RichTextLabelInfo" type="RichTextLabel" parent="." unique_id=321514513]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -762,8 +785,12 @@ offset_right = 30.0
 offset_bottom = 9.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/default_color = Color(0.9890489, 0.9417477, 0.8630707, 1)
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_rfnxl")
 bbcode_enabled = true
+text = "This is the tooltip for the buildings"
 fit_content = true
 autowrap_mode = 0
 script = ExtResource("33_hbac4")
@@ -849,6 +876,7 @@ grow_horizontal = 2
 
 [node name="MainSquareUI" parent="." unique_id=1244662781 instance=ExtResource("81_yx2ag")]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -879,6 +907,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="BuildingsOverviewUi" parent="." unique_id=122690398 instance=ExtResource("69_0dio3")]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -892,6 +921,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ShipsOverviewUi" parent="." unique_id=1383032638 instance=ExtResource("72_ye3a4")]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -901,6 +931,34 @@ offset_left = -355.0
 offset_top = -279.5
 offset_right = 355.0
 offset_bottom = 279.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DiplomacyOverviewUi" parent="." unique_id=25437688 instance=ExtResource("87_hhp4q")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = -184.0
+offset_right = 307.0
+offset_bottom = 184.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="UnitInventoryUi" parent="." unique_id=1739811342 instance=ExtResource("89_dv8w6")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.5
+offset_top = -212.0
+offset_right = 250.5
+offset_bottom = 212.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -979,11 +1037,25 @@ offset_bottom = -106.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="SkillBarUi1" parent="." unique_id=1981893149 instance=ExtResource("95_hvwmq")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -45.0
+offset_right = 16.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 0
+
 [connection signal="pressed" from="Widget/BuildMenuButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_BuildMenuButton_pressed"]
 [connection signal="pressed" from="Widget/PopulationMenuButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_PopulationMenuButton_pressed"]
 [connection signal="pressed" from="Widget/BuildingsOverviewMenuButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_BuildingsOverviewMenuButton_pressed"]
 [connection signal="button_up" from="Widget/ShipsOverviewMenuButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_ShipsOverviewMenuButton_button_up"]
 [connection signal="pressed" from="Widget/MarketMenuButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_MarketMenuButton_pressed"]
+[connection signal="button_up" from="Widget/DiplomacyButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_DiplomacyButton_button_up"]
 [connection signal="pressed" from="Widget/ZoomInMenuButton" to="Widget/BottomContainer/PanelContainer/MenuContainer" method="_on_ZoomInMenuButton_pressed"]
 [connection signal="mouse_entered" from="Widget/PausePlayMenuButton" to="Widget" method="_on_PausePlayMenuButton_mouse_entered"]
 [connection signal="mouse_exited" from="Widget/PausePlayMenuButton" to="Widget" method="_on_PausePlayMenuButton_mouse_exited"]

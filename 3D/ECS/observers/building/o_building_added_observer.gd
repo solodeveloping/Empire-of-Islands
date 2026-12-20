@@ -316,3 +316,32 @@ func _on_generic_building_added(
 	else:
 		push_warning("no faction in data when calling _on_generic_building_added")
 	
+	var c_building: C_Building = entity.get_component(
+		C_Building
+	)
+	if c_building:
+		var def: BuildingDefinition
+		def = Global.building_list_definition.builtin_buildings.get(
+			c_building.building_type
+		)
+		if !def:
+			def = Global.building_list_definition.extra_buildings.get(
+				c_building.building_type
+			)
+		if !def:
+			push_error("c_building.building_type not found" % [
+				c_building.building_type,
+			])
+		var r_faction = entity.get_relationship(
+			Rels.belongs_to_faction
+		)
+		if !r_faction or !r_faction.target:
+			push_error("!r_faction or !r_faction.target")
+		
+		var c_faction: C_Faction = r_faction.target.get_component(
+			C_Faction
+		)
+		c_faction.score += def.on_constructed_score
+		
+	
+	

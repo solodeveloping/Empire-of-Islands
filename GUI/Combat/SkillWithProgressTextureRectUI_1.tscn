@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://btu0nc0tyojds"]
+
+[ext_resource type="Texture2D" uid="uid://d2gm2bw2poas" path="res://Assets/OpenGameArt/Clint Bellanger/powers/sword_auto_attack_atlas_texture_1.tres" id="1_ak4ip"]
+[ext_resource type="Shader" uid="uid://sgchb4p4w1fa" path="res://VFX/ui/combat/top_bottom_progress_shader_1.gdshader" id="1_qqeu1"]
+[ext_resource type="Script" uid="uid://csl1kk28vc1no" path="res://GUI/Combat/skill_with_progress_texture_rect_ui_1.gd" id="3_c3cnc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vskh3"]
+shader = ExtResource("1_qqeu1")
+shader_parameter/saturation = 0.2
+shader_parameter/lightness = 0.4
+
+[node name="SkillWithProgressTextureRectUi1" type="TextureRect" unique_id=1171015072]
+material = SubResource("ShaderMaterial_vskh3")
+instance_shader_parameters/progress = 0.5
+texture = ExtResource("1_ak4ip")
+script = ExtResource("3_c3cnc")

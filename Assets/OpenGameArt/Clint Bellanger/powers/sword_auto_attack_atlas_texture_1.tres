@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://d2gm2bw2poas"]
+
+[ext_resource type="Texture2D" uid="uid://cnibmaxnxi06u" path="res://Assets/OpenGameArt/Clint Bellanger/powers/powers.png" id="1_d3bog"]
+
+[resource]
+atlas = ExtResource("1_d3bog")
+region = Rect2(0, 0, 32, 32)

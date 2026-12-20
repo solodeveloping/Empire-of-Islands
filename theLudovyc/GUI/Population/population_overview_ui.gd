@@ -13,19 +13,21 @@ func _generate_mock_data_table() -> void:
 		"Last name",
 		"Pop type",# sailors, settlers, etc
 		"Job",
+		"Gold",
+		"Details",
 		# Icons: "Icon|image"
 		# Check marks: "Something|check"
 		# progress bar: "Something|p"
 	]
 	dynamic_table.set_headers(headers)
 	var data: Array = [
-		[2, "James", "Brown", "Sailor", "Fishery",],
-		[3, "Mary", "Miller", "Pioneer", "Lumberjack",],
-		[4, "Robert", "Brown", "Merchant", "Lumberjack",],
-		[5, "Angela", "Williams", "Sailor", "Lumberjack",],
-		[6, "Miles", "", "Sailor", "Lumberjack",],
-		[7, "Robert", "Smith", "Sailor", "Lumberjack",],
-		[8, "Michael", "Davis", "Sailor", "Lumberjack",],
+		[2, "James", "Brown", "Sailor", "Fishery", 10,],
+		[3, "Mary", "Miller", "Pioneer", "Lumberjack", 10,],
+		[4, "Robert", "Brown", "Merchant", "Lumberjack", 10,],
+		[5, "Angela", "Williams", "Sailor", "Lumberjack", 10,],
+		[6, "Miles", "", "Sailor", "Lumberjack", 10,],
+		[7, "Robert", "Smith", "Sailor", "Lumberjack", 10,],
+		[8, "Michael", "Davis", "Sailor", "Lumberjack", 10,],
 	]
 	
 	dynamic_table.set_data(data)
@@ -125,6 +127,26 @@ func generate_table():
 			assert(r_work == null)
 			#assert(r_work.target == null)
 		
+		var gold_count = ""
+		var c_storage: C_Storage = pop_unit.get_component(
+			C_Storage
+		)
+		if c_storage:
+			gold_count = "%s" % [
+				c_storage.gold_count,
+			]
+		
+		var details: String = ""
+		if pop_unit.has_component(C_IsStarving):
+			details = "Starving"
+		if pop_unit.has_component(C_IsDead):
+			details = "Dead"
+		
+		if pop_unit.has_component(C_LookingForHousing):
+			if !details.is_empty():
+				details += " | "
+			details += "Unhoused"
+		
 		data.push_back(
 			[
 				id,
@@ -132,6 +154,8 @@ func generate_table():
 				c_name.last_name,
 				_pop_type,
 				job,
+				gold_count,
+				details,
 			]
 		)
 		

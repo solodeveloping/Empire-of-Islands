@@ -1,6 +1,10 @@
 extends VBoxContainer
 class_name BuildingProducingContainer_ECS
 
+# TODO: unused anymore I think
+# made a mistake
+# confused this one with the one from before
+
 @onready var resource_in = $GridContainer/ResourceIn
 
 @onready var resource_out = $GridContainer/ResourceOut
@@ -23,20 +27,26 @@ func update_infos(
 
 	#resource_in.resource_type = Recipes.get_recipe_input_type(resource_type)
 
-	var c_production: C_Production = building.get_component(C_Production)
+	var c_production: C_Production = building.get_component(
+		C_Production
+	)
 	if c_production:
 		resource_out.resource_type = c_production.production_type
+		ticks_label.text = str(c_production.production_time)
 	else:
-		printerr("did not find C_Production on building %s" % [
-			building.get_path(),
-		])
-	#resource_out.resource_type = resource_type
+		#printerr("did not find C_Production on building %s" % [
+			#building.get_path(),
+		#])
+		pass
+	
+	#var c_slot_production: C_SlotProduction = building.get_component(
+		#C_Production
+	#)
+	#if c_slot_production:
+		#resource_out.resource_type = c_production.production_type
+		#ticks_label.text = str(c_production.production_time)
 	
 	# TODO : show the right resources
-
-	# TODO : correct display for this
-	#ticks_label.text = str(Recipes.get_recipe_needed_ticks(resource_type))
-	ticks_label.text = str(c_production.production_time)
 	
 	# FIXME: can have multiple type of workers
 	# and there is capacity vs current count

@@ -100,24 +100,10 @@ func update_buttons():
 				if limits.get(child.building_id):
 					continue
 			
-			var costs = the_buildings_cost.get_building_costs(
+			var has_all_resources = the_buildings_cost.has_resources(
 				child.building_id,
 			)
-			var has_all_resources: bool = true
-			for cost: Array in costs:
-				var has_resource: bool = false
-				if cost[0] == Resources.Types.Gold:
-					has_resource = cost[1] <= Global.local_player_c_faction.gold_count
-				else:
-					has_resource = Global.local_player_storage.has_at_least(
-						cost[0],
-						cost[1]
-					)
-				
-				if !has_resource:
-					has_all_resources = false
-					break
-				
+			
 			if has_all_resources:
 				child.disabled = false
 			else:

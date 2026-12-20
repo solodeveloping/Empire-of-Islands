@@ -3,6 +3,8 @@ class_name AttackSystem
 
 const SHIP_BARREL_DROP_1 = preload("uid://c7iqtnp71y8dg")
 
+const COMBAT_FLOATING_TEXT_2D_1 = preload("uid://cojwuh204ktdc")
+
 #var ship_loot_y_position: float = -0.5
 var ship_loot_y_position: float = 0
 
@@ -69,10 +71,19 @@ func verify_distances(
 		return
 	check_in_range_time = check_in_range_time_limit
 	
+	print("verify_distances %s" % [
+		entities.size(),
+	])
+	
 	var C_Attack_Index: int = 0
 	
 	for i in entities.size():
 		var entity: Entity = entities[i]
+		
+		print("verify_distance %s" % [
+			entity.get_path(),
+		])
+		
 		#if !("aggro_target" in entity):
 			#printerr("aggro_target not in entity")
 			#continue
@@ -109,7 +120,7 @@ func verify_distances(
 				c_movement.speed -= c_gain.speed_gain
 			continue
 		
-		var target: Node3D = target_ as Node3D
+		var target: Node = target_ as Node
 		
 		# FIXME: not that good
 		# Ray would be better
@@ -122,8 +133,8 @@ func verify_distances(
 		#if dist > c_attack.attack_range:
 			#continue
 		
-		var entities_in_attack_range: Dictionary[String, Entity] = entity.entities_in_attack_range
-		if !entities_in_attack_range.has(target.id):
+		var entities_in_attack_range: Dictionary[int, Entity] = entity.entities_in_attack_range
+		if !entities_in_attack_range.has(target.ecs_id):
 			print("no entities_in_attack_range %s" % [
 				entity.get_path(),
 			])
@@ -143,6 +154,13 @@ func verify_distances(
 				C_IsDoingAnimationAttack.new(),
 			]
 		)
+		
+		if entity == Global.selected_entity:
+			event_bus.send_selected_entity_auto_attack_in_cooldown.emit(
+				entity,
+				c_attack,
+			)
+		
 
 func compute_attack_cooldowns(
 	entities: Array[Entity],
@@ -190,27 +208,60 @@ func do_attacks(
 		if c_anim.has_applied_attack == false:
 			if c_anim.animation_time >= c_attack.apply_attack_delay_time:
 				c_anim.has_applied_attack = true
-				entity.play_apply_attack(c_attack.base_damage)
+				entity.play_apply_attack(
+					c_attack.base_damage
+				)
 				
-				var aggro_target: Entity = entity.get_meta("aggro_target")
+				var aggro_target: Entity = entity.get_meta(
+					"aggro_target"
+				)
 				if aggro_target:
 					var c_health: C_Health = aggro_target.get_component(
 						C_Health
 					)
 					c_health.current -= c_attack.base_damage
 					
+					if aggro_target.has_component(C_Transform2D):
+						# TODO: put all this in a global class
+						if aggro_target.has_method("play_receive_attack"):
+							aggro_target.play_receive_attack(
+								c_attack.base_damage
+							)
+						
+						if aggro_target.has_method("update_health"):
+							aggro_target.update_health(c_health)
+						
+						# TODO: way to control this
+						var floating_text_pos: Vector2 = aggro_target.global_position
+						if aggro_target.has_method("get_floating_text_combat_pos"):
+							floating_text_pos = aggro_target.get_floating_text_combat_pos()
+						
+						# TOOD: a queue system
+						var instance: CombatFloatingText2D_1 = COMBAT_FLOATING_TEXT_2D_1.instantiate()
+						get_tree().current_scene.add_child(instance)
+						instance.global_position = floating_text_pos
+						instance.set_text(
+							c_attack.base_damage,
+							false,
+							aggro_target.has_component(C_LocalFaction),
+						)
+						instance.animate()
+						
 					# TODO: damage counter?
 					# In a system or here?
 					
 					if c_health.current <= 0:
+						print("killed unit")
 						c_health.current = 0
 						
+						# TODO: should be in same place I think
 						aggro_target.disable_physics()
 						aggro_target.play_death()
 						
 						entity.remove_meta("aggro_target")
 						
-						entity.hide_has_aggro()
+						if entity.has_method("hide_has_aggro"):
+							entity.hide_has_aggro()
 						
 						cmd.remove_component(
 							entity,
@@ -321,17 +372,24 @@ func do_attacks(
 								aggro_target
 							)
 						
-						# TODO
-						# Probably want another system?
-						# This is reagroing
-						var entities_in_aggro_range: Dictionary[String, Entity] = entity.entities_in_aggro_range
-						print("entities_in_aggro_range %s %s" % [
-							entity.get_path(),
-							entities_in_aggro_range.size(),
-						])
-						# Change aggro?
-						#if entity.has_component(C_ComputeDeAggro):
-							#pass
+						# Info: reaggro or go back
+						
+						# TODO: Probably want another system?
+						# should it be here?
+						
+						_reaggro_or_go_back(
+							entity,
+							aggro_target,
+						)
+					
+					if aggro_target == Global.selected_entity:
+						event_bus.send_selected_entity_data_changed.emit(
+							aggro_target
+						)
+					elif entity == Global.selected_entity:
+						event_bus.send_selected_entity_data_changed.emit(
+							entity
+						)
 					
 					# end of killed unit region
 					
@@ -346,3 +404,59 @@ func do_attacks(
 		# Or auto move anyway
 		#if c_anim.animation_time 
 		
+
+func _reaggro_or_go_back(
+	entity: Entity,
+	aggro_target: Entity,
+):
+	print("_reaggro_or_go_back")
+	var entities_in_aggro_range: Dictionary[int, Entity] = entity.entities_in_aggro_range
+	entities_in_aggro_range.erase(aggro_target.ecs_id)
+	
+	print("entities_in_aggro_range %s %s" % [
+		entity.get_path(),
+		entities_in_aggro_range.size(),
+	])
+	
+	if entities_in_aggro_range.size() > 0:
+		# FIXME: what to do
+		return
+	
+	# Change aggro?
+	if entity.has_component(C_ComputeDeAggro):
+		print("has C_ComputeDeAggro")
+		var c_compute: C_ComputeDeAggro = entity.get_component(
+			C_ComputeDeAggro
+		)
+		if entity.has_component(C_NavigationDestination):
+			var c_dest: C_NavigationDestination = entity.get_component(
+				C_NavigationDestination
+			)
+			c_dest.target = c_compute.original_position
+		else:
+			cmd.add_component(
+				entity,
+				C_NavigationDestination.new(
+					c_compute.original_position
+				)
+			)
+		
+	if entity.has_component(C_ComputeDeAggro2D):
+		print("has C_ComputeDeAggro2D")
+		var c_compute: C_ComputeDeAggro2D = entity.get_component(
+			C_ComputeDeAggro2D
+		)
+		if entity.has_component(C_NavigationDestination2D):
+			var c_dest: C_NavigationDestination2D = entity.get_component(
+				C_NavigationDestination2D
+			)
+			c_dest.target = c_compute.original_position
+		else:
+			cmd.add_component(
+				entity,
+				C_NavigationDestination2D.new(
+					c_compute.original_position
+				)
+			)
+	else:
+		print("does not have C_ComputeDeAggro2D")

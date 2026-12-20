@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://37ku62i44gra"]
+
+[ext_resource type="Texture2D" uid="uid://dein1d5p7u03x" path="res://Assets/OpenGameArt/Cethiel/Inventory/20.png" id="1_5jfh6"]
+[ext_resource type="Texture2D" uid="uid://4fwik0vbqmso" path="res://Assets/OpenGameArt/Cethiel/Inventory/Inventory.png" id="2_021sh"]
+[ext_resource type="Texture2D" uid="uid://b8q4rhhts6bld" path="res://Assets/OpenGameArt/Cethiel/Inventory/21.png" id="3_b4kfj"]
+[ext_resource type="Texture2D" uid="uid://cdsevtvr6jxr8" path="res://Assets/OpenGameArt/Cethiel/Inventory/01.png" id="4_74mxy"]
+[ext_resource type="Texture2D" uid="uid://csgd6fcnfqnpl" path="res://Assets/OpenGameArt/Cethiel/Inventory/23.png" id="5_021sh"]
+[ext_resource type="Texture2D" uid="uid://bah4xxj6lbvsh" path="res://Assets/OpenGameArt/Cethiel/Inventory/10.png" id="6_b4kfj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6dves"]
+texture = ExtResource("3_b4kfj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d66px"]
+texture = ExtResource("1_5jfh6")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_sfkqh"]
+color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+thickness = 2
+
+[node name="UnitInventoryUi" type="MarginContainer" unique_id=1739811342]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1338315542]
+visible = false
+layout_mode = 2
+texture = ExtResource("1_5jfh6")
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=1473355907]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_021sh")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=14703404]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_021sh")
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=1623644293]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_6dves")
+
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer2" unique_id=1390019662]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_d66px")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2/PanelContainer" unique_id=606661471]
+layout_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=1422628745]
+visible = false
+layout_mode = 2
+texture = ExtResource("3_b4kfj")
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=1969620579]
+layout_mode = 2
+texture = ExtResource("4_74mxy")
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=86614117]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxLine_sfkqh")
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer2/PanelContainer/VBoxContainer" unique_id=2049197704]
+layout_mode = 2
+columns = 6
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1709952011]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1665284247]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect3" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=457765767]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect4" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1271780734]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect5" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1390590610]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect6" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=516726900]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect7" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=498237012]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect8" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1880160958]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect9" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1695444483]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect10" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=759389110]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect11" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=366956736]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="TextureRect12" type="TextureRect" parent="PanelContainer2/PanelContainer/VBoxContainer/GridContainer" unique_id=1253861265]
+layout_mode = 2
+texture = ExtResource("5_021sh")
+
+[node name="Control" type="Control" parent="PanelContainer2/PanelContainer" unique_id=696941266]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer2/PanelContainer/Control" unique_id=657750076]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 138.0
+offset_right = 351.0
+offset_bottom = 205.0
+texture = ExtResource("6_b4kfj")
+stretch_mode = 2

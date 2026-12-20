@@ -1,0 +1,1202 @@
+[gd_scene format=3 uid="uid://bks2s4083udiq"]
+
+[ext_resource type="Script" uid="uid://cb67p2t1xiqta" path="res://2D/scenes/nature/animals/spider_2d_1.gd" id="1_ouwrt"]
+[ext_resource type="Texture2D" uid="uid://clybt4238ga5p" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00000.png" id="2_mte7r"]
+[ext_resource type="Texture2D" uid="uid://1x5vxsdahyc" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00000.png" id="2_wvx28"]
+[ext_resource type="Texture2D" uid="uid://demxiwygckha6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00001.png" id="3_gjj8m"]
+[ext_resource type="Texture2D" uid="uid://b3dysnt1te5i0" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00001.png" id="3_hhbh0"]
+[ext_resource type="Texture2D" uid="uid://81nl0mb50oeb" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00002.png" id="4_24sql"]
+[ext_resource type="Texture2D" uid="uid://dp4f0b61r5mur" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00002.png" id="4_ncyyv"]
+[ext_resource type="Texture2D" uid="uid://bqvu7f3g4aqtg" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00003.png" id="5_3h3ie"]
+[ext_resource type="Texture2D" uid="uid://dtesv5nli2hsh" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00003.png" id="5_rj4c3"]
+[ext_resource type="Texture2D" uid="uid://3sp1dolgr1lp" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00004.png" id="6_f2xxs"]
+[ext_resource type="Texture2D" uid="uid://b11hhsctsk1s8" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00004.png" id="6_p0c77"]
+[ext_resource type="Texture2D" uid="uid://whdfsjd41rua" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00005.png" id="7_b5i5j"]
+[ext_resource type="Texture2D" uid="uid://dosxatqq0nb6v" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00005.png" id="7_ykg3w"]
+[ext_resource type="Texture2D" uid="uid://d0uy4uhtk4b3g" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00006.png" id="8_eypck"]
+[ext_resource type="Texture2D" uid="uid://0ufj52pvylic" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00006.png" id="8_hc3j7"]
+[ext_resource type="Texture2D" uid="uid://ckmguyn5gfwvo" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00007.png" id="9_ji68w"]
+[ext_resource type="Texture2D" uid="uid://db4ey121eouqn" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_00007.png" id="9_ubbfu"]
+[ext_resource type="Texture2D" uid="uid://dwnx5flja0kiv" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20000.png" id="10_71yn5"]
+[ext_resource type="Texture2D" uid="uid://igg2fgw0eodu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00008.png" id="10_kim5e"]
+[ext_resource type="Texture2D" uid="uid://sd71hbnk3vfd" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20001.png" id="11_cwvfq"]
+[ext_resource type="Texture2D" uid="uid://c38qjln4licn4" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00009.png" id="11_ksbgl"]
+[ext_resource type="Texture2D" uid="uid://dwqaams40wm4o" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20002.png" id="12_vhceg"]
+[ext_resource type="Texture2D" uid="uid://busvgllgduxky" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00010.png" id="12_yubl5"]
+[ext_resource type="Texture2D" uid="uid://qkx2dsrrj6ts" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20003.png" id="13_n6s2y"]
+[ext_resource type="Texture2D" uid="uid://c78i62vhbxyrv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00011.png" id="13_secse"]
+[ext_resource type="Texture2D" uid="uid://b8ok3jyyg7edx" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00012.png" id="14_e35fa"]
+[ext_resource type="Texture2D" uid="uid://cnrryxvwekl7w" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20004.png" id="14_kdloq"]
+[ext_resource type="Texture2D" uid="uid://br6q4wkrrj6s8" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20005.png" id="15_pi1dn"]
+[ext_resource type="Texture2D" uid="uid://kyq1edlkkdem" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00013.png" id="15_xosqk"]
+[ext_resource type="Texture2D" uid="uid://be8wrvrgkufft" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20006.png" id="16_0jtox"]
+[ext_resource type="Texture2D" uid="uid://cht6ugh8qpj2c" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00014.png" id="16_4mdx4"]
+[ext_resource type="Texture2D" uid="uid://f5pcn1u3e3yp" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_20007.png" id="17_a2uil"]
+[ext_resource type="Texture2D" uid="uid://cu1a8qybbhfjv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00015.png" id="17_f2gpd"]
+[ext_resource type="Texture2D" uid="uid://dnta8d6gvoqk0" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10000.png" id="18_j36mg"]
+[ext_resource type="Texture2D" uid="uid://cdb3kl6f8bihl" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00016.png" id="18_r1n8f"]
+[ext_resource type="Texture2D" uid="uid://hml31p6uctmk" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10001.png" id="19_4vsic"]
+[ext_resource type="Texture2D" uid="uid://ckkcgpkjc02kg" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00017.png" id="19_14enr"]
+[ext_resource type="Texture2D" uid="uid://caeftxyfgj7sn" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00018.png" id="20_o7t5k"]
+[ext_resource type="Texture2D" uid="uid://bvigsvqkbajrj" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10002.png" id="20_odpha"]
+[ext_resource type="Texture2D" uid="uid://dfg0pwpcbo438" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10003.png" id="21_5nusu"]
+[ext_resource type="Texture2D" uid="uid://du0h8n6mf4okq" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00019.png" id="21_5vv0f"]
+[ext_resource type="Texture2D" uid="uid://cjo2vxn6bx6dm" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10004.png" id="22_1ffwe"]
+[ext_resource type="Texture2D" uid="uid://bw758tw1bpp1g" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00020.png" id="22_friui"]
+[ext_resource type="Texture2D" uid="uid://djc8k878lqk2t" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00021.png" id="23_dm7a1"]
+[ext_resource type="Texture2D" uid="uid://bn6a2yky6iw6b" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10005.png" id="23_lq5di"]
+[ext_resource type="Texture2D" uid="uid://beqsav6wfu7ed" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00022.png" id="24_0vvom"]
+[ext_resource type="Texture2D" uid="uid://be1sb3vey0t78" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10006.png" id="24_pd5qg"]
+[ext_resource type="Texture2D" uid="uid://bu6r1bc101wx6" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_10007.png" id="25_empih"]
+[ext_resource type="Texture2D" uid="uid://mmiwu3pso05w" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00023.png" id="25_gtt7r"]
+[ext_resource type="Texture2D" uid="uid://b1b3wlfph432t" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30000.png" id="26_evi85"]
+[ext_resource type="Texture2D" uid="uid://bevj75rioayke" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_00024.png" id="26_ia57k"]
+[ext_resource type="Texture2D" uid="uid://r01av60soggg" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20000.png" id="27_2nqs0"]
+[ext_resource type="Texture2D" uid="uid://drucmaj71nxwe" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30001.png" id="27_kqxfo"]
+[ext_resource type="Texture2D" uid="uid://58h41bfdioky" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20001.png" id="28_04a6f"]
+[ext_resource type="Texture2D" uid="uid://dv4dcqm0y5uou" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30002.png" id="28_vddbo"]
+[ext_resource type="Texture2D" uid="uid://dirioitart71f" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30003.png" id="29_2x67i"]
+[ext_resource type="Texture2D" uid="uid://mkaev3dq2b8c" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20002.png" id="29_ohvgg"]
+[ext_resource type="Texture2D" uid="uid://dlytkbnhj2kw6" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30004.png" id="30_eexl7"]
+[ext_resource type="Texture2D" uid="uid://lhxqfynrqr5j" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20003.png" id="30_m7rlw"]
+[ext_resource type="Texture2D" uid="uid://d0556xpo8xjek" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20004.png" id="31_mwid6"]
+[ext_resource type="Texture2D" uid="uid://b3wydxg4sca8a" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30005.png" id="31_wgbhk"]
+[ext_resource type="Texture2D" uid="uid://dkujqxoj43b0n" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20005.png" id="32_ixb4y"]
+[ext_resource type="Texture2D" uid="uid://bjf1ejvokebrg" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30006.png" id="32_j4ryo"]
+[ext_resource type="Texture2D" uid="uid://b0pedrxgym1o3" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_30007.png" id="33_2x8sn"]
+[ext_resource type="Texture2D" uid="uid://c71j8id05weti" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20006.png" id="33_7bp0p"]
+[ext_resource type="Texture2D" uid="uid://bhnagiovnpsv1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20007.png" id="34_3778e"]
+[ext_resource type="Texture2D" uid="uid://cyqul8kg00owi" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60000.png" id="34_wbfl4"]
+[ext_resource type="Texture2D" uid="uid://dovkyxud306h6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20008.png" id="35_fpexr"]
+[ext_resource type="Texture2D" uid="uid://c5v7yh884qx54" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60001.png" id="35_uq7ei"]
+[ext_resource type="Texture2D" uid="uid://b3o5q64pav86i" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60002.png" id="36_dn8b8"]
+[ext_resource type="Texture2D" uid="uid://cuk58nr7uyvv6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20009.png" id="36_vvnlm"]
+[ext_resource type="Texture2D" uid="uid://hy2w66o8v78l" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20010.png" id="37_aapli"]
+[ext_resource type="Texture2D" uid="uid://7wvsrkpwm1hf" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60003.png" id="37_capre"]
+[ext_resource type="Texture2D" uid="uid://isit75728wwv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20011.png" id="38_7j2h8"]
+[ext_resource type="Texture2D" uid="uid://cs4vtwwtfnk7h" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60004.png" id="38_mqm3i"]
+[ext_resource type="Texture2D" uid="uid://0vgbojb0qu27" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20012.png" id="39_dt7qs"]
+[ext_resource type="Texture2D" uid="uid://slreeikmrbj0" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60005.png" id="39_w6pc0"]
+[ext_resource type="Texture2D" uid="uid://qq1rnaqcw4cr" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20013.png" id="40_h5a4v"]
+[ext_resource type="Texture2D" uid="uid://d0jlaoc6dvl3e" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60006.png" id="40_v1lor"]
+[ext_resource type="Texture2D" uid="uid://bs43km5po66hq" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20014.png" id="41_nahvk"]
+[ext_resource type="Texture2D" uid="uid://dg6qerub5byf7" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_60007.png" id="41_yh0y7"]
+[ext_resource type="Texture2D" uid="uid://jflbs48q5gt" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70000.png" id="42_4hb4n"]
+[ext_resource type="Texture2D" uid="uid://b01sd8frx4oyh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20015.png" id="42_bthfa"]
+[ext_resource type="Texture2D" uid="uid://d0osxus5vnevm" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70001.png" id="43_t7h2i"]
+[ext_resource type="Texture2D" uid="uid://bcc7ex6s5hdq3" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20016.png" id="43_wujgt"]
+[ext_resource type="Texture2D" uid="uid://cwtorsc0dowgy" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70002.png" id="44_370cy"]
+[ext_resource type="Texture2D" uid="uid://ilecci2xssiq" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20017.png" id="44_f37fh"]
+[ext_resource type="Texture2D" uid="uid://c1at6eu6ynx0v" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70003.png" id="45_4l6h0"]
+[ext_resource type="Texture2D" uid="uid://w0y0u5f57qr1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20018.png" id="45_wqlvq"]
+[ext_resource type="Texture2D" uid="uid://cfgcxc3n2nht2" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70004.png" id="46_5el3f"]
+[ext_resource type="Texture2D" uid="uid://3j7iak63eh34" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20019.png" id="46_eqyou"]
+[ext_resource type="Texture2D" uid="uid://clj8d2ldc2au1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20020.png" id="47_3yxcd"]
+[ext_resource type="Texture2D" uid="uid://c4b6vpbgsgnrd" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70005.png" id="47_nc3en"]
+[ext_resource type="Texture2D" uid="uid://bxmsq0q7ympuu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20021.png" id="48_3q874"]
+[ext_resource type="Texture2D" uid="uid://cli7vxsqqg0lm" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70006.png" id="48_aa5c4"]
+[ext_resource type="Texture2D" uid="uid://ou03ny0pluwa" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20022.png" id="49_s07ns"]
+[ext_resource type="Texture2D" uid="uid://hvnqqq5by44k" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_70007.png" id="49_w042k"]
+[ext_resource type="Texture2D" uid="uid://7f7ak4slaas5" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50000.png" id="50_6yc4m"]
+[ext_resource type="Texture2D" uid="uid://blrlggomxs7ua" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20023.png" id="50_l0fqf"]
+[ext_resource type="Texture2D" uid="uid://cd8de7tgfm5ox" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_20024.png" id="51_21jlj"]
+[ext_resource type="Texture2D" uid="uid://buw7uuakjy47d" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50001.png" id="51_cdluo"]
+[ext_resource type="Texture2D" uid="uid://i0lt6jjmhbah" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50002.png" id="52_otgni"]
+[ext_resource type="Texture2D" uid="uid://dok6pall3hwqu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10000.png" id="52_xg7qd"]
+[ext_resource type="Texture2D" uid="uid://da4fqhp06qler" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10001.png" id="53_4xlgr"]
+[ext_resource type="Texture2D" uid="uid://b2isuirt8rxoi" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50003.png" id="53_q6orr"]
+[ext_resource type="Texture2D" uid="uid://ov7m0fplmcp8" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10002.png" id="54_h3xfp"]
+[ext_resource type="Texture2D" uid="uid://ksisg8s4reho" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50004.png" id="54_i7b6d"]
+[ext_resource type="Texture2D" uid="uid://db0x2n4jovxq8" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50005.png" id="55_7uw08"]
+[ext_resource type="Texture2D" uid="uid://caoft1uiryttv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10003.png" id="55_d7raw"]
+[ext_resource type="Texture2D" uid="uid://bkuwoc0wv4j7m" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10004.png" id="56_es5b4"]
+[ext_resource type="Texture2D" uid="uid://b6knaqyogqhk3" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50006.png" id="56_ltg6n"]
+[ext_resource type="Texture2D" uid="uid://wr8oqkberubo" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10005.png" id="57_3r1m2"]
+[ext_resource type="Texture2D" uid="uid://djkk81ge0yvht" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_50007.png" id="57_24ygf"]
+[ext_resource type="Texture2D" uid="uid://dq05epkkcj1nf" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40000.png" id="58_2hix4"]
+[ext_resource type="Texture2D" uid="uid://dtrxy3qorhqcs" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10006.png" id="58_6eopj"]
+[ext_resource type="Texture2D" uid="uid://byutdlip26nk4" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40001.png" id="59_7vo2t"]
+[ext_resource type="Texture2D" uid="uid://ccp5nvxomgw7b" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10007.png" id="59_ns3xp"]
+[ext_resource type="Texture2D" uid="uid://cyue5awbb4vyg" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40002.png" id="60_7flfh"]
+[ext_resource type="Texture2D" uid="uid://eq3wcwveb60j" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10008.png" id="60_ousku"]
+[ext_resource type="Texture2D" uid="uid://c4hhnlb7ljmbu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10009.png" id="61_17myc"]
+[ext_resource type="Texture2D" uid="uid://iuxrcj5noexi" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40003.png" id="61_76u4v"]
+[ext_resource type="Texture2D" uid="uid://cq0q3nu1mwf5m" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40004.png" id="62_axwj8"]
+[ext_resource type="Texture2D" uid="uid://8kkdqgiaigpl" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10010.png" id="62_wuowi"]
+[ext_resource type="Texture2D" uid="uid://dfcbuwnjtoemx" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40005.png" id="63_hg8nm"]
+[ext_resource type="Texture2D" uid="uid://dhljanbv1ee8c" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10011.png" id="63_p6lou"]
+[ext_resource type="Texture2D" uid="uid://clgshufbw7gnh" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40006.png" id="64_2lnhh"]
+[ext_resource type="Texture2D" uid="uid://bcbbnsks05u3u" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10012.png" id="64_u77e4"]
+[ext_resource type="Texture2D" uid="uid://b6sclehchl5bi" path="res://Assets/OpenGameArt/Bleed/bw_spider/attack/attack-BW_Spider_40007.png" id="65_5mkhh"]
+[ext_resource type="Texture2D" uid="uid://bdupildryklxl" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10013.png" id="65_fnhrx"]
+[ext_resource type="Texture2D" uid="uid://di0wbxawrj8aj" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10014.png" id="66_143o7"]
+[ext_resource type="Texture2D" uid="uid://dgg84jbdjtopq" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10015.png" id="67_y0mnq"]
+[ext_resource type="Texture2D" uid="uid://duwylmfwbgiar" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10016.png" id="68_ta6ip"]
+[ext_resource type="Texture2D" uid="uid://775kwv7okrm6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10017.png" id="69_lebih"]
+[ext_resource type="Texture2D" uid="uid://dmehl5ajxlj3n" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10018.png" id="70_e30fa"]
+[ext_resource type="Texture2D" uid="uid://1r35e48oambk" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10019.png" id="71_ccs64"]
+[ext_resource type="Texture2D" uid="uid://pyt1rqm1mhbx" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10020.png" id="72_bmmv5"]
+[ext_resource type="Texture2D" uid="uid://c84vyck2527q3" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10021.png" id="73_x63ax"]
+[ext_resource type="Texture2D" uid="uid://cbpotgado0wsu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10022.png" id="74_50vir"]
+[ext_resource type="Texture2D" uid="uid://l1ghf4vgtj6n" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10023.png" id="75_x1ly8"]
+[ext_resource type="Texture2D" uid="uid://b7yg1s23atvct" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_10024.png" id="76_s5bk0"]
+[ext_resource type="Texture2D" uid="uid://bekxtqoh02qqm" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30000.png" id="77_yqeto"]
+[ext_resource type="Texture2D" uid="uid://cjiekxyj771lg" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30001.png" id="78_yjm7l"]
+[ext_resource type="Texture2D" uid="uid://6uitbl1qfne5" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30002.png" id="79_d2hnc"]
+[ext_resource type="Texture2D" uid="uid://b1pmjmybloepe" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30003.png" id="80_k5jb7"]
+[ext_resource type="Texture2D" uid="uid://cx7daletpq31p" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30004.png" id="81_3tcto"]
+[ext_resource type="Texture2D" uid="uid://325t1fq35tm3" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30005.png" id="82_g80n1"]
+[ext_resource type="Texture2D" uid="uid://vqdcompmyby" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30006.png" id="83_0xrt2"]
+[ext_resource type="Texture2D" uid="uid://bawg35w6wukrh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30007.png" id="84_4cva5"]
+[ext_resource type="Texture2D" uid="uid://cum57xqch8trs" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30008.png" id="85_0awmw"]
+[ext_resource type="Texture2D" uid="uid://bv8x81e7fhbwk" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30009.png" id="86_bqreq"]
+[ext_resource type="Texture2D" uid="uid://b0frfn3ws8h2y" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30010.png" id="87_p2c6d"]
+[ext_resource type="Texture2D" uid="uid://b337p7asrukdo" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30011.png" id="88_khypl"]
+[ext_resource type="Texture2D" uid="uid://dx74xl3ggxixd" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30012.png" id="89_ttabl"]
+[ext_resource type="Texture2D" uid="uid://cvh3py77isc70" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30013.png" id="90_8kqja"]
+[ext_resource type="Texture2D" uid="uid://7r23ijmlfcof" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30014.png" id="91_r2mbq"]
+[ext_resource type="Texture2D" uid="uid://4uam2cyqk5jr" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30015.png" id="92_mte7r"]
+[ext_resource type="Texture2D" uid="uid://ca1hw0j0njefe" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30016.png" id="93_hhbh0"]
+[ext_resource type="Texture2D" uid="uid://c8syng8vefv1j" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30017.png" id="94_24sql"]
+[ext_resource type="Texture2D" uid="uid://cdt1pv0dejic5" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30018.png" id="95_rj4c3"]
+[ext_resource type="Texture2D" uid="uid://baa78x4moqfd8" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30019.png" id="96_f2xxs"]
+[ext_resource type="Texture2D" uid="uid://ct5xjqthj6ob8" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30020.png" id="97_ykg3w"]
+[ext_resource type="Texture2D" uid="uid://bhpgke8sdsc8h" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30021.png" id="98_hc3j7"]
+[ext_resource type="Texture2D" uid="uid://frnvfocry53q" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30022.png" id="99_ubbfu"]
+[ext_resource type="Texture2D" uid="uid://b6vdfldbqyei" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30023.png" id="100_71yn5"]
+[ext_resource type="Texture2D" uid="uid://dsb1bu0tu5fsj" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_30024.png" id="101_cwvfq"]
+[ext_resource type="Texture2D" uid="uid://b6sy6ktm83gkt" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60000.png" id="102_vhceg"]
+[ext_resource type="Texture2D" uid="uid://b8i5005iq3ox4" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60001.png" id="103_n6s2y"]
+[ext_resource type="Texture2D" uid="uid://bl7kr6dcpqyqe" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60002.png" id="104_kdloq"]
+[ext_resource type="Texture2D" uid="uid://7sp5mt7871oi" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60003.png" id="105_pi1dn"]
+[ext_resource type="Texture2D" uid="uid://btfbiy7rjgnol" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60004.png" id="106_0jtox"]
+[ext_resource type="Texture2D" uid="uid://cvx1slbrsqmg1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60005.png" id="107_a2uil"]
+[ext_resource type="Texture2D" uid="uid://srtpam5fgncf" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60006.png" id="108_j36mg"]
+[ext_resource type="Texture2D" uid="uid://dv7stxfif64x2" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60007.png" id="109_4vsic"]
+[ext_resource type="Texture2D" uid="uid://cnv5unlx4qt5i" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60008.png" id="110_odpha"]
+[ext_resource type="Texture2D" uid="uid://csvcpwqq4n2pb" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60009.png" id="111_5nusu"]
+[ext_resource type="Texture2D" uid="uid://c3q50aewue3u1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60010.png" id="112_1ffwe"]
+[ext_resource type="Texture2D" uid="uid://fpenhcn68htu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60011.png" id="113_lq5di"]
+[ext_resource type="Texture2D" uid="uid://blgqcph28b1u6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60012.png" id="114_pd5qg"]
+[ext_resource type="Texture2D" uid="uid://sx2s8o3tbjt6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60013.png" id="115_empih"]
+[ext_resource type="Texture2D" uid="uid://cfm1afahvffvj" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60014.png" id="116_evi85"]
+[ext_resource type="Texture2D" uid="uid://cr3bevsn1rled" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60015.png" id="117_kqxfo"]
+[ext_resource type="Texture2D" uid="uid://cysop2xilhg6j" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60016.png" id="118_vddbo"]
+[ext_resource type="Texture2D" uid="uid://mqxbxfmnli6k" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60017.png" id="119_2x67i"]
+[ext_resource type="Texture2D" uid="uid://b5gtyonu4ttng" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60018.png" id="120_eexl7"]
+[ext_resource type="Texture2D" uid="uid://figvaq3rt0ug" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60019.png" id="121_wgbhk"]
+[ext_resource type="Texture2D" uid="uid://mj6x1jyd3jbw" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60020.png" id="122_j4ryo"]
+[ext_resource type="Texture2D" uid="uid://dc36rnvtberql" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60021.png" id="123_2x8sn"]
+[ext_resource type="Texture2D" uid="uid://bvroo3u3m1qfh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60022.png" id="124_wbfl4"]
+[ext_resource type="Texture2D" uid="uid://cbgrapuy8cqdh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60023.png" id="125_uq7ei"]
+[ext_resource type="Texture2D" uid="uid://cmdxu4cagv6dl" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_60024.png" id="126_dn8b8"]
+[ext_resource type="Texture2D" uid="uid://6pnhitvno3k1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70000.png" id="127_capre"]
+[ext_resource type="Texture2D" uid="uid://cnnwloj6hc5jy" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70001.png" id="128_mqm3i"]
+[ext_resource type="Texture2D" uid="uid://bjs6p0e15fxaa" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70002.png" id="129_w6pc0"]
+[ext_resource type="Texture2D" uid="uid://dd74nf50pco81" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70003.png" id="130_v1lor"]
+[ext_resource type="Texture2D" uid="uid://3xqfr1x2uvqn" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70004.png" id="131_yh0y7"]
+[ext_resource type="Texture2D" uid="uid://buqx7052w8p3" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70005.png" id="132_4hb4n"]
+[ext_resource type="Texture2D" uid="uid://dg1i78odhbu46" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70006.png" id="133_t7h2i"]
+[ext_resource type="Texture2D" uid="uid://3gob1idjq2kw" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70007.png" id="134_370cy"]
+[ext_resource type="Texture2D" uid="uid://d31ga3b024rpw" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70008.png" id="135_4l6h0"]
+[ext_resource type="Texture2D" uid="uid://ckxo3hxv1kt3m" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70009.png" id="136_5el3f"]
+[ext_resource type="Texture2D" uid="uid://7isb5hiyjq0l" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70010.png" id="137_nc3en"]
+[ext_resource type="Texture2D" uid="uid://bsx0bofy1v0yj" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70011.png" id="138_aa5c4"]
+[ext_resource type="Texture2D" uid="uid://dgmlj10tlyncs" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70012.png" id="139_w042k"]
+[ext_resource type="Texture2D" uid="uid://bti56jnuy5k23" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70013.png" id="140_6yc4m"]
+[ext_resource type="Texture2D" uid="uid://kdx7hrlymj0a" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70014.png" id="141_cdluo"]
+[ext_resource type="Texture2D" uid="uid://721wxsyan8kh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70015.png" id="142_otgni"]
+[ext_resource type="Texture2D" uid="uid://304h4ik55pg1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70016.png" id="143_q6orr"]
+[ext_resource type="Texture2D" uid="uid://bdw0h0tfu6ja5" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70017.png" id="144_i7b6d"]
+[ext_resource type="Texture2D" uid="uid://dw22ifg0fovoc" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70018.png" id="145_7uw08"]
+[ext_resource type="Texture2D" uid="uid://cabrxoh83xji" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70019.png" id="146_ltg6n"]
+[ext_resource type="Texture2D" uid="uid://bp4tihvg5npak" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70020.png" id="147_24ygf"]
+[ext_resource type="Texture2D" uid="uid://dugu76yg7bcbd" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70021.png" id="148_2hix4"]
+[ext_resource type="Texture2D" uid="uid://smsm3xntafgn" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70022.png" id="149_7vo2t"]
+[ext_resource type="Texture2D" uid="uid://cqtn15g8bhk47" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70023.png" id="150_7flfh"]
+[ext_resource type="Texture2D" uid="uid://pvi7m5nlciku" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_70024.png" id="151_76u4v"]
+[ext_resource type="Texture2D" uid="uid://blsf7d44ououh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50000.png" id="152_axwj8"]
+[ext_resource type="Texture2D" uid="uid://b2phm1gh1k3v" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50001.png" id="153_hg8nm"]
+[ext_resource type="Texture2D" uid="uid://c53hs14tit2ho" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50002.png" id="154_2lnhh"]
+[ext_resource type="Texture2D" uid="uid://doxaxneid8au8" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50003.png" id="155_5mkhh"]
+[ext_resource type="Texture2D" uid="uid://dw2k07i27qvwa" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50004.png" id="156_ba4ji"]
+[ext_resource type="Texture2D" uid="uid://ffw0skt5tjte" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50005.png" id="157_yp4fl"]
+[ext_resource type="Texture2D" uid="uid://bvah3eua35cmd" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50006.png" id="158_6f82p"]
+[ext_resource type="Texture2D" uid="uid://ch0pt3oglywid" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50007.png" id="159_ikpf1"]
+[ext_resource type="Texture2D" uid="uid://6xglln7pp5rb" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50008.png" id="160_bokjh"]
+[ext_resource type="Texture2D" uid="uid://cddsmc3r7l8nc" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50009.png" id="161_7n4hn"]
+[ext_resource type="Texture2D" uid="uid://dbmt1o4h5gseo" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50010.png" id="162_2xa8k"]
+[ext_resource type="Texture2D" uid="uid://tgetnreagyio" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50011.png" id="163_fwvrw"]
+[ext_resource type="Texture2D" uid="uid://djmdir2ce3pks" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50012.png" id="164_qv6i3"]
+[ext_resource type="Texture2D" uid="uid://ijg7mgjiojv3" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50013.png" id="165_hdjfc"]
+[ext_resource type="Texture2D" uid="uid://kvwkdo52ggg6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50014.png" id="166_k1mou"]
+[ext_resource type="Texture2D" uid="uid://bd6sxgeck56iv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50015.png" id="167_ilyxl"]
+[ext_resource type="Texture2D" uid="uid://erkhtt1phsbc" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50016.png" id="168_s5co5"]
+[ext_resource type="Texture2D" uid="uid://da0ftgv8x7jl5" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50017.png" id="169_15wqj"]
+[ext_resource type="Texture2D" uid="uid://dt8kvq33tawhg" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50018.png" id="170_spli8"]
+[ext_resource type="Texture2D" uid="uid://c2lpnsc53oiyw" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50019.png" id="171_8ceyf"]
+[ext_resource type="Texture2D" uid="uid://2twcu0c1gqkh" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50020.png" id="172_je26i"]
+[ext_resource type="Texture2D" uid="uid://fkagow8siyjv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50021.png" id="173_i32h2"]
+[ext_resource type="Texture2D" uid="uid://cc8va7hncouyr" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50022.png" id="174_qqjpj"]
+[ext_resource type="Texture2D" uid="uid://1qbnnwqbk8gf" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50023.png" id="175_fgtq6"]
+[ext_resource type="Texture2D" uid="uid://dc2uq7mjbnsye" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_50024.png" id="176_ex0st"]
+[ext_resource type="Texture2D" uid="uid://d12u7pe5ehmpv" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40000.png" id="177_47wtm"]
+[ext_resource type="Texture2D" uid="uid://b1kb0acwhngec" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40001.png" id="178_t28mb"]
+[ext_resource type="Texture2D" uid="uid://clc7welh6xsms" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40002.png" id="179_jfke7"]
+[ext_resource type="Texture2D" uid="uid://bmji8q3njkscw" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40003.png" id="180_4beok"]
+[ext_resource type="Texture2D" uid="uid://dv65aqnkue8kb" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40004.png" id="181_mvb8m"]
+[ext_resource type="Texture2D" uid="uid://cb50h2sobrxdu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40005.png" id="182_vx1ww"]
+[ext_resource type="Texture2D" uid="uid://hcis3k3s1w2n" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40006.png" id="183_6rvvh"]
+[ext_resource type="Texture2D" uid="uid://br5htrse6sv05" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40007.png" id="184_p1ajc"]
+[ext_resource type="Texture2D" uid="uid://cc6sipg647pei" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40008.png" id="185_00l0e"]
+[ext_resource type="Texture2D" uid="uid://mhayylwg6ame" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40009.png" id="186_rnttm"]
+[ext_resource type="Texture2D" uid="uid://cxgagqaqoiy43" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40010.png" id="187_21rh6"]
+[ext_resource type="Texture2D" uid="uid://cd82vg2g5kt6" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40011.png" id="188_erukx"]
+[ext_resource type="Texture2D" uid="uid://b35yrr5drmfn1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40012.png" id="189_umjaw"]
+[ext_resource type="Texture2D" uid="uid://hwuotavw08uc" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40013.png" id="190_ta6o1"]
+[ext_resource type="Texture2D" uid="uid://dph851l7ydk1p" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40014.png" id="191_kktqu"]
+[ext_resource type="Texture2D" uid="uid://cwda740r80upu" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40015.png" id="192_yo6e0"]
+[ext_resource type="Texture2D" uid="uid://cy5d5giw7l6g5" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40016.png" id="193_6lhgs"]
+[ext_resource type="Texture2D" uid="uid://dgtpgggxpu8m" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40017.png" id="194_n3bej"]
+[ext_resource type="Texture2D" uid="uid://b8uto47o0lrpt" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40018.png" id="195_bos8t"]
+[ext_resource type="Texture2D" uid="uid://yqw6hy5l518v" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40019.png" id="196_oxpyj"]
+[ext_resource type="Texture2D" uid="uid://dvdstgw86j8c2" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40020.png" id="197_v28eg"]
+[ext_resource type="Texture2D" uid="uid://do6sk03k060ir" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40021.png" id="198_oac0k"]
+[ext_resource type="Texture2D" uid="uid://1bs8b7j1mger" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40022.png" id="199_g13bk"]
+[ext_resource type="Texture2D" uid="uid://brt15oaoexma3" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40023.png" id="200_upktq"]
+[ext_resource type="Texture2D" uid="uid://cqbhm822eo8g1" path="res://Assets/OpenGameArt/Bleed/bw_spider/walk/walk-BW_Spider_40024.png" id="201_0s2p0"]
+[ext_resource type="AudioStream" uid="uid://dgnryya8k3uji" path="res://Assets/OpenGameArt/artisticdude/RPG Sound Pack/NPC/beetle/bite-small2.wav" id="202_04a6f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d66px"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sfkqh"]
+radius = 20.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sfkqh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mte7r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hhbh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_24sql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rj4c3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_f2xxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ykg3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hc3j7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ubbfu")
+}],
+"loop": 0,
+"name": &"attack_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_71yn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cwvfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vhceg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_n6s2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_kdloq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pi1dn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_0jtox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_a2uil")
+}],
+"loop": 0,
+"name": &"attack_north",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_j36mg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_4vsic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_odpha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_5nusu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_1ffwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_lq5di")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_pd5qg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_empih")
+}],
+"loop": 0,
+"name": &"attack_north_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_evi85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_kqxfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_vddbo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_2x67i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_eexl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_wgbhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_j4ryo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_2x8sn")
+}],
+"loop": 0,
+"name": &"attack_north_west",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_wbfl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_uq7ei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_dn8b8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_capre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_mqm3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_w6pc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_v1lor")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_yh0y7")
+}],
+"loop": 0,
+"name": &"attack_south",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_4hb4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_t7h2i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_370cy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_4l6h0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_5el3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_nc3en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_aa5c4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_w042k")
+}],
+"loop": 0,
+"name": &"attack_south_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("50_6yc4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_cdluo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_otgni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_q6orr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_i7b6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_7uw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_ltg6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_24ygf")
+}],
+"loop": 0,
+"name": &"attack_south_west",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("58_2hix4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_7vo2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_7flfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_76u4v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_axwj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_hg8nm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_2lnhh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_5mkhh")
+}],
+"loop": 0,
+"name": &"attack_west",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wvx28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gjj8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ncyyv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3h3ie")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_p0c77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_b5i5j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_eypck")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ji68w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kim5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ksbgl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_yubl5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_secse")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_e35fa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_xosqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_4mdx4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_f2gpd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_r1n8f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_14enr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_o7t5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_5vv0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_friui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_dm7a1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_0vvom")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_gtt7r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ia57k")
+}],
+"loop": 1,
+"name": &"walk_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_2nqs0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_04a6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_ohvgg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_m7rlw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_mwid6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_ixb4y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_7bp0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_3778e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_fpexr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_vvnlm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_aapli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_7j2h8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_dt7qs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_h5a4v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_nahvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_bthfa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_wujgt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_f37fh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_wqlvq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_eqyou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_3yxcd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_3q874")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_s07ns")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_l0fqf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_21jlj")
+}],
+"loop": 1,
+"name": &"walk_north",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("52_xg7qd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_4xlgr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_h3xfp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_d7raw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_es5b4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_3r1m2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_6eopj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_ns3xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ousku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("61_17myc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_wuowi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_p6lou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_u77e4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_fnhrx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_143o7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_y0mnq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("68_ta6ip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("69_lebih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_e30fa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_ccs64")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_bmmv5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_x63ax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_50vir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_x1ly8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_s5bk0")
+}],
+"loop": 1,
+"name": &"walk_north_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("77_yqeto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_yjm7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_d2hnc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_k5jb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_3tcto")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_g80n1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_0xrt2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("84_4cva5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_0awmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_bqreq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_p2c6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_khypl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_ttabl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_8kqja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_r2mbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_mte7r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_hhbh0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_24sql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_rj4c3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_f2xxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_ykg3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_hc3j7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("99_ubbfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("100_71yn5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("101_cwvfq")
+}],
+"loop": 1,
+"name": &"walk_north_west",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("102_vhceg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("103_n6s2y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("104_kdloq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("105_pi1dn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("106_0jtox")
+}, {
+"duration": 1.0,
+"texture": ExtResource("107_a2uil")
+}, {
+"duration": 1.0,
+"texture": ExtResource("108_j36mg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("109_4vsic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("110_odpha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("111_5nusu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("112_1ffwe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("113_lq5di")
+}, {
+"duration": 1.0,
+"texture": ExtResource("114_pd5qg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("115_empih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("116_evi85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("117_kqxfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("118_vddbo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("119_2x67i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("120_eexl7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("121_wgbhk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("122_j4ryo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("123_2x8sn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("124_wbfl4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("125_uq7ei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("126_dn8b8")
+}],
+"loop": 1,
+"name": &"walk_south",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("127_capre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("128_mqm3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("129_w6pc0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("130_v1lor")
+}, {
+"duration": 1.0,
+"texture": ExtResource("131_yh0y7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("132_4hb4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("133_t7h2i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("134_370cy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("135_4l6h0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("136_5el3f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("137_nc3en")
+}, {
+"duration": 1.0,
+"texture": ExtResource("138_aa5c4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("139_w042k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("140_6yc4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("141_cdluo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("142_otgni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("143_q6orr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("144_i7b6d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("145_7uw08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("146_ltg6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("147_24ygf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("148_2hix4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("149_7vo2t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("150_7flfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("151_76u4v")
+}],
+"loop": 1,
+"name": &"walk_south_east",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("152_axwj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("153_hg8nm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("154_2lnhh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("155_5mkhh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("156_ba4ji")
+}, {
+"duration": 1.0,
+"texture": ExtResource("157_yp4fl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("158_6f82p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("159_ikpf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("160_bokjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("161_7n4hn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("162_2xa8k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("163_fwvrw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("164_qv6i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("165_hdjfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("166_k1mou")
+}, {
+"duration": 1.0,
+"texture": ExtResource("167_ilyxl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("168_s5co5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("169_15wqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("170_spli8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("171_8ceyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("172_je26i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("173_i32h2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("174_qqjpj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("175_fgtq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("176_ex0st")
+}],
+"loop": 1,
+"name": &"walk_south_west",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("177_47wtm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("178_t28mb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("179_jfke7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("180_4beok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("181_mvb8m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("182_vx1ww")
+}, {
+"duration": 1.0,
+"texture": ExtResource("183_6rvvh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("184_p1ajc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("185_00l0e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("186_rnttm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("187_21rh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("188_erukx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("189_umjaw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("190_ta6o1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("191_kktqu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("192_yo6e0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("193_6lhgs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("194_n3bej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("195_bos8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("196_oxpyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("197_v28eg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("198_oac0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("199_g13bk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("200_upktq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("201_0s2p0")
+}],
+"loop": 1,
+"name": &"walk_west",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mte7r"]
+radius = 35.0
+
+[node name="Spider2d_1" type="CharacterBody2D" unique_id=1448642855]
+z_index = 3
+collision_layer = 16
+collision_mask = 48
+script = ExtResource("1_ouwrt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=312675983]
+shape = SubResource("CircleShape2D_d66px")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1870366488]
+collision_layer = 256
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=536576985]
+shape = SubResource("CircleShape2D_sfkqh")
+
+[node name="BodyAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=858574464]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_sfkqh")
+animation = &"attack_east"
+speed_scale = 7.0
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1703766313]
+target_position = Vector2(60, 180)
+path_desired_distance = 15.0
+target_desired_distance = 30.0
+path_max_distance = 200.0
+navigation_layers = 2
+debug_enabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1168856335]
+stream = ExtResource("202_04a6f")
+bus = &"Effects"
+
+[node name="SelectionArea2D" type="Area2D" parent="." unique_id=1511551533]
+position = Vector2(0, 9)
+collision_layer = 2065
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SelectionArea2D" unique_id=114709259]
+shape = SubResource("CircleShape2D_mte7r")
+
+[connection signal="mouse_entered" from="SelectionArea2D" to="." method="_on_SelectionArea2d_mouse_entered"]
+[connection signal="mouse_exited" from="SelectionArea2D" to="." method="_on_SelectionArea2d_mouse_exited"]

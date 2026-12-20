@@ -16,13 +16,20 @@ static var GENERIC_BUILDING_ADDED: StringName = &"generic_building_added"
 #static var BUILDING_REMOVED: StringName = &"building_removed"
 ## Used by [O_BuildingRemovedObserver]
 static var BUILDING_IS_BEING_REMOVED: StringName = &"building_is_being_removed"
+# Used by [O_BuildingAddedObserver]
+# Emitted by [TestMap3D]
+static var ASSIGN_BUILDING_TO_ISLAND_REQUESTED: StringName = &"assign_building_to_island_requested"
+
+# Used by [O_BuildingMiscObserver]
+# Emitted by [MyTileMap]
+static var REMOVE_BUILDING_REL_FROM_TREE_REQUESTED: StringName = &"remove_building_rel_from_tree_requested"
+
 ## Used by [O_MiscObserver]
 static var ADD_COMPONENT_TO_ENTITY_REQUESTED: StringName = &"add_component_to_entity_requested"
 ## Used by [O_MiscObserver]
 static var ADD_COMPONENTS_TO_ENTITY_REQUESTED: StringName = &"add_components_to_entity_requested"
-# Used by [O_BuildingAddedObserver]
-# Emitted by [TestMap3D]
-static var ASSIGN_BUILDING_TO_ISLAND_REQUESTED: StringName = &"assign_building_to_island_requested"
+## Used by [O_MiscObserver]
+static var ADD_RELATIONSHIP_TO_ENTITY_REQUESTED: StringName = &"add_relationship_to_entity_requested"
 
 static var ASSIGN_FACTION_TO_ENTITIES_REQUESTED: StringName = &"assign_faction_to_entities_requested"
 

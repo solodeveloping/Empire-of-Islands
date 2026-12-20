@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://nnn6d1207r0r"
+path="res://.godot/imported/random2.wav-ed94f486ec28036e1a13eee11d8e7e5e.sample"
+
+[deps]
+
+source_file="res://Assets/OpenGameArt/artisticdude/RPG Sound Pack/misc/random2.wav"
+dest_files=["res://.godot/imported/random2.wav-ed94f486ec28036e1a13eee11d8e7e5e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

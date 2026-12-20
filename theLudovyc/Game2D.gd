@@ -7,6 +7,8 @@ const SHIP_BUILDER_BUOY_2D_1 = preload("uid://d4lnc7j4rr1cm")
 
 const TRADE_EXCHANGE_SUMMARY_FLOATING_UI_2D = preload("uid://cnqqefs5a1tsi")
 
+const BUILTIN_MAP_2D_1 = preload("uid://sfra0tbgfjju")
+
 # TODO: could be a bitflag or multiple enums
 enum PopUnitImmigrationSystem {
 	# Double everytime, otherwise it won't work
@@ -74,10 +76,11 @@ var default_builtin_resources_space_weight_ref_def: BuiltinResourcesSpaceWeightR
 @export
 var default_basic_trade_system_prices: BuiltinTradePriceList
 
-
-
 @export_flags_2d_physics
 var physics_visible_entity_layers_2d: int = 0
+
+@export_flags_2d_physics
+var physics_units_layers_2d: int = 0
 
 @export_category("Systems")
 
@@ -104,16 +107,29 @@ var enable_debug_display: bool = false
 @export
 var debug_display_names: bool = false
 
+@export
+var load_map: bool = true
+
+@export
+var enable_gui: bool = true
+
+#@export
+#var remove_ecs: bool = false
+
+@export
+var remove_fow: bool = false
+
+@export
+var is_fow_enabled: bool = true
+
+@export
+var enable_minimap: bool = true
 
 @onready var rtl := $CanvasLayer/RichTextLabel
-
-@onready var tm := %TileMap
 
 @onready var camera_2d: Camera2D = $Camera2D
 
 @onready var movement_2d: Movement2D = $Movement2D
-
-@onready var node_buildings := %Buildings
 
 @onready var event_bus: EventBus = $EventBus
 
@@ -125,8 +141,8 @@ var debug_display_names: bool = false
 @onready var the_storage: TheStorage = %TheStorage
 @onready var the_bank: TheBank = %TheBank
 @onready var the_factory: TheFactory = %TheFactory
-@onready var the_market: Node = %TheMarket
-@onready var the_builder: Node = %TheBuilder
+@onready var the_market: TheMarket = %TheMarket
+@onready var the_builder: TheBuilder = %TheBuilder
 @onready var the_population: ThePopulation = %ThePopulation
 @onready var the_cursor: TheCursor = %TheCursor
 @onready var the_nature: TheNature = %TheNature
@@ -158,19 +174,15 @@ var debug_display_names: bool = false
 @onready var loot_system: LootSystem = $ECS/World/Systems/physics/LootSystem
 @onready 
 var ship_production_system: ShipProductionSystem = $ECS/World/Systems/gameplay/ShipProductionSystem
-
-
-@onready var ground_layer: TileMapLayer = $ZSorter/TileMap/GroundLayer
+@onready var victory_system: VictorySystem = $ECS/World/Systems/gameplay/VictorySystem
 
 @onready var gui := $GUI
 @onready var pause_menu := %PauseMenu
 
-# TODO : move this elsewhere
-# plus checks, got exits etc
-@onready var exits: Node2D = $Exits
+@onready var fow_texture_rect: FOWTextureRect2D = $CanvasLayer/FOWTextureRect
+@onready var static_minimap_system_2d: StaticMinimapSystem2D = $StaticMinimapSystem2D
 
-# TODO: another system
-@onready var ship_2d: Ship2D_ECS = $ZSorter/Ship2d
+# TODO: open issue: navigation baking progress is not indicated
 
 const Trees_Destroy_Cost = 1
 
@@ -188,11 +200,76 @@ var current_island_for_building: Entity
 
 var default_basic_trade_system_prices_dict: Dictionary[int, BuiltinDefaultResourceTradePrice] = {}
 
+var map: BuiltinMap2D
+var tm: MyTileMap
+var node_buildings: Node2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if Engine.is_editor_hint():
 		return
 	
+	bind_event_bus()
+	
+	Global.use_ecs = USE_ECS
+	
+	# We ned it for the tilemap
+	ECS.world = world
+	
+	if load_map:
+		map = BUILTIN_MAP_2D_1.instantiate()
+		add_child(map)
+		map.initialize()
+		tm = map.tile_map
+		
+		ge_map_ship_spawner_2d.entries_containers = map.entries_container
+		ge_map_ship_spawner_2d.initialize()
+		
+		if is_fow_enabled and !remove_fow:
+			fow_texture_rect.tile_map_layer = map.ocean
+			fow_texture_rect.initialize()
+		static_minimap_system_2d.tile_map_layer = map.ground_layer
+		static_minimap_system_2d.initialize()
+		
+		the_builder.tilemap = map.tile_map
+		the_builder.ground_layer = map.ground_layer
+		the_builder.node_buildings = map.buildings
+		the_builder.node_buildings_preview = map.buildings_preview
+		
+		the_nature.tile_map = map.tile_map
+		the_nature.natural_resources = map.natural_resources
+		
+		node_buildings = map.buildings
+		
+		# FIXME: not ideal
+		map.tile_map.the_builder = the_builder
+	
+		# set camera limits
+		var pos_limits = tm.get_pos_limits()
+
+		camera_2d.pos_limit_top_left = pos_limits[0]
+		camera_2d.pos_limit_bot_right = pos_limits[1]
+		get_viewport().canvas_cull_mask = main_viewport_cull_mask
+	
+	if USE_ECS:
+		initialize_ecs()
+	else:
+		initialize_not_ecs()
+	
+	if !enable_gui:
+		remove_child(gui)
+	
+	if remove_fow:
+		fow_texture_rect.get_parent().remove_child(
+			fow_texture_rect
+		)
+	
+	if !enable_minimap:
+		static_minimap_system_2d.is_enabled = false
+	
+
+func bind_event_bus():
+	# FIXME: remove this? use Global?
 	# Initialize this for the other nodes
 	event_bus.send_use_ecs_changed.emit(
 		USE_ECS
@@ -226,31 +303,13 @@ func _ready():
 	event_bus.notify_market_menu_closed.connect(
 		_on_event_bus_notify_market_menu_closed
 	)
-	
-	Global.use_ecs = USE_ECS
-	
-	# tm.create_island("res://theLudovyc/singularity_40.json")
-	tm.create_minimap_from_gaea_layers()
-	tm.clear_overlay()
-	
-	# set camera limits
-	var pos_limits = tm.get_pos_limits()
-
-	camera_2d.pos_limit_top_left = pos_limits[0]
-	camera_2d.pos_limit_bot_right = pos_limits[1]
-	get_viewport().canvas_cull_mask = main_viewport_cull_mask
-	
-	#var warehouse_pos = Vector2.ZERO
-	if USE_ECS:
-		initialize_ecs()
-	else:
-		initialize_not_ecs()
+	event_bus.ask_plant_trees_around_selected_building.connect(
+		_on_event_bus_ask_plant_trees_around_selected_building
+	)
 
 func initialize_not_ecs():
 	
 	if SaveHelper.save_file_name_to_load.is_empty():
-		# the_builder.build_warehouse(Vector2(704, 320))
-
 		# add some initial resources
 		the_bank.money = 500
 
@@ -286,30 +345,29 @@ func initialize_not_ecs():
 	if the_builder.warehouse:
 		camera_2d.position = the_builder.warehouse.global_position
 	else:
-		var rect = ground_layer.get_used_rect()
-		var center = ground_layer.to_global(ground_layer.map_to_local(rect.get_center()))
-		camera_2d.position = center
+		camera_2d.position = map.get_center_global_position()
 	camera_2d.reset_smoothing()
 	
 	pause_menu.visibility_changed.connect(_on_PauseMenu_visibility_changed)
 
 func initialize_ecs():
 	# FIXME: this is common
-	var rect = ground_layer.get_used_rect()
-	var center = ground_layer.to_global(
-		ground_layer.map_to_local(rect.get_center())
-	)
-	camera_2d.position = center
-	camera_2d.reset_smoothing()
+	if map:
+		var center = map.get_center_global_position()
+		camera_2d.position = center
+		camera_2d.reset_smoothing()
 	
-	pause_menu.visibility_changed.connect(_on_PauseMenu_visibility_changed)
-
+	pause_menu.visibility_changed.connect(
+		_on_PauseMenu_visibility_changed
+	)
+	
 	Global.physics_visible_entity_layers_2d = physics_visible_entity_layers_2d
+	Global.physics_units_layers_2d = physics_units_layers_2d
 	
 	# TODO: we could have ECS ticker too
 	the_ticker.stop()
 	
-	ECS.world = world
+	#ECS.world = world
 	
 	StaticFactions.local_player_faction_id = local_player_faction_index
 	
@@ -407,6 +465,7 @@ func initialize_ecs():
 	Global.local_player_faction = local_player_faction
 	Global.local_player_c_faction = local_player_c_faction
 	Global.local_player_storage = local_player_storage
+	Global.faction_entities = faction_entities
 	
 	gm_storage_evolution_sampler.storage = local_player_storage
 	gm_storage_evolution_sampler.local_player_c_faction = local_player_c_faction
@@ -469,7 +528,7 @@ func initialize_ecs():
 		trade.item_name = Resources.get_resource_name(
 			trade.resource_id
 		)
-		trade.enabled = false
+		trade.enabled = true
 		trade.res_icon_normal = resource_def.normal_icon
 		trade.res_icon_disabled = resource_def.grey_icon
 		
@@ -499,7 +558,7 @@ func initialize_ecs():
 		default_builtin_resources_space_weight_ref_def
 	)
 	
-	# TODONOW : we need to do this for every factions
+	# TODO: we need to do this for every factions
 	
 	var local_c_faction: C_Faction = local_player_faction.get_component(
 		C_Faction
@@ -547,10 +606,6 @@ func initialize_ecs():
 	# TODO: other global_trades for factions
 	# use the ref
 	
-	# TODO?
-	#map = default_map.map_scene.instantiate()
-	#add_child(map)
-	
 	event_bus.send_local_player_faction_id_changed.emit(
 		local_player_faction_index,
 	)
@@ -569,22 +624,8 @@ func initialize_ecs():
 	])
 	ECS.world.add_entity(current_island_for_building)
 	
-	ship_2d.add_relationship(
-		Rels.create_belongs_to_faction(
-			local_player_faction
-		)
-	)
-	ship_2d.add_component(
-		C_LocalFaction.new(),
-	)
-	
-	ECS.world.add_entity(
-		ship_2d
-	)
-	ship_2d.set_meta(
-		StaticFactions.BELONGS_TO_LOCAL_PLAYER_META,
-		true
-	)
+	if map:
+		map.initialize_ecs_entities()
 	
 	# More events
 	bind_ecs_events()
@@ -595,20 +636,13 @@ func initialize_ecs():
 	
 	event_bus.send_city_name_changed.emit("My First City")
 	
-	# FIXME: this will need to be defined in the map
-	for exit in exits.get_children():
-		if exit is Entity:
-			ECS.world.add_entity(exit)
-		else:
-			push_error("exit is not an Entity")
-	
 	# TODO: adapt to 2D
 	if building_list_definition == null:
 		push_warning("building_list_definition is null")
 	the_buildings_cost.set_costs(
 		building_list_definition,
 	)
-	
+	Global.building_list_definition = building_list_definition
 	
 	audio_player.start_in_game_music()
 	
@@ -638,39 +672,6 @@ func bind_ecs_events():
 	feed_system.island_population_changed.connect(
 		_on_FeedSystem_island_population_changed
 	)
-	feed_system.pop_units_died.connect(
-		_on_FeedSystem_pop_units_died
-	)
-	feed_system.workers_died.connect(
-		_on_FeedSystem_workers_died
-	)
-	
-	o_population_observer.new_pop_unit_joined.connect(
-		_on_OPopulationObserver_new_pop_unit_joined
-	)
-	o_population_observer.pop_unit_found_work.connect(
-		_on_OPopulationObserver_pop_unit_found_work
-	)
-	o_population_observer.pop_unit_left_work.connect(
-		_on_OPopulationObserver_pop_unit_left_work
-	)
-	
-	o_building_added_observer.housing_capacity_increased.connect(
-		_on_OBuildingAddedObserver_housing_capacity_increased
-	)
-	o_building_added_observer.pop_unit_found_work.connect(
-		_on_OBuildingAddedObserver_pop_unit_found_work
-	)
-	o_building_added_observer.workers_capacity_increased.connect(
-		_on_OBuildingAddedObserver_workers_capacity_increased
-	)
-	
-	o_building_removed_observer.housing_capacity_decreased.connect(
-		_on_OBuildingRemovedObserver_housing_capacity_decreased
-	)
-	o_building_removed_observer.workers_capacity_decreased.connect(
-		_on_OBuildingRemovedObserver_workers_capacity_decreased
-	)
 	
 	o_ship_misc_observer.island_population_changed.connect(
 		_on_OShipMiscObserver_island_population_changed
@@ -690,6 +691,10 @@ func bind_ecs_events():
 	
 	ship_production_system.produced_ships.connect(
 		_on_ShipProductionSystem_produced_ships
+	)
+	
+	victory_system.player_has_won.connect(
+		_on_victory_system_player_has_won
 	)
 	
 
@@ -772,34 +777,78 @@ func initialize_storage_ecs():
 	)
 	
 
-# return [money_cost, [[Resources.Types, cost], ...]]
 func get_building_total_cost(
 	building_id: int,
 	trees_to_destroy
-) -> Array:
+) -> BuildingBuildCost:
+	var result: BuildingBuildCost = BuildingBuildCost.new()
+	
+	result.has_all_the_resources = true
+	
 	var trees_to_destroy_final_cost := 0
 	
 	if trees_to_destroy > 0:
 		trees_to_destroy_final_cost = trees_to_destroy * Trees_Destroy_Cost
 	
-	var building_cost = Buildings.get_building_cost(building_id).duplicate(true)
+	var building_cost: Array = Buildings.get_building_cost(building_id).duplicate(true)
 	
 	if building_cost.is_empty():
-		return [-trees_to_destroy_final_cost, []]
-		
+		result.costs.push_back(
+			CostAndAvailability.new(
+				Resources.Types.Gold,
+				-trees_to_destroy_final_cost
+			)
+		)
+		return result
+	
+	var added_gold_cost: bool = false
 	for i in range(building_cost.size()):
 		var cost = building_cost[i]
 			
 		cost[1] *= -1
+		
+		var has_enough: bool = false
 			
-		if trees_to_destroy > 0 and (cost[0] == Resources.Types.Wood):
+		if trees_to_destroy > 0 and (cost[0] == Resources.Types.Gold):
 			cost[1] += trees_to_destroy
+			added_gold_cost = true
+		
+		if cost[0] == Resources.Types.Gold:
+			has_enough = abs(cost[0]) <= the_bank.money
+		else:
+			has_enough = abs(cost[1]) <= the_storage.storage.get(cost[0], 0)
+		
+		var cost_: CostAndAvailability = CostAndAvailability.new(
+			cost[0],
+			cost[1],
+			has_enough,
+		)
+		
+		result.costs.push_back(cost_)
+		
+		if !has_enough:
+			result.has_all_the_resources = false
 	
-	return [-trees_to_destroy_final_cost, building_cost]
+	if trees_to_destroy > 0 and !added_gold_cost:
+		var has_enough = abs(trees_to_destroy) <= the_bank.money
+		result.costs.push_front(
+			CostAndAvailability.new(
+				Resources.Types.Gold,
+				-trees_to_destroy_final_cost,
+				has_enough,
+			)
+		)
+		if !has_enough:
+			result.has_all_the_resources = false
+	
+	return result
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if Engine.is_editor_hint():
+		return
+	
+	if !tm:
 		return
 	
 	# FIXME: improve this
@@ -813,10 +862,10 @@ func _process(delta):
 		world.process(delta, 'debug')
 	
 	var mouse_pos: Vector2 = get_global_mouse_position()
-	var mouse_local_tilemap : Vector2 = tm.ground_layer.to_local(
+	var mouse_local_tilemap: Vector2 = tm.ground_layer.to_local(
 		mouse_pos
 	)
-	var tile_pos : Vector2 = tm.ground_layer.local_to_map(
+	var tile_pos: Vector2 = tm.ground_layer.local_to_map(
 		mouse_local_tilemap
 	)
 	
@@ -870,25 +919,34 @@ func _process(delta):
 				tile_pos
 			)
 		
-		#print("trees_to_destroy %s" % [
-			#trees_to_destroy,
-		#])
+		#if building_id == Buildings.Ids.Lookout:
+			#print("trees_to_destroy %s" % [
+				#trees_to_destroy,
+			#])
 		
 		# TODO: use ECS
 		var max_range = Buildings.get_dependency_max_range(
 			the_cursor.cursor_entity.building_id
 		)
 		if max_range != -1:
+			# overlay
 			tm.show_affected_area_of_building(
 				the_cursor.cursor_entity,
 				max_range
 			)
 		else:
-			tm.show_area_of_building(the_cursor.cursor_entity)
+			# overlay
+			tm.show_area_of_building(
+				the_cursor.cursor_entity,
+				trees_to_destroy,
+			)
 		
 		if trees_to_destroy < 0 or is_pos_visible == false:
 			#print("trees_to_destroy < 0 or is_pos_visible == false")
-			the_cursor.cursor_entity.modulate = Color(Color.RED, 0.6)
+			the_cursor.cursor_entity.modulate = Color(
+				Color.RED,
+				0.6,
+			)
 			
 			gui.set_rtl_visibility(false)
 			
@@ -949,14 +1007,12 @@ func handle_building_under_mouse_not_ecs(
 	trees_to_destroy: int,
 	tile_pos: Vector2
 ):
-	var building_total_cost = get_building_total_cost(building_id, trees_to_destroy)
-
-	# TODO: is it red if we don't have the resources?
-	if (
-		(building_total_cost[0] >= 0 or
-		(building_total_cost[0] < 0 and abs(building_total_cost[0]) < the_bank.money))
-		and the_storage.has_resources_to_construct_building(building_total_cost[1])
-	):
+	var building_total_cost: BuildingBuildCost = get_building_total_cost(
+		building_id,
+		trees_to_destroy
+	)
+	
+	if (building_total_cost.has_all_the_resources):
 		gui.set_rtl_info_buiding_info(building_total_cost)
 		gui.set_rtl_visibility(true)
 		
@@ -978,7 +1034,7 @@ func handle_building_under_mouse_not_ecs(
 
 func build_building_not_ecs(
 	building_id: int,
-	building_total_cost: Array,
+	building_total_cost: BuildingBuildCost,
 	tile_pos: Vector2
 ):
 	match Buildings.get_building_type(building_id):
@@ -997,9 +1053,15 @@ func build_building_not_ecs(
 				Buildings.get_max_workers(building_id)
 			)
 	
-	the_bank.money += building_total_cost[0]
-
-	the_storage.conclude_building_construction(building_total_cost[1])
+	for cost in building_total_cost.costs:
+		if cost.resource_id == Resources.Types.Gold:
+			the_bank.money += cost.cost
+		else:
+			the_storage.add_resource(
+				cost.resource_id,
+				cost.cost,
+			)
+	
 	the_builder.conclude_building_construction(the_cursor.cursor_entity)
 	the_nature.conclude_building_construction(
 		the_cursor.cursor_entity,
@@ -1024,7 +1086,36 @@ func handle_building_under_mouse_ecs(
 	tile_pos: Vector2,
 	is_pos_visible: bool,
 ):
+	# Info: this is the label under the mouse cursor
 	#gui.set_rtl_info_buiding_info(building_total_cost)
+	var costs: BuildingBuildCost = the_buildings_cost.get_building_costs_with_availability2(
+		building_id,
+		trees_to_destroy,
+	)
+	
+	if building_id == Buildings.Ids.Lumberjack:
+		var tree_count: int = tm.get_tree_count_for_lumberjack(
+			the_cursor.cursor_entity,
+		)
+		
+		costs.is_exploiting_trees = true
+		costs.area_tree_count = tree_count
+		
+		gui.set_rtl_info_buiding_info(costs)
+		
+	elif building_id == Buildings.Ids.Fishery:
+		var fish_count: int = tm.get_fish_count_for_fishery(
+			the_cursor.cursor_entity,
+		)
+		
+		costs.is_exploiting_fishes = true
+		costs.area_fish_count = fish_count
+		
+		gui.set_rtl_info_buiding_info(costs)
+		
+	else:
+		gui.set_rtl_info_buiding_info(costs)
+		
 	gui.set_rtl_visibility(true)
 	
 	if trees_to_destroy > 0:
@@ -1034,9 +1125,11 @@ func handle_building_under_mouse_ecs(
 	
 	if (
 			not the_cursor.cursor_entity_wait_release
-			# This is left click
 			and Input.is_action_just_pressed("left_click")
 		):
+			# FIXME: can't use get_viewport().set_input_as_handled()
+			# Need to be in _input or _unhandled_input
+			
 			try_build_building_ecs(
 				building_id,
 				tile_pos,
@@ -1046,6 +1139,7 @@ func try_build_building_ecs(
 	building_id: int,
 	tile_pos: Vector2
 ):
+	print("try_build_building_ecs")
 	var has_resources = has_resources_to_construct_building(
 		current_building_def
 	)
@@ -1092,17 +1186,82 @@ func try_build_building_ecs(
 		the_cursor.cursor_entity,
 		tile_pos
 	)
-
+	
 	event_bus.send_building_created.emit(building_id)
-
-	tm.build_entityStatic(the_cursor.cursor_entity, tile_pos)
-
+	
+	tm.build_entityStatic(
+		the_cursor.cursor_entity,
+		tile_pos
+	)
+	
+	# TODO: make it an option
+	var tree_slots: Array[SlotProduction] = []
+	var fish_slots: Array[SlotProduction] = []
+	if building_id == Buildings.Ids.Lumberjack:
+		tree_slots = _spanw_trees_or_assign_around_building(
+			the_cursor.cursor_entity,
+			current_building,
+		)
+	elif building_id == Buildings.Ids.Fishery:
+		var range_: int = Buildings.get_dependency_max_range(
+			Buildings.Ids.Fishery
+		)
+		var center = map.get_cell_position(
+			the_cursor.cursor_entity.global_position
+		)
+		var top_left_building = tm.entityStatic_get_top_left_tile(
+			the_cursor.cursor_entity,
+			center
+		)
+		
+		var top_left_tile = top_left_building - Vector2i(
+			range_,
+			range_
+		)
+		var max_x: int = the_cursor.cursor_entity.width + range_ * 2
+		var max_y: int = the_cursor.cursor_entity.height + range_ * 2
+		#print("coords %s %s %s" % [
+			#top_left_tile,
+			#max_x,
+			#max_y,
+		#])
+		for x in max_x:
+			for y in max_y:
+				var tile_coord = top_left_tile + Vector2i(x, y)
+				var type: MyMap.Minimap_Cell_Type = tm.minimap_get_cell(
+					tile_coord
+				)
+				if type == MyMap.Minimap_Cell_Type.Fish:
+					print("is_fish")
+					var fish_entity: Entity = tm.get_fish_entity_at_pos(
+						tile_coord
+					)
+					if !fish_entity.has_relationship(Rels.belongs_to):
+						print("add_relationship")
+						fish_slots.push_back(
+							SlotProduction.new(
+								3,
+								Resources.Types.Fish,
+								1,
+							)
+						)
+						ECSEvents.emit_event(
+							ECSEvents.ADD_RELATIONSHIP_TO_ENTITY_REQUESTED,
+							{
+								"entity": fish_entity,
+								"relationship": Rels.create_belongs_to(
+									current_building
+								),
+							}
+						)
+	
 	gui.set_rtl_visibility(false)
 	
 	if current_building.has_method("set_visual_node"):
 		current_building.set_visual_node(the_cursor.cursor_entity)
 	else:
 		push_error("building needs method set_visual_node")
+	
 	the_cursor.cursor_entity.set_entity_node(
 		current_building
 	)
@@ -1131,12 +1290,16 @@ func try_build_building_ecs(
 			for building: Entity in buildings:
 				if building.has_component(C_MainSquare):
 					if building.has_component(C_Range):
-						var trans: C_Transform2D = building.get_component(C_Transform2D)
-						var range_: C_Range = building.get_component(C_Range)
-						var dist = current_building.global_position.distance_to(
-							trans.transform.origin
+						var c_trans: C_Transform2D = building.get_component(
+							C_Transform2D
 						)
-						if dist <= range_.value:
+						var c_range: C_Range = building.get_component(
+							C_Range
+						)
+						var dist = current_building.global_position.distance_to(
+							c_trans.transform.origin
+						)
+						if dist <= c_range.value:
 							print("found a main square")
 							found_a_main_square = true
 							current_building.add_relationship(
@@ -1148,8 +1311,6 @@ func try_build_building_ecs(
 		
 		Buildings.Ids.Warehouse,\
 		Buildings.Ids.ShipBuilder,\
-		Buildings.Ids.Lumberjack,\
-		Buildings.Ids.Fishery,\
 		Buildings.Ids.HunterTent, \
 		Buildings.Ids.MainSquare, \
 		Buildings.Ids.ClayPit, \
@@ -1189,17 +1350,43 @@ func try_build_building_ecs(
 		
 		Buildings.Ids.Farm:
 			pass
+			
+		Buildings.Ids.Fishery:
+			print("fish_slots %s" % [
+				fish_slots.size(),
+			])
+			current_building.add_component(
+				C_SlotProduction.new(
+					0,
+					fish_slots.size(),
+					Resources.Types.Fish,
+					1,
+					fish_slots,
+				)
+			)
+		
+		Buildings.Ids.Lumberjack:
+			current_building.add_component(
+				C_SlotProduction.new(
+					0,
+					tree_slots.size(),
+					Resources.Types.Plank,
+					1,
+					tree_slots,
+				)
+			)
 		
 		Buildings.Ids.Pasture:
 			# Info: we need to be an extension for the ECS production to work
 			# TODO: do we use this?
 			var farm_like_buildings = ECS.world.query.with_all([
-				C_CanExtendFarm,
-				C_RangeBox,
+					C_CanExtendFarm,
+					C_RangeBox,
+					C_LocalFaction,
 				])\
-				.with_relationship([
-					Rels.create_belongs_to_faction(local_player_faction)
-				])\
+				#.with_relationship([
+					#Rels.create_belongs_to_faction(local_player_faction)
+				#])\
 				.execute()
 			
 			var building_: Node2D = current_building as Variant as Node2D
@@ -1472,6 +1659,7 @@ func try_build_building_ecs(
 func _physics_is_position_inside_discovered_area(
 	world_position: Vector2
 ):
+	# TODO: make an util for this
 	var circle := CircleShape2D.new()
 	# TODO: make it a parameter
 	circle.radius = 250.0
@@ -1483,7 +1671,9 @@ func _physics_is_position_inside_discovered_area(
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
 
-	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_shape(query)
+	var hits: Array[Dictionary] = get_world_2d().direct_space_state.intersect_shape(
+		query
+	)
 
 	if hits.is_empty():
 		return false
@@ -1563,18 +1753,26 @@ func handle_coastal_building(tile_pos: Vector2i) -> int:
 
 func _on_EventBus_ask_create_building(building_id: Buildings.Ids):
 	if USE_ECS:
-		_handle_create_building_ecs(building_id)
+		_handle_ask_create_building_ecs(building_id)
 	else:
-		_handle_create_building_not_ecs(building_id)
+		_handle_ask_create_building_not_ecs(building_id)
 	
-func _handle_create_building_not_ecs(building_id: Buildings.Ids):
-	the_cursor.cursor_entity = the_builder.instantiate_building(building_id)
+func _handle_ask_create_building_not_ecs(building_id: Buildings.Ids):
+	the_cursor.cursor_entity = the_builder.instantiate_building(
+		building_id
+	)
 	the_cursor.cursor_entity_wait_release = true
-	the_cursor.cursor_entity.modulate = Color(Color.RED, 0.6)
+	# TODO: make it a variable or setting
+	the_cursor.cursor_entity.modulate = Color(
+		Color.RED,
+		0.6
+	)
 	
 	tm.show_constructible_area_on_overlay(building_id)
 	
-func _handle_create_building_ecs(building_id: Buildings.Ids):
+func _handle_ask_create_building_ecs(
+	building_id: Buildings.Ids
+):
 	#if current_building:
 		#cancel_build_current_building()
 	
@@ -1629,6 +1827,7 @@ func _handle_create_building_ecs(building_id: Buildings.Ids):
 	
 	#freeze_building_location = false
 	
+	# FIXME: this is terrible
 	current_building = current_building_def.scene_2d.instantiate()
 	
 	if current_building == null:
@@ -1636,10 +1835,13 @@ func _handle_create_building_ecs(building_id: Buildings.Ids):
 		audio_player.play_invalid_construction()
 		return
 	
-	the_cursor.cursor_entity = the_builder.instantiate_building(building_id)
+	the_cursor.cursor_entity = the_builder.instantiate_building(
+		building_id
+	)
 	the_cursor.cursor_entity_wait_release = true
 	the_cursor.cursor_entity.modulate = Color(Color.RED, 0.6)
 	
+	# This is for the farms
 	tm.show_constructible_area_on_overlay(building_id)
 	
 
@@ -1652,15 +1854,11 @@ func _on_EventBus_ask_deselect_building():
 		current_selected_building.deselect()
 		current_selected_building = null
 
-func _on_EventBus_ask_select_warehouse():
-	if the_builder.warehouse:
-		current_selected_building = the_builder.warehouse
-		
-		the_builder.warehouse.select()
-
 # Remove, delete, destroy
 func _on_EventBus_ask_demolish_current_building():
 	print("_on_EventBus_ask_demolish_current_building")
+	# TODO: could auto regrow trees for the lumberjack
+	# and reassign trees
 	if USE_ECS:
 		demolish_current_building_ecs()
 	else:
@@ -1718,7 +1916,9 @@ func demolish_current_building_not_ecs():
 	# FIXME : maybe this should be done elsewhere
 	# But, the building needs to have been removed first
 	if dependencies.size() > 0:
-		var existing_buildings = the_builder.get_buildings_of_id(building_id)
+		var existing_buildings = the_builder.get_buildings_of_id(
+			building_id
+		)
 		if existing_buildings.size() == 0:
 			for dep in dependencies:
 				the_factory.rem_workers(
@@ -1749,6 +1949,7 @@ func demolish_current_building_not_ecs():
 	event_bus.send_current_building_demolished.emit()
 
 func demolish_current_building_ecs():
+	print()
 	print("demolish_current_building_ecs")
 	# This put back the right ground tile
 	tm.demolish_building(current_selected_building)
@@ -1771,13 +1972,31 @@ func demolish_current_building_ecs():
 	entity.enabled = false
 	
 	# FIXME: if there is a disconnect, this could break
-	var c_housing: C_HousingCapacity = entity.get_component(C_HousingCapacity)
+	var c_housing: C_HousingCapacity = entity.get_component(
+		C_HousingCapacity
+	)
 	if c_housing and c_housing.current > 0:
 		var pop_units = ECS.world.query\
 			#.with_all([C_PopUnit])\
-			.with_relationship([Rels.create_lives_in(entity)])\
+			.with_relationship([
+				Rels.create_lives_in(entity)
+			])\
 			.execute()\
 			.duplicate()
+		
+		print("found %s pop_units living in building %s" % [
+			pop_units.size(),
+			entity.get_path(),
+		])
+		
+		if pop_units.size() != c_housing.current:
+			push_error("pop_units.size() != c_housing.current %s %s %s" % [
+				pop_units.size(),
+				c_housing.current,
+				entity.get_path(),
+			])
+			assert(pop_units.size() == c_housing.current)
+		
 		if !pop_units.is_empty():
 			#o_population_observer.find_and_assign_housing_to_pop_units(
 				#pop_units,
@@ -1794,13 +2013,36 @@ func demolish_current_building_ecs():
 			printerr("could not find pop_units")
 			pass
 	
-	var c_production: C_Production = entity.get_component(C_Production)
-	if c_production:
+	var c_worker_req: C_WorkerRequirement = entity.get_component(
+		C_WorkerRequirement
+	)
+	if c_worker_req:
 		var pop_units = ECS.world.query\
 			#.with_all([C_PopUnit])\
-			.with_relationship([Rels.create_works_at(entity)])\
+			.with_relationship([
+				Rels.create_works_at(entity)
+			])\
 			.execute()\
 			.duplicate()
+		
+		print("found %s pop_units working in building %s" % [
+			pop_units.size(),
+			entity.get_path(),
+		])
+		
+		var c_workers: C_Workers = entity.get_component(
+			C_Workers
+		)
+		var worker_count = c_workers.get_total_worker_count()
+		#var req_count = c_worker_req.get_total_requirement_count()
+		if pop_units.size() != worker_count:
+			push_error("pop_units.size() != worker_count %s %s %s" % [
+				pop_units.size(),
+				worker_count,
+				entity.get_path(),
+			])
+			assert(pop_units.size() == worker_count)
+		
 		if !pop_units.is_empty():
 			#o_population_observer.find_and_assign_production_building_to_pop_units(
 				#pop_units,
@@ -1837,270 +2079,39 @@ func demolish_current_building_ecs():
 func identify_node_below_mouse():
 	push_error("not implemented")
 
-#region "populations"
-
-# FIXME: have to update it all the time
-# If forget: it breaks
-
-# TODO: we'll have to make this per city / island
-
-# TODO : it's shit for now, worker does not work
-# Need population vs needed
-# FIXME: can't use population because of call to the_factory
-var populations: Array[int] = [0, 0, 0, 0, 0]:
-	set(value):
-		populations = value
-		#notify_population_updated()
-
-var housing_capacities: Array[int] = [0, 0, 0, 0, 0]:
-	set(value):
-		housing_capacities = value
-		#notify_housing_capacity_updated()
-
-var workers: Array[int] = [0, 0, 0, 0, 0]:
-	set(value):
-		workers = value
-		#notify_workers_updated()
-
-var worker_capacities: Array[int] = [0, 0, 0, 0, 0]:
-	set(value):
-		worker_capacities = value
-		#notify_worker_capacities_updated()
-
-func population_increase(population_type: Populations.Types, amount: int):
-	populations[population_type] += amount
-	#notify_population_updated()
-
-func population_decrease(population_type: Populations.Types, amount: int):
-	populations[population_type] -= amount
-	#notify_population_updated()
-
-func notify_population_updated():
-	# FIXME: should we duplicate it
-	# just put a warning?
-	event_bus.population_updated.emit(populations)
-
-func housing_capacity_increase(population_type: Populations.Types, amount: int):
-	housing_capacities[population_type] += amount
-	#notify_housing_capacity_updated()
-
-func housing_capacity_decrease(population_type: Populations.Types, amount: int):
-	housing_capacities[population_type] -= amount
-	#notify_housing_capacity_updated()
-
-func notify_housing_capacity_updated():
-	event_bus.housing_capacity_updated.emit(housing_capacities)
-
-func workers_increase(population_type: Populations.Types, amount: int):
-	workers[population_type] += amount
-	#notify_workers_updated()
-
-func workers_decrease(population_type: Populations.Types, amount: int):
-	workers[population_type] -= amount
-	#notify_workers_updated()
-
-func notify_workers_updated():
-	event_bus.available_workers_updated.emit(
-		workers
+func _on_event_bus_ask_plant_trees_around_selected_building():
+	print()
+	print("_on_event_bus_ask_plant_trees_around_selected_building")
+	if current_selected_building == null:
+		print("current_selected_building == null")
+		push_warning("current_selected_building == null")
+		return
+	
+	var building: Entity = current_selected_building.entity_node
+	
+	var tree_slots: Array[SlotProduction] = _spanw_trees_or_assign_around_building(
+		current_selected_building,
+		building,
 	)
-
-func worker_capacities_increase(population_type: Populations.Types, amount: int):
-	worker_capacities[population_type] += amount
-	#notify_worker_capacities_updated()
-
-func worker_capacities_decrease(population_type: Populations.Types, amount: int):
-	worker_capacities[population_type] -= amount
-	#notify_worker_capacities_updated()
-
-func notify_worker_capacities_updated():
-	event_bus.worker_capacities_updated.emit(
-		worker_capacities
+	
+	if tree_slots.size() == 0:
+		print("tree_slots.size() == 0")
+		return
+	
+	var c_slot_production: C_SlotProduction = building.get_component(
+		C_SlotProduction
 	)
-
-func _on_OPopulationObserver_new_pop_unit_joined(
-	pop_type: int,
-	island: Entity,
-) -> void:
-	print("Game2D:_on_OPopulationObserver_new_pop_unit_joined")
-	if island == current_island_for_building:
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.population_updated.emit(
-				summary.populations
-			)
-	population_increase(pop_type, 1)
-
-func _on_OBuildingAddedObserver_housing_capacity_increased(
-	pop_type: int,
-	amount: int,
-	island: Entity,
-) -> void:
-	if island == current_island_for_building:
-		print("current island housing_capacity_increased")
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.housing_capacity_updated.emit(
-				summary.housing_capacities
-			)
-			
-	housing_capacity_increase(
-		pop_type,
-		amount,
-	)
-
-func _on_OBuildingAddedObserver_pop_unit_found_work(
-	pop_type: int,
-	island: Entity
-) -> void:
-	_handle_pop_unit_found_work(
-		pop_type,
-		island,
-	)
-
-func _on_OPopulationObserver_pop_unit_found_work(
-	pop_type: int,
-	island: Entity,
-) -> void:
-	_handle_pop_unit_found_work(
-		pop_type,
-		island,
-	)
-
-func _handle_pop_unit_found_work(
-	pop_type: int,
-	island: Entity,
-):
-	if island == current_island_for_building:
-		print("current island workers increased")
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.available_workers_updated.emit(
-				summary.workers
-			)
-	workers_increase(pop_type, 1)
-
-# FIXME: could pass the C_PopulationSummary
-func _on_OPopulationObserver_pop_unit_left_work(
-	pop_type: int,
-	island: Entity
-) -> void:
-	if island == current_island_for_building:
-		print("current island workers decreased")
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.available_workers_updated.emit(
-				summary.workers
-			)
-	workers_decrease(pop_type, 1)
-
-func _on_OBuildingAddedObserver_workers_capacity_increased(
-	pop_type: int,
-	amount: int,
-	island: Entity,
-) -> void:
-	if island == current_island_for_building:
-		print("current island workers_capacity_increased")
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.worker_capacities_updated.emit(
-				summary.worker_capacities
-			)
-		
-	worker_capacities_increase(
-		pop_type,
-		amount,
-	)
-
-func _on_OBuildingRemovedObserver_housing_capacity_decreased(
-	pop_type: int,
-	amount: int,
-	island: Entity
-) -> void:
-	if island == current_island_for_building:
-		print("current island housing_capacity_decreased")
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.housing_capacity_updated.emit(
-				summary.housing_capacities
-			)
-			
-	housing_capacity_decrease(
-		pop_type,
-		amount,
-	)
-
-func _on_OBuildingRemovedObserver_workers_capacity_decreased(
-	pop_type: int,
-	amount: int,
-	island: Entity
-) -> void:
-	if island == current_island_for_building:
-		print("current island workers_capacity_decreased")
-		var summary: C_PopulationSummary = island.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.worker_capacities_updated.emit(
-				summary.worker_capacities
-			)
-		
-	worker_capacities_decrease(
-		pop_type,
-		amount,
-	)
-
-func notify_summary_changed():
-	if current_island_for_building:
-		var summary: C_PopulationSummary = current_island_for_building.get_component(
-			C_PopulationSummary
-		)
-		if summary:
-			event_bus.population_updated.emit(
-				summary.populations
-			)
-			event_bus.housing_capacity_updated.emit(
-				summary.housing_capacities
-			)
-			event_bus.available_workers_updated.emit(
-				summary.workers
-			)
-			event_bus.worker_capacities_updated.emit(
-				summary.worker_capacities
-			)
-		var c_island: C_Island = current_island_for_building.get_component(C_Island)
-		if c_island:
-			event_bus.send_city_name_changed.emit(
-				c_island.island_name,
-			)
-			event_bus.send_mouse_over_object_changed.emit(
-				c_island.island_name,
-				current_island_for_building,
+	if c_slot_production:
+		for slot in tree_slots:
+			c_slot_production.add_slot(
+				slot
 			)
 	else:
-		event_bus.population_updated.emit(
-			[0,0,0,0]
-		)
-		event_bus.housing_capacity_updated.emit(
-			[0,0,0,0]
-		)
-		event_bus.available_workers_updated.emit(
-			[0,0,0,0]
-		)
-		event_bus.worker_capacities_updated.emit(
-			[0,0,0,0]
-		)
+		push_error("!c_slot_production")
+	
+
+#region "populations"
+
 
 #endregion
 
@@ -2134,7 +2145,7 @@ func _on_ProductionSystem_produced_resources(
 	var offset_limit_minus_x: int = 40
 	var offset_limit_plus_x: int = 30
 	
-	for change_per_building: ProductionChangeDef in changes.list:
+	for change_per_building: ProductionChangeDef in changes.changes_per_buiding.values():
 		if change_per_building.gold_change != 0:
 			_show_resource_change(
 				Resources.Types.Gold,
@@ -2197,28 +2208,6 @@ func _on_FeedSystem_consumed_resources(changes_per_faction: Dictionary[int, Dict
 				continue
 			event_bus.send_resource_updated.emit(
 				key, quantity.quantity
-			)
-
-func _on_FeedSystem_pop_units_died(
-	changes_per_faction: Dictionary[int, Dictionary]
-) -> void:
-	print("_on_FeedSystem_pop_units_died")
-	for changes: Dictionary[int, int] in changes_per_faction.values():
-		for key in changes.keys():
-			population_decrease(
-				key,
-				changes.get(key)
-			)
-
-func _on_FeedSystem_workers_died(
-	changes_per_faction: Dictionary[int, Dictionary]
-) -> void:
-	print("_on_FeedSystem_workers_died")
-	for changes: Dictionary[int, int] in changes_per_faction.values():
-		for key in changes.keys():
-			workers_decrease(
-				key,
-				changes.get(key)
 			)
 
 func _on_FeedSystem_island_population_changed(
@@ -2524,3 +2513,93 @@ func _on_ShipProductionSystem_produced_ships(
 		ge_map_ship_spawner_2d.spawn_ship(
 			change
 		)
+	
+func _spanw_trees_or_assign_around_building(
+	building_2d: Building2D,
+	buiding: Entity,
+) -> Array[SlotProduction]:
+	print("spawning trees")
+	
+	var tree_slots: Array[SlotProduction] = []
+	
+	var range_: int = Buildings.get_dependency_max_range(
+		Buildings.Ids.Lumberjack
+	)
+	var center = map.get_cell_position(
+		building_2d.global_position
+	)
+	var top_left_building = tm.entityStatic_get_top_left_tile(
+		building_2d,
+		center
+	)
+	
+	var top_left_tile = top_left_building - Vector2i(
+		range_,
+		range_
+	)
+	var max_x: int = building_2d.width + range_ * 2
+	var max_y: int = building_2d.height + range_ * 2
+	#print("coords %s %s %s" % [
+		#top_left_tile,
+		#max_x,
+		#max_y,
+	#])
+	for x in max_x:
+		for y in max_y:
+			var tile_coord = top_left_tile + Vector2i(x, y)
+			var type: MyMap.Minimap_Cell_Type = tm.minimap_get_cell(
+				tile_coord
+			)
+			if type == MyMap.Minimap_Cell_Type.Ground:
+				map.spawn_tree_not_editor(
+					tile_coord,
+				)
+				tree_slots.push_back(
+					SlotProduction.new(
+						# TODO: this should be a setting
+						3,
+						Resources.Types.Plank,
+						1,
+					)
+				)
+				var tree_entity: Entity = tm.create_tree_entity_at_pos(
+					tile_coord
+				)
+				ECSEvents.emit_event(
+					ECSEvents.ADD_RELATIONSHIP_TO_ENTITY_REQUESTED,
+					{
+						"entity": tree_entity,
+						"relationship": Rels.create_belongs_to(
+							buiding
+						),
+					}
+				)
+			elif type == MyMap.Minimap_Cell_Type.Tree:
+				var tree_entity: Entity = tm.get_tree_entity_at_pos(
+					tile_coord
+				)
+				if !tree_entity.has_relationship(Rels.belongs_to):
+					tree_slots.push_back(
+						SlotProduction.new(
+							# TODO: this should be a setting
+							3,
+							Resources.Types.Plank,
+							1,
+						)
+					)
+					ECSEvents.emit_event(
+						ECSEvents.ADD_RELATIONSHIP_TO_ENTITY_REQUESTED,
+						{
+							"entity": tree_entity,
+							"relationship": Rels.create_belongs_to(
+								buiding
+							),
+						}
+					)
+	
+	return tree_slots
+
+func _on_victory_system_player_has_won():
+	print("_on_victory_system_player_has_won")
+	push_error("not implemented")
+	pass

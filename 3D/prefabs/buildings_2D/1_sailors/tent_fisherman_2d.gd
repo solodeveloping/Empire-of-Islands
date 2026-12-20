@@ -9,11 +9,6 @@ func define_components() -> Array:
 		C_Name.new("Fisherman tent"),
 		C_Transform2D.new(),
 		C_Health.new(100),
-		C_Production.new(
-			Resources.Types.Fish,
-			3,
-			3.0
-		),
 		C_CollectionBuilding.new(),
 		C_WorkerRequirement.new(
 			[

@@ -10,23 +10,16 @@ func define_components() -> Array:
 		C_Transform2D.new(),
 		C_Health.new(100),
 		C_CanExtendFarm.new(),
+		# Info: we are using get_dependency_max_range
+		# for now
+		# FIXME: use this, or a Resource
 		C_RangeBox.new(
 			Vector3(
-				50,
+				6,
 				1,
-				50,
+				6,
 			)
 		),
-		#C_Production.new(
-			#Resources.Types.Fish,
-			#1,
-			#3.0
-		#),
-		#C_SlotProduction.new(
-			#9,
-			#Resources.Types.Tomato,
-		#),
-		#C_CollectionBuilding.new(),
 		C_WorkerRequirement.new(
 			[
 				Worker_Requirement.new(
@@ -42,7 +35,7 @@ func define_components() -> Array:
 				0
 			)
 		}),
-		C_CircularVision.new(250),
+		C_CircularVision.new(400),
 	]
 
 func on_ready():

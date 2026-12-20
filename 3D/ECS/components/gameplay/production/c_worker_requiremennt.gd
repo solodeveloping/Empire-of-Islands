@@ -14,3 +14,11 @@ func _init(
 			requirement.worker_type,
 			requirement
 		)
+
+func get_total_requirement_count() -> int:
+	var result = 0
+	
+	for req: Worker_Requirement in requirements.values():
+		result += req.worker_count
+	
+	return result

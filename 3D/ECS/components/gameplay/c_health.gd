@@ -7,3 +7,12 @@ extends Component
 func _init(max_health_: float = 100.0):
 	maximum = max_health_
 	current = max_health_
+
+func get_percent() -> float:
+	return remap(
+		current,
+		0,
+		maximum,
+		0,
+		100
+	)

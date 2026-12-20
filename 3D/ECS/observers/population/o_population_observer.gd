@@ -493,9 +493,15 @@ func _find_and_assign_housing_to_pop_units(
 	pop_units: Array,
 	existing_building: Entity = null
 ):
+	print("_find_and_assign_housing_to_pop_units %s" % [
+		pop_units.size(),
+	])
 	var housing_buildings = ECS.world.query.with_all(
-		[C_HousingCapacity, C_NotFullyOccupied]
-	).enabled().execute()
+		[
+			C_HousingCapacity,
+			C_NotFullyOccupied
+		]
+	).enabled().execute().duplicate()
 	for pop_unit: Entity in pop_units:
 		if existing_building:
 			#print("remove_relationship")
@@ -525,9 +531,10 @@ func _find_and_assign_housing_to_pop_units(
 					pop_unit,
 					C_LookingForHousing.new()
 				)
-			if !pop_unit.visible:
-				pop_unit.show()
-				pop_unit.enable_physics()
+			if pop_unit.has_component(C_PopUnitWithVisual):
+				if !pop_unit.visible:
+					pop_unit.show()
+					pop_unit.enable_physics()
 		else:
 			# FIXME: prolly should not be here
 			# the notion to know where to go

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cix7ky2s2atpm"
+path="res://.godot/imported/giant5.wav-29e18ad0e3740c311e77f8340228415e.sample"
+
+[deps]
+
+source_file="res://Assets/OpenGameArt/artisticdude/RPG Sound Pack/NPC/giant/giant5.wav"
+dest_files=["res://.godot/imported/giant5.wav-29e18ad0e3740c311e77f8340228415e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

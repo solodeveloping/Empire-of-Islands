@@ -53,12 +53,14 @@ func _on_building_is_being_removed(
 			c_housing,
 		)
 	
-	var c_production: C_Production = entity.get_component(C_Production)
-	if c_production:
+	var c_worker_req: C_WorkerRequirement = entity.get_component(
+		C_WorkerRequirement
+	)
+	if c_worker_req:
 		_handle_production_building_being_removed(
 			entity,
 			island,
-			c_production,
+			c_worker_req,
 		)
 
 func _handle_housing_building_being_removed(
@@ -100,7 +102,10 @@ func _former_version_of_housing_being_removed(
 	# Like, the perfs must not be very good here
 	for pop_unit in pop_units:
 		#print("remove_relationship")
-		cmd.remove_relationship(pop_unit, Rels.create_lives_in(building))
+		cmd.remove_relationship(
+			pop_unit,
+			Rels.create_lives_in(building)
+		)
 		ECS.world.emit_event(
 			ECSEvents.POP_UNIT_LEFT_HOUSING, 
 			pop_unit,
@@ -108,13 +113,10 @@ func _former_version_of_housing_being_removed(
 		)
 
 func _handle_production_building_being_removed(
-	building: Entity,
+	_building: Entity,
 	island: Entity,
-	_c_production: C_Production
+	c_worker_requirements: C_WorkerRequirement,
 ):
-	var c_worker_requirements: C_WorkerRequirement = building.get_component(
-		C_WorkerRequirement
-	)
 	var c_pop_summary: C_PopulationSummary = island.get_component(
 		C_PopulationSummary
 	)
@@ -131,32 +133,4 @@ func _handle_production_building_being_removed(
 			req.worker_type,
 			req.worker_count,
 			island,
-		)
-	
-func _former_version_of_production_building_being_removed(
-	entity: Entity,
-	_c_production: C_Production
-):
-	var pop_units = ECS.world.query\
-		#.with_all([C_PopUnit])\
-		.with_relationship([Rels.create_works_at(entity)])\
-		.execute()
-	if pop_units.is_empty():
-		return
-	
-	for pop_unit in pop_units:
-		#print("remove_relationship")
-		# FIXME: too many things?
-		var c_pop_unit: C_PopUnit = entity.get_component(
-			C_PopUnit
-		)
-		ECSUtils.remove_working_data(
-			cmd,
-			entity,
-			c_pop_unit,
-		)
-		ECS.world.emit_event(
-			ECSEvents.POP_UNIT_LEFT_PRODUCTION_BUILDING, 
-			pop_unit,
-			{}
 		)

@@ -22,8 +22,6 @@ var texture_rect: TextureRect
 
 @onready var target_mask: Node2D = $"../../TargetMask"
 
-@onready var ship_navigation_region_2d: NavigationRegion2D = $"../../ShipNavigationRegion2D"
-
 @onready var minimap_with_shader_texture_rect: TextureRect = $"../../GUI/Widget/Map/MinimapWithShaderTextureRect"
 
 @export
@@ -90,17 +88,18 @@ func _ready() -> void:
 			_on_event_bus_send_local_player_faction_id_changed
 		)
 	
+func initialize():
 	# TODO: react to changes
 	viewport = get_viewport()
 	viewport_size = viewport.get_visible_rect().size
 	camera = get_viewport().get_camera_2d()
 	
 	# Info: get_sceen_aabb was not good
+	var current_scene = get_tree().current_scene
 	var rect = get_scene_aabb(current_scene)
 	print("FOWTextureRect2D rect", rect)
 	rect = get_rect2()
 	print("FOWTextureRect2D rect 2", rect)
-	#print("nav_mesh rect", ship_navigation_region_2d.get_bounds())
 	
 	map_rect = rect
 	
@@ -125,7 +124,7 @@ func _initialize_compute_shader():
 	var shader_file: RDShaderFile = ResourceLoader.load(
 		"uid://bcqp2k7udvdte",
 		"",
-		ResourceLoader.CACHE_MODE_IGNORE_DEEP,
+		#ResourceLoader.CACHE_MODE_IGNORE_DEEP,
 	)
 	
 	#rd = RenderingServer.create_local_rendering_device()
@@ -163,14 +162,22 @@ func _initialize_compute_shader():
 func _exit_tree() -> void:
 	if rd == null:
 		return
-
+	
+	print("FOWTextureRect2D:_exit_tree")
+	
+	# TODO: idk how to clear this
+	#display_texture.texture_rd_rid = null
+	
 	rd.free_rid(node_2ds_buffer_rid)
+	# This will be freed automatically 
+	# when the shader or any of the RIDs in the uniforms is freed.
 	#rd.free_rid(uniform_set_rid)
 	
 	rd.free_rid(current_texture_rid)
 	rd.free_rid(previous_texture_rid)
 	rd.free_rid(output_texture_rid)
 	
+	# freed when the shader is freed
 	rd.free_rid(pipeline_rid)
 	rd.free_rid(shader_rid)
 
@@ -185,6 +192,9 @@ func _process(delta: float) -> void:
 	
 	# FIXME: this can be frame limited
 	# it becomes really weird
+	
+	if !camera:
+		return
 	
 	# TODO: react to changes
 	material.set_shader_parameter(
@@ -311,6 +321,10 @@ func render2():
 	# Info: Can't do this without recreating the uniform_sets
 	#rd.free_rid(node_2ds_buffer_rid)
 	#_create_objects_buffer()
+	
+	print("FOWTextureRect2D:render2 %s" % [
+		Engine.get_frames_drawn(),
+	])
 	
 	var compute_list: int = rd.compute_list_begin()
 	
@@ -559,13 +573,15 @@ func _on_event_bus_send_visible_entity_added(
 	_refresh_shader_objects()
 
 func _on_event_bus_send_visible_entity_removed(
-	ship: Entity,
+	entity: Entity,
 ):
-	print("_on_event_bus_send_visible_entity_removed")
+	print("_on_event_bus_send_visible_entity_removed %s" % [
+		entity,
+	])
 	# FIXME: not fast
-	if entities.has(ship):
+	if !entities.has(entity):
 		return
-	entities.erase(ship)
+	entities.erase(entity)
 	
 	_refresh_shader_objects()
 
@@ -589,6 +605,9 @@ func _refresh_shader_objects():
 	_refresh_objects_positions()
 
 func _refresh_objects_positions():
+	print("FOWTextureRect2D:_refresh_objects_positions %s" % [
+		Engine.get_frames_drawn(),
+	])
 	if entities.size() > MAX_OBJECT_COUNT_SHADER:
 		push_error("more ships than MAX_OBJECT_COUNT_SHADER %s %s" % [
 			entities.size(),

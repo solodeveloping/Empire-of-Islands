@@ -176,15 +176,24 @@ func produce_resources(
 				put_result.item_id,
 				put_result.quantity_put
 			)
-	
-		var change: ProductionChangeDef = ProductionChangeDef.new()
-		change.faction_id = c_faction.faction_id
-		change.production_building = building
-		change.resources_changes.set(
+		
+		var building_change: ProductionChangeDef
+		if changes.changes_per_buiding.has(building.ecs_id):
+			building_change = changes.changes_per_buiding.get(building.ecs_id)
+		else:
+			building_change = ProductionChangeDef.new()
+			building_change.faction_id = c_faction.faction_id
+			building_change.production_building = building
+			changes.changes_per_buiding.set(
+				building.ecs_id,
+				building_change,
+			)
+		
+		building_change.add_resource(
 			put_result.item_id,
 			put_result.quantity_put,
 		)
-		changes.list.push_back(change)
+		
 	
 	if changes_per_faction.keys().size() > 0:
 		produced_resources.emit(changes_per_faction)
@@ -199,7 +208,7 @@ func produce_resources_using_slots(
 	#])
 	var C_SlotProduction_Index: int = 0
 	
-	var changes_per_faction: Dictionary[int, Dictionary] = {}
+	var changes_per_faction: Dictionary[int, FactionProductionChangeDef] = {}
 	for i in entities.size():
 		var building: Entity = entities[i]
 		var c_production: C_SlotProduction = components[C_SlotProduction_Index][i]
@@ -240,25 +249,26 @@ func produce_resources_using_slots(
 			#slot.time -= (delta * efficiency)
 			slot.time -= delta
 			
-			var stages: BuiltinResourceGrowthStages = resource_growth_stages_dict.get(
-				slot.resource_id,
-			)
-			var stage_count: int = stages.stages.size() + 1
+			if resource_growth_stages_dict.has(slot.resource_id):
+				var stages: BuiltinResourceGrowthStages = resource_growth_stages_dict.get(
+					slot.resource_id,
+				)
+				var stage_count: int = stages.stages.size() + 1
+				
+				var progress: float = remap(
+					slot.time,
+					slot.production_time,
+					0,
+					0,
+					stage_count,
+				)
+				var progress_index = floori(progress)
 			
-			var progress: float = remap(
-				slot.time,
-				slot.production_time,
-				0,
-				0,
-				stage_count,
-			)
-			var progress_index = floori(progress)
-		
-			building.update_slot_progress(
-				j,
-				progress_index,
-				stages,
-			)
+				building.update_slot_progress(
+					j,
+					progress_index,
+					stages,
+				)
 			
 			if slot.time > 0:
 				#print("time", c_production.time)
@@ -284,9 +294,9 @@ func produce_resources_using_slots(
 				C_Faction
 			)
 			
-			var put_result = faction_entity.storage_node.put_as_much_as_possible(
-				c_production.production_type,
-				c_production.production_per_cycle
+			var put_result: GMPutResult = faction_entity.storage_node.put_as_much_as_possible(
+				slot.resource_id,
+				slot.production_per_cycle
 			)
 			
 			# we reset the timer
@@ -310,22 +320,30 @@ func produce_resources_using_slots(
 			
 			#print("successfully produced resources")
 			if changes.changes_per_resource.has(put_result.item_id):
-				changes[put_result.item_id] += put_result.quantity_put
+				changes.changes_per_resource[put_result.item_id] += put_result.quantity_put
 			else:
 				changes.changes_per_resource.set(
 					put_result.item_id,
 					put_result.quantity_put
 				)
-		
-			var change: ProductionChangeDef = ProductionChangeDef.new()
-			change.faction_id = c_faction.faction_id
-			change.production_building = building
-			change.resources_changes.set(
+			
+			var building_change: ProductionChangeDef
+			if changes.changes_per_buiding.has(building.ecs_id):
+				building_change = changes.changes_per_buiding.get(building.ecs_id)
+			else:
+				building_change = ProductionChangeDef.new()
+				building_change.faction_id = c_faction.faction_id
+				building_change.production_building = building
+				changes.changes_per_buiding.set(
+					building.ecs_id,
+					building_change,
+				)
+			
+			building_change.add_resource(
 				put_result.item_id,
 				put_result.quantity_put,
 			)
-			changes.list.push_back(change)
-				
+			
 	
 	if changes_per_faction.keys().size() > 0:
 		produced_resources.emit(changes_per_faction)

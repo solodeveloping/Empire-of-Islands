@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cojwuh204ktdc"]
+
+[ext_resource type="Script" uid="uid://bs5fu101an02a" path="res://VFX/combat/floating_text_2d/combat_floating_text_2d_1.gd" id="1_s8dse"]
+
+[node name="CombatFloatingText2d1" type="Control" unique_id=563416449]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s8dse")
+
+[node name="RedLabel" type="Label" parent="." unique_id=1411466469]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -9.5
+offset_right = 20.0
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "-100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RedLabel2" type="Label" parent="." unique_id=1971789268]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -9.5
+offset_right = 20.0
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.54640853, 7.3399394e-07, 3.85046e-07, 1)
+theme_override_font_sizes/font_size = 10
+text = "-100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GreenLabel" type="Label" parent="." unique_id=440257145]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -9.5
+offset_right = 20.0
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 14
+text = "-100"
+horizontal_alignment = 1
+vertical_alignment = 1

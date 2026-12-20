@@ -20,7 +20,10 @@ func create_natural_resources_based_on_random_minimap_pos():
 
 func attempt_to_spawn(max_attempt_count: int) -> bool:
 	for i in max_attempt_count:
-		var loc = randi_range(0, tile_map.minimap.size() - 1)
+		var loc = randi_range(
+			0,
+			tile_map.minimap.size() - 1
+		)
 
 		if tile_map.minimap[i] == MyMap.Minimap_Cell_Type.Ground \
 			or tile_map.minimap[loc] == MyMap.Minimap_Cell_Type.Tree:
@@ -41,7 +44,9 @@ func attempt_to_spawn(max_attempt_count: int) -> bool:
 			
 			instance.natural_resource_id = res_key
 			
-			instance.position = tile_map.ground_layer.map_to_local(pos)
+			instance.position = tile_map.ground_layer.map_to_local(
+				pos
+			)
 			
 			var cell_type = NaturalResources.get_natural_resource_tile_type(
 				res_key
@@ -50,7 +55,7 @@ func attempt_to_spawn(max_attempt_count: int) -> bool:
 			tile_map.build_entityStatic(
 				instance,
 				pos,
-				cell_type
+				cell_type,
 			)
 			
 			add_child(instance)

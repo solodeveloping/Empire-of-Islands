@@ -83,6 +83,7 @@ func feed_entities(
 		# TODO: optimize this
 		match feed_system_option:
 			FeedSystemOption.USE_UNIT_FACTION_GLOBAL_FOOD:
+				#print("USE_UNIT_FACTION_GLOBAL_FOOD")
 				var r_faction = entity.get_relationship(
 					Rels.belongs_to_faction
 				)
@@ -92,6 +93,7 @@ func feed_entities(
 				)
 				
 				if c_faction.def.is_neutral_faction:
+					print("is_neutral_faction")
 					var r_works_at = entity.get_relationship(
 						Rels.works_at
 					)
@@ -132,6 +134,7 @@ func feed_entities(
 				
 				# FIXME: don't consume is already false?
 				if !consumption_list.any_of.is_empty():
+					# TODO: could log what we don't find
 					var found_any_of: bool = false
 					for consumption: Builtin_Resource_Requirement in consumption_list.any_of:
 						var consumed: bool = _attempt_to_consume(
@@ -182,6 +185,10 @@ func _attempt_to_consume(
 	c_storage: C_Storage,
 	changes_per_faction: Dictionary[int, Dictionary],
 ) -> bool:
+	print("_attempt_to_consume %s %s" % [
+		consumption.resource_type,
+		consumption.resource_count,
+	])
 	# TODO: could have consume at least as an option
 	if faction.storage_node.has_at_least(
 		consumption.resource_type,
@@ -193,9 +200,12 @@ func _attempt_to_consume(
 			consumption.resource_type
 		)
 		if pop_pays_for_resource:
+			print("pop_pays_for_resource")
 			if !price:
+				print("!price")
 				return false
 			if !price.enabled:
+				print("!price.enabled")
 				return false
 			
 			if price.sell_min_quantity > 0 and !faction.storage_node.has_at_least(
@@ -367,7 +377,8 @@ func process_starving_entities(
 				Rels.travels_in
 			)
 			
-			entity.global_position = r_travels_in.target.global_position
+			if entity.has_component(C_PopUnitWithVisual):
+				entity.global_position = r_travels_in.target.global_position
 			
 			# TODO: custom animation for sea?
 		
@@ -405,17 +416,30 @@ func process_starving_entities(
 		
 		#print("ask to remove entity")
 		# TODO: should be a setting of sort
-		cmd.add_component(
-			entity,
-			C_RemoveEntity.new(
-				false,
-				10
+		if entity.has_component(C_PopUnitWithVisual):
+			cmd.add_component(
+				entity,
+				C_RemoveEntity.new(
+					false,
+					10
+				)
 			)
-		)
-		cmd.add_component(
-			entity,
-			C_IsDead.new()
-		)
+			cmd.add_component(
+				entity,
+				C_IsDead.new()
+			)
+		else:
+			cmd.add_component(
+				entity,
+				C_RemoveEntity.new(
+					false,
+					1
+				)
+			)
+			cmd.add_component(
+				entity,
+				C_IsDead.new()
+			)
 		
 		if entity.has_component(C_NavigationDestination):
 			cmd.remove_component(

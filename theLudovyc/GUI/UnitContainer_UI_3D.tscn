@@ -68,27 +68,27 @@ text = "Health: 10/10"
 
 [node name="LocationLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=1522752802]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Location: 10/10"
 
 [node name="WorkLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=1050670377]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Work: 10/10"
 
 [node name="HousingLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=1467254015]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Housing: 10/10"
 
 [node name="EatingLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=410347828]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Eating: 10/10"
 
 [node name="PayLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=1374034737]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Pay: 10/10"
 
 [node name="MovingLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=2020536120]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Moving: 10/10"
 
 [node name="DeadLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=250505682]
 layout_mode = 2
@@ -96,10 +96,10 @@ text = "Is dead"
 
 [node name="LeavingIslandLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=1075355875]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Leaving: 10/10"
 
 [node name="GoldLabel" type="Label" parent="UnitInfoContainer/UnitDefaultContainer" unique_id=1374160738]
 layout_mode = 2
-text = "Health: 10/10"
+text = "Gold: 10/10"
 
 [connection signal="pressed" from="HBoxContainer/DeleteButton" to="." method="_on_DeleteButton_pressed"]

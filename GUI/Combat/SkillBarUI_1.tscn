@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c1afbk4fhquiw"]
+
+[ext_resource type="PackedScene" uid="uid://btu0nc0tyojds" path="res://GUI/Combat/SkillWithProgressTextureRectUI_1.tscn" id="1_3wsdk"]
+[ext_resource type="Script" uid="uid://c7rtxvfmslnss" path="res://GUI/Combat/skill_bar_ui_1.gd" id="1_vskh3"]
+[ext_resource type="Texture2D" uid="uid://tq6oadto1fto" path="res://Assets/OpenGameArt/Mumu/Flare HUD/bar_enemy.png" id="2_ogrre"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sfkqh"]
+texture = ExtResource("2_ogrre")
+texture_margin_left = 10.0
+texture_margin_top = 25.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="Gradient" id="Gradient_vskh3"]
+offsets = PackedFloat32Array(0.34736842)
+colors = PackedColorArray(0.34509805, 0.3647059, 0.37254903, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ogrre"]
+gradient = SubResource("Gradient_vskh3")
+width = 32
+height = 32
+
+[node name="SkillBarUi1" type="MarginContainer" unique_id=1981893149]
+script = ExtResource("1_vskh3")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1000169954]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_sfkqh")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1858235256]
+layout_mode = 2
+theme_override_constants/margin_left = 1
+theme_override_constants/margin_top = 1
+theme_override_constants/margin_right = 1
+theme_override_constants/margin_bottom = 1
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer" unique_id=1121938921]
+layout_mode = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 1
+columns = 10
+
+[node name="SkillWithProgressTextureRectUi1" parent="PanelContainer/MarginContainer/GridContainer" unique_id=1171015072 instance=ExtResource("1_3wsdk")]
+layout_mode = 2
+
+[node name="SkillWithProgressTextureRectUi2" parent="PanelContainer/MarginContainer/GridContainer" unique_id=57759927 instance=ExtResource("1_3wsdk")]
+instance_shader_parameters/progress = 1.0
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ogrre")
+
+[node name="SkillWithProgressTextureRectUi3" parent="PanelContainer/MarginContainer/GridContainer" unique_id=1407462563 instance=ExtResource("1_3wsdk")]
+instance_shader_parameters/progress = 1.0
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ogrre")
+
+[node name="SkillWithProgressTextureRectUi4" parent="PanelContainer/MarginContainer/GridContainer" unique_id=575370314 instance=ExtResource("1_3wsdk")]
+instance_shader_parameters/progress = 1.0
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ogrre")
+
+[node name="SkillWithProgressTextureRectUi5" parent="PanelContainer/MarginContainer/GridContainer" unique_id=2044811849 instance=ExtResource("1_3wsdk")]
+instance_shader_parameters/progress = 1.0
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ogrre")

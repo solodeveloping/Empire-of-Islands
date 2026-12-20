@@ -32,9 +32,9 @@ var target_physics_layer: int = 0
 
 @onready var aggro_area_indicator_vfx_2: AggroAreaIndicatorVFX_2 = $AggroAreaIndicatorVfx2
 
-var entities_in_aggro_range: Dictionary[String, Entity]
+var entities_in_aggro_range: Dictionary[int, Entity]
 
-var entities_in_attack_range: Dictionary[String, Entity]
+var entities_in_attack_range: Dictionary[int, Entity]
 
 # Info: we are not using it for now
 # FIXME: should we be using this?
@@ -140,7 +140,7 @@ func _on_AggroArea3d_area_entered(area: Area3D) -> void:
 		])
 		# FIXME: int id would be much better
 		entities_in_aggro_range.set(
-			entity.id,
+			entity.ecs_id,
 			entity
 		)
 
@@ -155,7 +155,7 @@ func _on_AggroArea3d_area_exited(area: Area3D) -> void:
 		])
 		# FIXME: int id would be much better
 		entities_in_aggro_range.erase(
-			entity.id,
+			entity.ecs_id,
 		)
 
 func show_aggro_area():
@@ -258,7 +258,7 @@ func _on_CanAttackArea3d_area_entered(area: Area3D) -> void:
 	var area_parent: Entity = area.get_parent()
 	if area_parent:
 		entities_in_attack_range.set(
-			area_parent.id,
+			area_parent.ecs_id,
 			area_parent,
 		)
 
@@ -266,5 +266,5 @@ func _on_CanAttackArea3d_area_exited(area: Area3D) -> void:
 	var area_parent: Entity = area.get_parent()
 	if area_parent:
 		entities_in_attack_range.erase(
-			area_parent.id,
+			area_parent.ecs_id,
 		)

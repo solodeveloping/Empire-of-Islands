@@ -11,6 +11,9 @@ var faction_id: int = 0
 @export
 var gold_count: int = 0
 
+@export
+var score: int = 0
+
 # FIXME: use custom_trade instead?
 
 # FIXME: should it be here?
@@ -26,7 +29,10 @@ var relationships: Array[FactionRelationDef] = []
 var global_trades_as_dict: Dictionary[int, TradeResourceDefinition] = {}
 var main_square_trades_as_dict: Dictionary[int, TradeResourceDefinition] = {}
 
-func _init(def_: FactionDef = null, faction_id_: int = 0) -> void:
+func _init(
+	def_: FactionDef = null,
+	faction_id_: int = 0
+) -> void:
 	def = def_
 	faction_id = faction_id_
 	

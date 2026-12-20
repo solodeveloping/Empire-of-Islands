@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfqepm7xhjdxt"
+path="res://.godot/imported/chainmail1.wav-1b9cabc212d2b1f75f10c8d19e5dad67.sample"
+
+[deps]
+
+source_file="res://Assets/OpenGameArt/artisticdude/RPG Sound Pack/inventory/chainmail1.wav"
+dest_files=["res://.godot/imported/chainmail1.wav-1b9cabc212d2b1f75f10c8d19e5dad67.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

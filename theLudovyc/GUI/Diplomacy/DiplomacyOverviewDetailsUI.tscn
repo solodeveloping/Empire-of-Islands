@@ -1,0 +1,635 @@
+[gd_scene format=3 uid="uid://bfr14ddqmxl7m"]
+
+[ext_resource type="Script" uid="uid://gtxp5a03rfoq" path="res://theLudovyc/GUI/Diplomacy/diplomacy_overview_details_ui.gd" id="1_50512"]
+[ext_resource type="PackedScene" uid="uid://cl20qek5qa5px" path="res://theLudovyc/GUI/Diplomacy/DiplomacyNumberUI.tscn" id="1_b6bt1"]
+[ext_resource type="PackedScene" uid="uid://3g6ylemcqy2j" path="res://theLudovyc/GUI/Diplomacy/FlagRelationshipsContainerUI.tscn" id="2_50512"]
+[ext_resource type="FontFile" uid="uid://c7mf5eos0ogry" path="res://Art/Fonts/LinLibertineB.ttf" id="2_v048v"]
+[ext_resource type="Texture2D" uid="uid://bhmhs27fjux2p" path="res://Art/Image/Gui/ResbarStats/gold_icon.png" id="2_wyad0"]
+[ext_resource type="PackedScene" uid="uid://bde6kd2wpyg0h" path="res://theLudovyc/GUI/Diplomacy/TextureAndTextVBoxContainerUI.tscn" id="3_qr84q"]
+[ext_resource type="Texture2D" uid="uid://f1pylys0kxry" path="res://Art/External/game-icons/round-star_2.svg" id="3_tfn35"]
+[ext_resource type="Texture2D" uid="uid://dry1ceb3p6yk1" path="res://Art/Image/Gui/Icons/Widgets/CityInfo/inhabitants.png" id="4_v048v"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_d66px"]
+color = Color(0.45882353, 0.22352941, 0.02745098, 1)
+thickness = 2
+
+[node name="DiplomacyOverviewDetailsUI" type="MarginContainer" unique_id=2021952704]
+script = ExtResource("1_50512")
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1435307550]
+layout_mode = 2
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=1966435417]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer" unique_id=1749568914]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/CenterContainer" unique_id=2130540549]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 24
+text = "Your Faction"
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1717090825]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_d66px")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1543896181]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=351875769]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=978205656]
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/GridContainer" unique_id=1467956310]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 20
+text = "Name"
+
+[node name="LocalPlayerFactionNameLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1788314412]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Something"
+
+[node name="Label3" type="Label" parent="VBoxContainer/GridContainer" unique_id=2002001627]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 20
+text = "Score"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/GridContainer" unique_id=1612449349]
+layout_mode = 2
+
+[node name="LocalPlayerScoreValueLabel" type="Label" parent="VBoxContainer/GridContainer/HBoxContainer" unique_id=13814088]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Something"
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/GridContainer/HBoxContainer" unique_id=1421710520]
+visible = false
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/GridContainer/HBoxContainer/CenterContainer" unique_id=725782388]
+custom_minimum_size = Vector2(0, 15)
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+texture = ExtResource("2_wyad0")
+expand_mode = 3
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/GridContainer/HBoxContainer" unique_id=956766945]
+layout_mode = 2
+
+[node name="LocalPlayerScoreBestIndicatorTextureRect" type="TextureRect" parent="VBoxContainer/GridContainer/HBoxContainer/CenterContainer2" unique_id=108557226]
+modulate = Color(1, 0.91764706, 0, 1)
+custom_minimum_size = Vector2(0, 15)
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+tooltip_text = "first"
+texture = ExtResource("3_tfn35")
+expand_mode = 3
+
+[node name="Label4" type="Label" parent="VBoxContainer/GridContainer" unique_id=1393134616]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 20
+text = "Treasury"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/GridContainer" unique_id=879178306]
+layout_mode = 2
+
+[node name="LocalPlayerTreasuryValueLabel" type="Label" parent="VBoxContainer/GridContainer/HBoxContainer2" unique_id=2085521270]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Something"
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/GridContainer/HBoxContainer2" unique_id=278084741]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/GridContainer/HBoxContainer2/CenterContainer" unique_id=2085158090]
+custom_minimum_size = Vector2(0, 15)
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+texture = ExtResource("2_wyad0")
+expand_mode = 3
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/GridContainer/HBoxContainer2" unique_id=659802193]
+layout_mode = 2
+
+[node name="LocalPlayerTreasuryBestIndicatorTextureRect" type="TextureRect" parent="VBoxContainer/GridContainer/HBoxContainer2/CenterContainer2" unique_id=229266660]
+modulate = Color(1, 0.91764706, 0, 1)
+custom_minimum_size = Vector2(0, 15)
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+tooltip_text = "first"
+texture = ExtResource("3_tfn35")
+expand_mode = 3
+
+[node name="Label5" type="Label" parent="VBoxContainer/GridContainer" unique_id=292749177]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 20
+text = "Population"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/GridContainer" unique_id=12241735]
+layout_mode = 2
+
+[node name="LocalPlayerPopValueLabel" type="Label" parent="VBoxContainer/GridContainer/HBoxContainer3" unique_id=1426574713]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Something"
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/GridContainer/HBoxContainer3" unique_id=1093199080]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/GridContainer/HBoxContainer3/CenterContainer" unique_id=556242989]
+custom_minimum_size = Vector2(0, 15)
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+texture = ExtResource("4_v048v")
+expand_mode = 3
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/GridContainer/HBoxContainer3" unique_id=1412211976]
+layout_mode = 2
+
+[node name="LocalPlayerPopBestIndicatorTextureRect" type="TextureRect" parent="VBoxContainer/GridContainer/HBoxContainer3/CenterContainer2" unique_id=1349181851]
+modulate = Color(1, 0.91764706, 0, 1)
+custom_minimum_size = Vector2(0, 15)
+custom_maximum_size = Vector2(-1, 15)
+layout_mode = 2
+tooltip_text = "first"
+texture = ExtResource("3_tfn35")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1926408669]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 24
+text = "Player Factions"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=130744495]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_d66px")
+
+[node name="OtherFactionsTableGridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1030739026]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 5
+columns = 5
+
+[node name="LeftLabel" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=488269729]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=2101368850 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi4" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1828015048 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi2" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1323683098 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi3" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=410095251 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="LeftLabel2" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1581936838]
+layout_mode = 2
+text = "Score"
+
+[node name="DiplomacyNumberUI" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=363889232 instance=ExtResource("1_b6bt1")]
+layout_mode = 2
+
+[node name="Label8" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1659461321]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=957680724]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1491377001]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel3" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=2041963823]
+layout_mode = 2
+text = "Treasury"
+
+[node name="Label12" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1098204353]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label13" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=992770752]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label14" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=314426486]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label15" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=862869131]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel4" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1638637703]
+layout_mode = 2
+text = "Population"
+
+[node name="Label17" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=295554383]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label18" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=2049487689]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label19" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=266128825]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label20" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=109553469]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel5" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=599356593]
+layout_mode = 2
+text = "Wars"
+
+[node name="Label22" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=930562525]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label23" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=747561219]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label24" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1177079061]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label25" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1784882540]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel6" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=2115877874]
+layout_mode = 2
+text = "Alliances"
+
+[node name="Label26" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1399196717]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label27" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1561077196]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label28" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=288210980]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label29" type="Label" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1230638822]
+visible = false
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="FlagRelationshipsContainerUI" parent="VBoxContainer/OtherFactionsTableGridContainer" unique_id=1387259144 instance=ExtResource("2_50512")]
+layout_mode = 2
+
+[node name="MetropoleFactionsVBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2070160687]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer" unique_id=2123635403]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 24
+text = "Metropole Factions"
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer/MetropoleFactionsVBoxContainer" unique_id=183991507]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_d66px")
+
+[node name="MetropoleFactionsTableGridContainer" type="GridContainer" parent="VBoxContainer/MetropoleFactionsVBoxContainer" unique_id=36606933]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 5
+columns = 5
+
+[node name="LeftLabel" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=162921370]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=715763019 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi4" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1320538603 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi2" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1963138552 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi3" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=2078221999 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="LeftLabel2" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1714757663]
+layout_mode = 2
+text = "Score"
+
+[node name="DiplomacyNumberUI" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=461056408 instance=ExtResource("1_b6bt1")]
+layout_mode = 2
+
+[node name="Label8" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1420717936]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=509665868]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=383268842]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel3" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1681382996]
+layout_mode = 2
+text = "Treasury"
+
+[node name="Label12" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1573148525]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label13" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=514098947]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label14" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1004050563]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label15" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=506521540]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel4" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=205963390]
+layout_mode = 2
+text = "Population"
+
+[node name="Label17" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=274590254]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label18" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=11421975]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label19" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=508448468]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label20" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=208820218]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel5" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=221135244]
+layout_mode = 2
+text = "Wars"
+
+[node name="Label22" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1971563884]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label23" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=696801897]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label24" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=768837564]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label25" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1841656461]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel6" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=6848644]
+layout_mode = 2
+text = "Alliances"
+
+[node name="Label26" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=487865663]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label27" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1305213568]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label28" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=1151980618]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label29" type="Label" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=198332784]
+visible = false
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="FlagRelationshipsContainerUI" parent="VBoxContainer/MetropoleFactionsVBoxContainer/MetropoleFactionsTableGridContainer" unique_id=707621773 instance=ExtResource("2_50512")]
+layout_mode = 2
+
+[node name="NeutralFactionsVBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1458617959]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer" unique_id=2144469576]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_v048v")
+theme_override_font_sizes/font_size = 24
+text = "Neutral Factions"
+horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer/NeutralFactionsVBoxContainer" unique_id=1841105701]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_d66px")
+
+[node name="NeutralFactionsTableGridContainer" type="GridContainer" parent="VBoxContainer/NeutralFactionsVBoxContainer" unique_id=1233354962]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 5
+columns = 5
+
+[node name="LeftLabel" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=684298591]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=962387446 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi4" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=213479421 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi2" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1530108777 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="TextureAndTextVBoxContainerUi3" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1093062830 instance=ExtResource("3_qr84q")]
+layout_mode = 2
+
+[node name="LeftLabel2" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1098931783]
+layout_mode = 2
+text = "Score"
+
+[node name="DiplomacyNumberUI" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1392055205 instance=ExtResource("1_b6bt1")]
+layout_mode = 2
+
+[node name="Label8" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=998833270]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=725824508]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1858010472]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel3" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1227350595]
+layout_mode = 2
+text = "Treasury"
+
+[node name="Label12" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=2119688717]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label13" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1779929615]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label14" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=607897602]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label15" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=796370122]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel4" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1343737043]
+layout_mode = 2
+text = "Population"
+
+[node name="Label17" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=639394742]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label18" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1552592920]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label19" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1945008637]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label20" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1150874379]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel5" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=23587116]
+layout_mode = 2
+text = "Wars"
+
+[node name="Label22" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1600495397]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label23" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=881720589]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label24" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=2146518520]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label25" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=526343251]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="LeftLabel6" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=935320022]
+layout_mode = 2
+text = "Alliances"
+
+[node name="Label26" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=963211992]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label27" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=384923338]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label28" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=1049016006]
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="Label29" type="Label" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=511988932]
+visible = false
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1
+
+[node name="FlagRelationshipsContainerUI" parent="VBoxContainer/NeutralFactionsVBoxContainer/NeutralFactionsTableGridContainer" unique_id=940580036 instance=ExtResource("2_50512")]
+layout_mode = 2

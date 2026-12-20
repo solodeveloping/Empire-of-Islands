@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://byleo42f7qipe"]
 
 [ext_resource type="Script" uid="uid://bm10utk6s3gk4" path="res://theLudovyc/GUI/BuildingProducingContainer.gd" id="1_0b72b"]
-[ext_resource type="PackedScene" uid="uid://n6f00tsqpgrm" path="res://theLudovyc/GUI/ResourceTextureRect.tscn" id="2_d3hc0"]
-[ext_resource type="PackedScene" uid="uid://iwtyyewy2i1l" path="res://theLudovyc/GUI/RequiredResourceContainer.tscn" id="2_y68py"]
+[ext_resource type="PackedScene" uid="uid://iwtyyewy2i1l" path="res://theLudovyc/GUI/QuantityAndResourceHBoxContainerUI.tscn" id="2_y68py"]
 [ext_resource type="Texture2D" uid="uid://rqkqu27konps" path="res://Art/Image/Gui/Icons/Templates/Production/production_arrow.png" id="3_y68py"]
 [ext_resource type="Texture2D" uid="uid://bntbwjpu7i64e" path="res://Art/Image/Gui/Icons/Templates/Production/toggle_active.png" id="4_y0tsa"]
 [ext_resource type="Texture2D" uid="uid://bwf1wdtyfp4ll" path="res://Art/Image/Gui/Icons/Templates/Production/toggle_active_d.png" id="5_f502g"]
@@ -10,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://b6nuq70hohg0w" path="res://Art/Image/Gui/Icons/Widgets/MiniMap/speed_up.png" id="7_5sqf2"]
 [ext_resource type="Texture2D" uid="uid://dry1ceb3p6yk1" path="res://Art/Image/Gui/Icons/Widgets/CityInfo/inhabitants.png" id="8_1s211"]
 [ext_resource type="Texture2D" uid="uid://toeqa364p2tp" path="res://Art/Image/Gui/Icons/Resources/32/001.png" id="9_k6hem"]
+[ext_resource type="Texture2D" uid="uid://choiv33wphyoy" path="res://Art/Image/Gui/Icons/TabWidget/LumberJackCamp/tree_area_build_a.png" id="10_f502g"]
+[ext_resource type="Texture2D" uid="uid://demwllxa38x2u" path="res://Art/Image/Gui/Icons/TabWidget/LumberJackCamp/tree_area_build_d.png" id="11_mlwf6"]
+[ext_resource type="Texture2D" uid="uid://db0q1lq1aqpv0" path="res://Art/Image/Gui/Icons/TabWidget/LumberJackCamp/tree_area_build_h.png" id="12_5sqf2"]
+[ext_resource type="Texture2D" uid="uid://bncws7d5js5s8" path="res://Art/Image/Gui/Icons/TabWidget/LumberJackCamp/no_area_build_d.png" id="13_1s211"]
 
 [node name="BuildingProducingContainer" type="VBoxContainer" unique_id=1330785346]
 script = ExtResource("1_0b72b")
@@ -47,11 +50,17 @@ texture_pressed = ExtResource("5_f502g")
 texture_hover = ExtResource("6_mlwf6")
 stretch_mode = 3
 
-[node name="ResourceOut" parent="GridContainer" unique_id=650236122 instance=ExtResource("2_d3hc0")]
-visible = false
+[node name="ResourceOutVBoxContainer" type="VBoxContainer" parent="GridContainer" unique_id=962797360]
+layout_mode = 2
+alignment = 1
+
+[node name="ResourceOutContainer" parent="GridContainer/ResourceOutVBoxContainer" unique_id=436518783 instance=ExtResource("2_y68py")]
 layout_mode = 2
 
-[node name="ResourceOutContainer" parent="GridContainer" unique_id=436518783 instance=ExtResource("2_y68py")]
+[node name="ResourceOutContainer2" parent="GridContainer/ResourceOutVBoxContainer" unique_id=2005894323 instance=ExtResource("2_y68py")]
+layout_mode = 2
+
+[node name="ResourceOutContainer3" parent="GridContainer/ResourceOutVBoxContainer" unique_id=794367596 instance=ExtResource("2_y68py")]
 layout_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1654949151]
@@ -107,3 +116,15 @@ layout_mode = 2
 texture = ExtResource("9_k6hem")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=32347694]
+layout_mode = 2
+
+[node name="PlantTreesButton" type="TextureButton" parent="HBoxContainer2" unique_id=865993239]
+layout_mode = 2
+texture_normal = ExtResource("10_f502g")
+texture_pressed = ExtResource("11_mlwf6")
+texture_hover = ExtResource("12_5sqf2")
+texture_disabled = ExtResource("13_1s211")
+
+[connection signal="button_up" from="HBoxContainer2/PlantTreesButton" to="." method="_on_PlantTreesButton_button_up"]

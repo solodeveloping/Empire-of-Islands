@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3u0ylcoiu1r7"]
+
+[ext_resource type="Shader" uid="uid://sgchb4p4w1fa" path="res://VFX/ui/combat/top_bottom_progress_shader_1.gdshader" id="1_mq0ok"]
+[ext_resource type="Texture2D" uid="uid://d2gm2bw2poas" path="res://Assets/OpenGameArt/Clint Bellanger/powers/sword_auto_attack_atlas_texture_1.tres" id="2_ly7a1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fdac"]
+shader = ExtResource("1_mq0ok")
+shader_parameter/saturation = 0.2
+shader_parameter/lightness = 0.4
+shader_parameter/terminator_color = Color(1, 1, 1, 1)
+shader_parameter/terminator_size_px = 8.0
+
+[node name="SkillWithCooldown1" type="TextureRect" unique_id=416721817]
+material = SubResource("ShaderMaterial_0fdac")
+texture = ExtResource("2_ly7a1")

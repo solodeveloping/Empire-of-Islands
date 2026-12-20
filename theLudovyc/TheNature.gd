@@ -1,11 +1,13 @@
 extends Node
 class_name TheNature
 
-@onready var natural_resources: Node2D = %NaturalResources
-@onready var tile_map: MyTileMap = %TileMap
+var natural_resources: Node2D
+var tile_map: MyTileMap
 
 func conclude_building_construction(building: Building2D, tile_pos: Vector2i):
-	var require_res = Buildings.get_require_natural_resource(building.building_id)
+	var require_res = Buildings.get_require_natural_resource(
+		building.building_id
+	)
 	if require_res == -1:
 		return
 		

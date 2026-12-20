@@ -139,7 +139,7 @@ func update_global_production_rate(resource_type: Resources.Types):
 	)
 
 
-func has_resources_to_construct_building(building_cost:Array) -> bool:
+func has_resources_to_construct_building(building_cost: Array) -> bool:
 	if building_cost.is_empty():
 		return true
 
@@ -150,7 +150,7 @@ func has_resources_to_construct_building(building_cost:Array) -> bool:
 	return true
 
 
-func conclude_building_construction(building_cost:Array):
+func conclude_building_construction(building_cost: Array):
 	if building_cost.is_empty():
 		return
 

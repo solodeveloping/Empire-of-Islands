@@ -14,7 +14,11 @@ func sub_observers() -> Array[Array]:
 		],
 	]
 
-func _on_assign_building_to_island_requested(_event: Variant, entity: Entity, data: Variant) -> void:
+func _on_assign_building_to_island_requested(
+	_event: Variant,
+	entity: Entity,
+	data: Variant
+) -> void:
 	if !data.island:
 		push_error("island is not present")
 		

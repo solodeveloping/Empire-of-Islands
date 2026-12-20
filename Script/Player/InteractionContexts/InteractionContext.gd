@@ -78,10 +78,10 @@ func _on_enter() -> void:
 func _on_exit() -> void:
 	pass#print("InteractionContext %s exited" % _context_name)
 
-func _on_mouse_motion(target: Node, position: Vector2) -> void:
+func _on_mouse_motion(_target: Node, _position: Vector2) -> void:
 	pass
 
-func _on_ia_main_command_pressed(target: Node, position: Vector2) -> void:
+func _on_ia_main_command_pressed(_target: Node, _position: Vector2) -> void:
 	abort_context()
 
 func _make_function_name(action: String, pressed: bool = true) -> String:

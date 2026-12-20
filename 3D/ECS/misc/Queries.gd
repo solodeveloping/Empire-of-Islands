@@ -17,3 +17,18 @@ static func find_spawns() -> Array:
 	var entities = ECS.world.query.with_all([C_SpawnByTag])\
 		.execute()
 	return entities
+
+static func find_all_factions() -> Array:
+	var entities = ECS.world.query.with_all([C_Faction])\
+		.execute()
+	return entities
+
+static func find_pop_units_of_faction(faction: Entity) -> Array:
+	var entities = ECS.world.query.with_all([
+			C_PopUnit
+		])\
+		.with_relationship([
+			Rels.create_belongs_to_faction(faction)
+		])\
+		.execute()
+	return entities

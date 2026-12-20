@@ -13,6 +13,8 @@
 [ext_resource type="Resource" uid="uid://bg2tlt7laij6p" path="res://3D/resources/nationalities/portugal_nationality_resource.tres" id="10_ocox7"]
 [ext_resource type="Resource" uid="uid://bo4t054m25s8p" path="res://3D/resources/nationalities/spain_nationality_resource.tres" id="11_y8rk2"]
 [ext_resource type="Resource" uid="uid://dvlu8xd6l7xoq" path="res://3D/resources/nationalities/united_kingdom_nationality_resource.tres" id="12_tlmu7"]
+[ext_resource type="Texture2D" uid="uid://bvj1vmbiadc85" path="res://Assets/Openclipart/SpainFlag.svg" id="13_avtbn"]
+[ext_resource type="Texture2D" uid="uid://cg01wdpe7802i" path="res://Assets/dafluffypotato/flags/fr.png" id="14_xnxwp"]
 
 [sub_resource type="Resource" id="Resource_wamd4"]
 script = ExtResource("1_yllkw")
@@ -20,6 +22,7 @@ faction_name = "Gaia"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("4_avtbn")])
 is_player_faction = false
 has_infinite_resources = true
+is_neutral_faction = true
 can_spawn_ships = false
 custom_flag = ExtResource("2_8k1bl")
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
@@ -36,6 +39,7 @@ nationalities = Array[ExtResource("3_uk00f")]([ExtResource("7_iv1wo")])
 initial_default_faction_relationship = SubResource("Resource_og528")
 is_player_faction = false
 has_infinite_resources = true
+is_neutral_faction = true
 can_spawn_ships = false
 custom_flag = ExtResource("5_xnxwp")
 color = 1
@@ -56,7 +60,7 @@ faction_name = "The Netherlands"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("8_tc4mf")])
 is_player_faction = false
 has_infinite_resources = true
-is_neutral_faction = true
+is_metropole_faction = true
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
 
 [sub_resource type="Resource" id="Resource_unhy0"]
@@ -65,7 +69,7 @@ faction_name = "France"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("9_rrnd0")])
 is_player_faction = false
 has_infinite_resources = true
-is_neutral_faction = true
+is_metropole_faction = true
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
 
 [sub_resource type="Resource" id="Resource_mw7xt"]
@@ -74,7 +78,7 @@ faction_name = "Portugal"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("10_ocox7")])
 is_player_faction = false
 has_infinite_resources = true
-is_neutral_faction = true
+is_metropole_faction = true
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
 
 [sub_resource type="Resource" id="Resource_4vxnj"]
@@ -83,7 +87,7 @@ faction_name = "Spain"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("11_y8rk2")])
 is_player_faction = false
 has_infinite_resources = true
-is_neutral_faction = true
+is_metropole_faction = true
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
 
 [sub_resource type="Resource" id="Resource_f7sr8"]
@@ -92,7 +96,7 @@ faction_name = "United Kingdom"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("12_tlmu7")])
 is_player_faction = false
 has_infinite_resources = true
-is_neutral_faction = true
+is_metropole_faction = true
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
 
 [sub_resource type="Resource" id="Resource_n4y2n"]
@@ -100,9 +104,19 @@ script = ExtResource("1_yllkw")
 faction_name = "Player 1"
 faction_alias = "Player 1"
 nationalities = Array[ExtResource("3_uk00f")]([ExtResource("11_y8rk2")])
+custom_flag = ExtResource("13_avtbn")
+metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
+
+[sub_resource type="Resource" id="Resource_2s518"]
+script = ExtResource("1_yllkw")
+faction_name = "Player 2"
+faction_alias = "Player 2"
+nationalities = Array[ExtResource("3_uk00f")]([ExtResource("9_rrnd0")])
+custom_flag = ExtResource("14_xnxwp")
+color = 1
 metadata/_custom_type_script = "uid://bf5e6vbxjnyas"
 
 [resource]
 script = ExtResource("2_0t7je")
-factions = Array[ExtResource("1_yllkw")]([SubResource("Resource_wamd4"), SubResource("Resource_6qrqc"), SubResource("Resource_rdbhx"), SubResource("Resource_6wanv"), SubResource("Resource_unhy0"), SubResource("Resource_mw7xt"), SubResource("Resource_4vxnj"), SubResource("Resource_f7sr8"), SubResource("Resource_n4y2n")])
+factions = Array[ExtResource("1_yllkw")]([SubResource("Resource_wamd4"), SubResource("Resource_6qrqc"), SubResource("Resource_rdbhx"), SubResource("Resource_6wanv"), SubResource("Resource_unhy0"), SubResource("Resource_mw7xt"), SubResource("Resource_4vxnj"), SubResource("Resource_f7sr8"), SubResource("Resource_n4y2n"), SubResource("Resource_2s518")])
 metadata/_custom_type_script = "uid://cblulh06w85n"

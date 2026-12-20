@@ -11,6 +11,7 @@ enum Minimap_Cell_Type{
 	ClayDeposit,
 	StoneDeposit,
 	IronDeposit,
+	Fish,
 }
 
 enum Datas {
@@ -88,7 +89,15 @@ const datas = {
 	MyMap.Minimap_Cell_Type.Tree: {
 		Datas.Name: "Tree",
 		Datas.SourceId: 1,
-		Datas.AtlasCoords: [Vector2i(0, 1)],
+		Datas.AtlasCoords: [
+			# FIXME: properly mutualize this
+			# With [TreesLayer]
+			Vector2i(0, 1),
+			# FIXME: they're not all the same
+			#Vector2i(1, 1),
+			#Vector2i(0, 5),
+			#Vector2i(1, 5),
+		],
 	},
 	MyMap.Minimap_Cell_Type.Building: {
 		Datas.Name: "Building",
@@ -109,6 +118,13 @@ const datas = {
 		Datas.Name: "Iron Deposit",
 		Datas.SourceId: -1,
 		Datas.AtlasCoords: [],
+	},
+	MyMap.Minimap_Cell_Type.Fish: {
+		Datas.Name: "Fishe",
+		Datas.SourceId: 1,
+		Datas.AtlasCoords: [
+			Vector2i(0, 1)
+		],
 	},
 }
 

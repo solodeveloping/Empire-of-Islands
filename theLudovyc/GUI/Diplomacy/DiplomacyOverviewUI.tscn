@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://jyjd7windnt6"]
+
+[ext_resource type="Texture2D" uid="uid://b20x8ulvxiwqi" path="res://Art/Image/Gui/book.png" id="1_dwnh6"]
+[ext_resource type="Script" uid="uid://b2cyr8sfiqiqs" path="res://theLudovyc/GUI/Diplomacy/diplomacy_overview_ui.gd" id="2_vlfpg"]
+[ext_resource type="Texture2D" uid="uid://b404vwuucqd87" path="res://Art/Image/Gui/Buttons/close.png" id="4_ws2wd"]
+[ext_resource type="Texture2D" uid="uid://cje33ynj0lnqi" path="res://Art/Image/Gui/Buttons/close_h.png" id="5_xd4qm"]
+[ext_resource type="PackedScene" uid="uid://bfr14ddqmxl7m" path="res://theLudovyc/GUI/Diplomacy/DiplomacyOverviewDetailsUI.tscn" id="6_vlfpg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kcflh"]
+texture = ExtResource("1_dwnh6")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 3.0
+
+[node name="DiplomacyOverviewUi" type="PanelContainer" unique_id=1208714354]
+offset_right = 129.0
+offset_bottom = 27.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_kcflh")
+script = ExtResource("2_vlfpg")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=1640570742]
+layout_mode = 2
+current_tab = 0
+
+[node name="Overview" parent="TabContainer" unique_id=2021952704 instance=ExtResource("6_vlfpg")]
+layout_mode = 2
+
+[node name="CloseTextureButton" type="TextureButton" parent="." unique_id=1253667411]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture_normal = ExtResource("4_ws2wd")
+texture_pressed = ExtResource("5_xd4qm")
+texture_hover = ExtResource("5_xd4qm")
+
+[connection signal="button_up" from="CloseTextureButton" to="." method="_on_CloseTextureButton_button_up"]

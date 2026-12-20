@@ -24,6 +24,9 @@ var selected_color: Color = Color.YELLOW
 @export
 var mouse_hover_color: Color = Color.WHITE
 
+@export
+var update_sprite_time: float = 0.05
+
 @onready var sprites: Node2D = $Sprites
 
 @onready var east_sprite_2d: Sprite2D = $Sprites/EastSprite2D
@@ -43,6 +46,9 @@ var event_bus: EventBus
 
 var is_selected: bool = false
 var is_mouse_hover: bool = false
+
+var data_changed_for_ui_overview: bool = false
+var last_ui_refresh_tick_ms: int = 0
 
 # clock-wise but anti circle
 #enum Direction {
@@ -68,6 +74,7 @@ enum Direction {
 }
 
 var direction: Direction = Direction.SOUTH
+var last_direction: Direction = Direction.SOUTH
 
 const ANGLE_SECTION = 45.0
 
@@ -102,9 +109,6 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 	
-	navigation_agent.path_desired_distance = 4.0
-	navigation_agent.target_desired_distance = 4.0
-
 	# Info: code if not using the ECS systems
 	# Make sure to not await during _ready.
 	#actor_setup.call_deferred()
@@ -125,9 +129,16 @@ func _ready():
 			#get_index_from_deg_angle(float(i)),
 		#])
 
-func _physics_process(_delta):
+var time: float = 0
+
+func _physics_process(delta: float):
 	if Engine.is_editor_hint():
 		return
+	
+	time += delta
+	if time < update_sprite_time:
+		return
+	time = 0
 	
 	var direction_ = last_position.direction_to(
 		self.position
@@ -135,24 +146,26 @@ func _physics_process(_delta):
 	last_position = self.position
 	
 	update_facing(direction_)
-	update_animation()
+	if last_direction != direction:
+		update_animation()
 
 func update_facing(direction_vector: Vector2) -> void:
 	if direction_vector == Vector2.ZERO:
 		#print("direction_vector is ZERO")
 		return
 	
-	var angle := rad_to_deg(
+	var angle: float = rad_to_deg(
 		atan2(-direction_vector.y, direction_vector.x)
 	)
 	var index = get_index_from_deg_angle(angle)
 	
+	last_direction = direction
 	direction = index as Direction
 
 func get_index_from_deg_angle(angle: float) -> int:
 	angle = fposmod(angle, 360)
 	
-	var index := int(round(angle / ANGLE_SECTION))
+	var index: int = int(round(angle / ANGLE_SECTION))
 	
 	index = posmod(index, 8)
 	

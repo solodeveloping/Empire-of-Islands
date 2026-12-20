@@ -5,8 +5,9 @@ class_name TheTilemapGenerator
 @export
 var gaea_generator: GaeaGenerator
 
-@onready var ground_layer: TileMapLayer = $"../ZSorter/TileMap/GroundLayer"
-@onready var trees_layer: TileMapLayer = $"../ZSorter/TileMap/TreesLayer"
+# FIXME: should not be hard coded
+@onready var ground_layer: TileMapLayer = $"../TileMap/GroundLayer"
+@onready var trees_layer: TreesLayer = $"../TileMap/TreesLayer"
 
 @onready var tile_map: MyTileMap = %TileMap
 

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cl20qek5qa5px"]
+
+[ext_resource type="Script" uid="uid://b2pbfifegijl" path="res://theLudovyc/GUI/Diplomacy/diplomacy_number_ui.gd" id="1_jfqne"]
+[ext_resource type="Texture2D" uid="uid://f1pylys0kxry" path="res://Art/External/game-icons/round-star_2.svg" id="1_r4qps"]
+[ext_resource type="FontFile" uid="uid://c7mf5eos0ogry" path="res://Art/Fonts/LinLibertineB.ttf" id="2_jfqne"]
+
+[node name="DiplomacyNumberUI" type="MarginContainer" unique_id=363889232]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -9.5
+offset_right = 45.0
+offset_bottom = 9.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jfqne")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=643517582]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=430668358]
+modulate = Color(1, 0.91764706, 0, 1)
+layout_mode = 2
+texture = ExtResource("1_r4qps")
+expand_mode = 3
+
+[node name="BoldLabel" type="Label" parent="HBoxContainer" unique_id=552700027]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_jfqne")
+text = "1000"
+horizontal_alignment = 1
+
+[node name="NormalLabel" type="Label" parent="HBoxContainer" unique_id=697407984]
+visible = false
+layout_mode = 2
+text = "1000"
+horizontal_alignment = 1

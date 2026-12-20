@@ -71,7 +71,7 @@ custom_minimum_size = Vector2(0, 500)
 layout_mode = 2
 focus_mode = 2
 script = ExtResource("2_kcflh")
-headers = Array[String](["ID|C", "First name", "Last name", "Pop type", "Job"])
+headers = Array[String](["ID|C", "First name", "Last name", "Pop type", "Job", "Gold", "Details"])
 header_color = Color(0.5561264, 0.48550487, 0.39593175, 1)
 row_color = Color(0.7176471, 0.64705884, 0.5529412, 1)
 alternate_row_color = Color(0.6666667, 0.5921569, 0.49803922, 1)
@@ -83,6 +83,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 texture_normal = ExtResource("4_twys4")
 texture_pressed = ExtResource("5_qhyv5")
+texture_hover = ExtResource("5_qhyv5")
 
 [connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/AllCheckButton" to="." method="_on_AllCheckButton_button_up"]
 [connection signal="button_up" from="MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/SailorsCheckButton" to="." method="_on_SailorsCheckButton_button_up"]

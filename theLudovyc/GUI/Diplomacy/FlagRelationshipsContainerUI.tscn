@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://3g6ylemcqy2j"]
+
+[ext_resource type="Script" uid="uid://ejrpdokfwurv" path="res://theLudovyc/GUI/Diplomacy/flag_relationships_container_ui.gd" id="1_jvxgl"]
+[ext_resource type="PackedScene" uid="uid://cvhow7aj5abv0" path="res://theLudovyc/GUI/Diplomacy/FlagRelationshipUI.tscn" id="2_r83yt"]
+
+[node name="FlagRelationshipsContainerUI" type="MarginContainer" unique_id=1387259144]
+script = ExtResource("1_jvxgl")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=903287263]
+layout_mode = 2
+size_flags_horizontal = 4
+columns = 4
+
+[node name="FlagRelationshipUI" parent="GridContainer" unique_id=1873669387 instance=ExtResource("2_r83yt")]
+layout_mode = 2
+
+[node name="FlagRelationshipUI2" parent="GridContainer" unique_id=310559858 instance=ExtResource("2_r83yt")]
+layout_mode = 2

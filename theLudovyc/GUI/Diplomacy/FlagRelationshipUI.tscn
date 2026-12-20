@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://cvhow7aj5abv0"]
+
+[ext_resource type="Texture2D" uid="uid://bvj1vmbiadc85" path="res://Assets/Openclipart/SpainFlag.svg" id="1_ehmuc"]
+[ext_resource type="Script" uid="uid://bie7efy5okluv" path="res://theLudovyc/GUI/Diplomacy/flag_relationship_ui.gd" id="1_kpcwr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d66px"]
+bg_color = Color(0.92825043, 0.8281718, 0.09954544, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.90482, 0.92, 0.009199992, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpcwr"]
+bg_color = Color(0.93, 0.833435, 0.10230001, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.90482, 0.92, 0.009199992, 0)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ceml"]
+bg_color = Color(0.10230001, 0.12989001, 0.93, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.009199992, 0.43424, 0.92, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hbvm"]
+bg_color = Color(0.10230001, 0.12989001, 0.93, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.009199992, 0.92, 0.26726, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0rp4w"]
+bg_color = Color(0.10230001, 0.12989001, 0.93, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.009199992, 0.009199992, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="FlagRelationshipUI" type="CenterContainer" unique_id=1873669387]
+script = ExtResource("1_kpcwr")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=298568702]
+custom_minimum_size = Vector2(25, 0)
+custom_maximum_size = Vector2(25, -1)
+layout_mode = 2
+
+[node name="YellowPanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=743920712]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d66px")
+
+[node name="YellowTextureRect" type="TextureRect" parent="MarginContainer/YellowPanelContainer" unique_id=1784744703]
+layout_mode = 2
+texture = ExtResource("1_ehmuc")
+expand_mode = 5
+
+[node name="TransparentPanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1535778650]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kpcwr")
+
+[node name="TransparentTextureRect" type="TextureRect" parent="MarginContainer/TransparentPanelContainer" unique_id=1385477816]
+layout_mode = 2
+texture = ExtResource("1_ehmuc")
+expand_mode = 5
+
+[node name="BluePanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=2051404306]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0ceml")
+
+[node name="BlueTextureRect" type="TextureRect" parent="MarginContainer/BluePanelContainer" unique_id=1136032395]
+layout_mode = 2
+texture = ExtResource("1_ehmuc")
+expand_mode = 5
+
+[node name="GreenPanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1760293299]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4hbvm")
+
+[node name="GreenTextureRect" type="TextureRect" parent="MarginContainer/GreenPanelContainer" unique_id=1154826066]
+layout_mode = 2
+texture = ExtResource("1_ehmuc")
+expand_mode = 5
+
+[node name="RedPanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=631096425]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0rp4w")
+
+[node name="RedTextureRect" type="TextureRect" parent="MarginContainer/RedPanelContainer" unique_id=2125737072]
+layout_mode = 2
+texture = ExtResource("1_ehmuc")
+expand_mode = 5

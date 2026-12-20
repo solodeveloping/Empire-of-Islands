@@ -2062,7 +2062,7 @@ func _on_ProductionSystem_produced_resources(
 	
 	var offset_limit: int = 3
 	
-	for change_per_building: ProductionChangeDef in changes.list:
+	for change_per_building: ProductionChangeDef in changes.changes_per_buiding.values():
 		if change_per_building.gold_change != 0:
 			_show_resource_change(
 				Resources.Types.Gold,
@@ -2092,7 +2092,9 @@ func _on_EventBus_ask_demolish_current_building() -> void:
 	selected_building.enabled = false
 	
 	# FIXME: if there is a disconnect, this could break
-	var c_housing: C_HousingCapacity = selected_building.get_component(C_HousingCapacity)
+	var c_housing: C_HousingCapacity = selected_building.get_component(
+		C_HousingCapacity
+	)
 	if c_housing and c_housing.current > 0:
 		var pop_units = ECS.world.query\
 			#.with_all([C_PopUnit])\
@@ -2112,8 +2114,10 @@ func _on_EventBus_ask_demolish_current_building() -> void:
 				}
 			)
 	
-	var c_production: C_Production = selected_building.get_component(C_Production)
-	if c_production:
+	var c_worker_req: C_WorkerRequirement = selected_building.get_component(
+		C_WorkerRequirement
+	)
+	if c_worker_req:
 		var pop_units = ECS.world.query\
 			#.with_all([C_PopUnit])\
 			.with_relationship([Rels.create_works_at(selected_building)])\

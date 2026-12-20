@@ -8,11 +8,6 @@ func define_components() -> Array:
 		C_Name.new("Lumberjack"),
 		C_Transform2D.new(),
 		C_Health.new(100),
-		C_Production.new(
-			Resources.Types.Plank,
-			1,
-			3.0
-		),
 		C_CollectionBuilding.new(),
 		C_WorkerRequirement.new(
 			[
@@ -28,7 +23,7 @@ func define_components() -> Array:
 		}),
 		# TODO: should it be done elsewhere?
 		C_MissingWorkers.new(),
-		C_CircularVision.new(250),
+		C_CircularVision.new(300),
 	]
 
 func on_ready():

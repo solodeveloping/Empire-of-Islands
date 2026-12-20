@@ -59,17 +59,10 @@ var disabled_physics_space_rid: RID
 var event_bus: EventBus
 
 func _ready() -> void:
-	if get_tree().current_scene.has_node("EventBus"):
-		event_bus = get_tree().current_scene.get_node("EventBus")
-	
-	for container in entries_containers:
-		for entry in container.get_children():
-			entries.push_back(entry)
-			
-	for resource_spawn in default_ship_resources_spawn:
-		default_ship_resources_spawn_weights.push_back(
-			resource_spawn.weight,
-		)
+	print("GE_MapShipSpawner2D:_ready")
+	event_bus = EventBus.get_event_bus_from_current_scene(
+		self
+	)
 	
 	if !timer:
 		timer = Timer.new()
@@ -86,6 +79,20 @@ func _ready() -> void:
 		disabled_physics_space_rid,
 		false,
 	)
+
+func initialize():
+	print("GE_MapShipSpawner2D:initialize")
+	if entries_containers.is_empty():
+		push_error("entries_containers.is_empty()")
+	else:
+		for container in entries_containers:
+			for entry in container.get_children():
+				entries.push_back(entry)
+			
+	for resource_spawn in default_ship_resources_spawn:
+		default_ship_resources_spawn_weights.push_back(
+			resource_spawn.weight,
+		)
 
 func _on_timer_timeout():
 	print("GE_MapShipSpawner2D:_on_timer_timeout")

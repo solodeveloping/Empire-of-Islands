@@ -68,10 +68,10 @@ func move_bodies(
 			var collision: KinematicCollision2D= entity_.get_slide_collision(
 				j
 			)
-			var collider: Object= collision.get_collider()
-			print("Blocked by %s" % [
-				collider.name,
-			])
+			var collider: Object = collision.get_collider()
+			#print("Blocked by %s" % [
+				#collider.name,
+			#])
 		
 		vel.velocity = entity.velocity
 		trans.transform = entity.global_transform

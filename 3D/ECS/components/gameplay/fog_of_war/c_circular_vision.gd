@@ -1,6 +1,8 @@
 extends Component
 class_name C_CircularVision
 
+# TODO: visualize the range when building the building
+
 @export var radius: float = 100.0
 @export var offset: Vector2 = Vector2.ZERO
 

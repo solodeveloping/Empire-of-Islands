@@ -15,3 +15,6 @@ var scene_2d: PackedScene
 
 @export
 var costs: Array[CostDefinition] = []
+
+@export
+var on_constructed_score: int = 100

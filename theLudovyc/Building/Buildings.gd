@@ -126,6 +126,7 @@ const datas = {
 		Datas.Max_Workers: 4,
 		Datas.Max_Count: 3,
 		Datas.Maintenance_Cost: 1,
+		Datas.Dependency_Max_Range: 2,
 	},
 	Ids.HunterTent:
 	{
@@ -150,6 +151,7 @@ const datas = {
 		Datas.Max_Workers: 2,
 		Datas.Maintenance_Cost: 1,
 		Datas.Is_Coastal: true,
+		Datas.Dependency_Max_Range: 4,
 	},
 	Ids.Lookout:
 	{
@@ -160,7 +162,6 @@ const datas = {
 			[Resources.Types.Textile, 1]
 		],
 		Datas.Max_Workers: 1,
-		Datas.Max_Count: 3,
 		Datas.Maintenance_Cost: 1,
 	},
 	# Level 2
@@ -773,18 +774,24 @@ static func get_building_cost(building_id: Buildings.Ids) -> Array:
 	return result
 
 
-static func get_produce_resource(building_id: Buildings.Ids) -> Resources.Types:
+static func get_produce_resource(
+	building_id: Buildings.Ids
+) -> Resources.Types:
 	if not datas.has(building_id):
 		return -1
 	return datas[building_id].get(Datas.Produce, -1)
 
 
-static func get_max_workers(building_id: Buildings.Ids) -> int:
+static func get_max_workers(
+	building_id: Buildings.Ids
+) -> int:
 	if not datas.has(building_id):
 		return -1
 	return datas[building_id].get(Datas.Max_Workers, -1)
 	
-static func get_population_type(building_id: Buildings.Ids) -> Populations.Types:
+static func get_population_type(
+	building_id: Buildings.Ids
+) -> Populations.Types:
 	if not datas.has(building_id):
 		return -1
 	return datas[building_id].get(Datas.PopulationType, -1)
@@ -794,42 +801,54 @@ static func get_max_count(building_id: Buildings.Ids) -> int:
 		return -1
 	return datas[building_id].get(Datas.Max_Count, -1)
 
-static func get_food_consumption(building_id: Buildings.Ids) -> Array:
+static func get_food_consumption(
+	building_id: Buildings.Ids
+) -> Array:
 	if not Comsumptions.has(building_id):
 		push_error("building_id " + str(building_id) + " not found")
 		return []
 
 	return Comsumptions.get(building_id)
 
-static func get_maintenance_cost(building_id: Buildings.Ids) -> int:
+static func get_maintenance_cost(
+	building_id: Buildings.Ids
+) -> int:
 	if not datas.has(building_id):
 		push_error("building_id " + str(building_id) + " not found")
 		return 0
 
 	return datas[building_id].get(Datas.Maintenance_Cost, 0)
 	
-static func get_require_building(building_id: Buildings.Ids) -> Buildings.Ids:
+static func get_require_building(
+	building_id: Buildings.Ids
+) -> Buildings.Ids:
 	if not datas.has(building_id):
 		push_error("building_id " + str(building_id) + " not found")
 		return -1
 
 	return datas[building_id].get(Datas.Require_Building, -1)
 
-static func get_require_map_cell_type(building_id: Buildings.Ids) -> MyMap.Minimap_Cell_Type:
+static func get_require_map_cell_type(
+	building_id: Buildings.Ids
+) -> MyMap.Minimap_Cell_Type:
 	if not datas.has(building_id):
 		push_error("building_id " + str(building_id) + " not found")
 		return -1
 
 	return datas[building_id].get(Datas.Require_MapCellType, -1)
 
-static func get_require_natural_resource(building_id: Buildings.Ids) -> NaturalResources.Ids:
+static func get_require_natural_resource(
+	building_id: Buildings.Ids
+) -> NaturalResources.Ids:
 	if not datas.has(building_id):
 		push_error("building_id " + str(building_id) + " not found")
 		return -1
 
 	return datas[building_id].get(Datas.Require_NaturalResource, -1)
 
-static func get_dependency_max_range(building_id: Buildings.Ids) -> Buildings.Ids:
+static func get_dependency_max_range(
+	building_id: Buildings.Ids
+) -> int:
 	if not datas.has(building_id):
 		push_error("building_id " + str(building_id) + " not found")
 		return -1
